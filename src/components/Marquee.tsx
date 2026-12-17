@@ -16,8 +16,31 @@ export default function Marquee() {
       xb = 0,
       last = scrollY,
       vel = 0,
-      raf = 0;
+      raf = 0,
+      wa = 1,
+      wb = 1,
+      onScreen = true;
+    // measure once (and on resize), never inside the frame loop
+    const measure = () => {
+      wa = a.current!.scrollWidth / 2;
+      wb = b.current!.scrollWidth / 2;
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(a.current!);
+    const io = new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting;
+      if (onScreen && !raf) {
+        last = scrollY;
+        raf = requestAnimationFrame(loop);
+      }
+    });
+    io.observe(wrap.current!);
     const loop = () => {
+      if (!onScreen) {
+        raf = 0;
+        return;
+      }
       const s = scrollY;
       vel += (s - last - vel) * 0.12;
       last = s;
@@ -25,8 +48,6 @@ export default function Marquee() {
       const dir = vel < -0.2 ? -1 : 1;
       xa -= 0.6 * boost * dir;
       xb += 0.6 * boost * dir;
-      const wa = a.current!.scrollWidth / 2;
-      const wb = b.current!.scrollWidth / 2;
       if (xa < -wa) xa += wa;
       if (xa > 0) xa -= wa;
       if (xb > 0) xb -= wb;
@@ -38,7 +59,11 @@ export default function Marquee() {
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      io.disconnect();
+    };
   }, []);
 
   const row = (items: string[]) => [...items, ...items, ...items, ...items];

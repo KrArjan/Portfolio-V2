@@ -1,12 +1,16 @@
 const GLYPHS = "!<>-_\\/[]{}—=+*^?#01アイウエオカキクケコ$%&@";
 
-type Opts = { duration?: number; onTick?: () => void; onDone?: () => void };
+import { sfx } from "./sfx";
+
+type Opts = { duration?: number; onTick?: () => void; onDone?: () => void; silent?: boolean };
 
 const running = new WeakMap<HTMLElement, number>();
 
 /** Decode-style text scramble that resolves left to right into `text`. */
 export function scrambleTo(el: HTMLElement, text: string, opts: Opts = {}) {
-  const { duration = 0.8, onTick, onDone } = opts;
+  // every decode "types" audibly unless told otherwise
+  const { duration = 0.8, onDone, silent = false } = opts;
+  const onTick = opts.onTick ?? (silent ? undefined : () => sfx.keyTick());
   const prev = running.get(el);
   if (prev) cancelAnimationFrame(prev);
   const start = performance.now();

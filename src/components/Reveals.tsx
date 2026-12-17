@@ -84,14 +84,13 @@ export default function Reveals() {
             : { rotateY: dir === "left" ? -28 : 28, rotateX: 6, y: 60 };
         gsap.fromTo(
           el,
-          { ...from, scale: 0.86, opacity: 0.15, filter: "blur(6px)", transformPerspective: 1300, transformOrigin: dir === "right" ? "100% 50%" : dir === "left" ? "0% 50%" : "50% 100%" },
+          { ...from, scale: 0.86, opacity: 0.15, transformPerspective: 1300, transformOrigin: dir === "right" ? "100% 50%" : dir === "left" ? "0% 50%" : "50% 100%" },
           {
             rotateX: 0,
             rotateY: 0,
             y: 0,
             scale: 1,
             opacity: 1,
-            filter: "blur(0px)",
             ease: "power2.out",
             scrollTrigger: { trigger: el, start: "top 98%", end: "top 58%", scrub: 0.8, onEnter: () => sfx.reveal(dir === "left" ? -0.6 : dir === "right" ? 0.6 : 0) },
           }

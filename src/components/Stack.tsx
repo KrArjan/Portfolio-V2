@@ -33,11 +33,29 @@ export default function Stack() {
     const c = scope.current!;
     const g = c.getContext("2d")!;
     const acc = rgba(accentRGB(), 1);
-    let raf = 0;
+    let raf = 0,
+      w = 0,
+      h = 0,
+      onScreen = false;
+    // resizing a canvas reallocates it: only do it when the size actually changes
+    const size = () => {
+      w = c.width = c.clientWidth * 2;
+      h = c.height = c.clientHeight * 2;
+    };
+    size();
+    const ro = new ResizeObserver(size);
+    ro.observe(c);
+    const io = new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting;
+      if (onScreen && !raf) raf = requestAnimationFrame(draw);
+    });
+    io.observe(c);
     const draw = (t: number) => {
+      if (!onScreen) {
+        raf = 0;
+        return;
+      }
       raf = requestAnimationFrame(draw);
-      const w = (c.width = c.clientWidth * 2);
-      const h = (c.height = c.clientHeight * 2);
       energy.current *= 0.96;
       const e = energy.current;
       g.clearRect(0, 0, w, h);
@@ -55,8 +73,11 @@ export default function Stack() {
       }
       g.stroke();
     };
-    raf = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      io.disconnect();
+    };
   }, []);
 
   const play = (el: HTMLElement, n: number) => {

@@ -171,8 +171,27 @@ class SfxEngine {
     this.tone(1200 + Math.random() * 300, { type: "square", dur: 0.018, vol: 0.025 });
   }
 
-  type() {
-    this.tone(600 + Math.random() * 900, { type: "square", dur: 0.015, vol: 0.03 });
+  /** mechanical-keyboard keystroke: bright click + low body. kind tweaks the feel */
+  type(kind: "key" | "space" | "back" | "enter" = "key") {
+    if (!this.ready()) return;
+    const j = Math.random();
+    if (kind === "enter") {
+      this.noiseBurst({ dur: 0.06, vol: 0.12, from: 3500, to: 900 });
+      this.tone(140, { type: "sine", dur: 0.12, vol: 0.18, slideTo: 80 });
+      this.tone(880, { type: "triangle", dur: 0.12, vol: 0.04, delay: 0.03 });
+      return;
+    }
+    const body = kind === "space" ? 120 : kind === "back" ? 260 : 190 + j * 60;
+    this.noiseBurst({ dur: 0.025, vol: kind === "space" ? 0.07 : 0.09, from: 4200 + j * 1800, to: 2400 });
+    this.tone(body, { type: "sine", dur: kind === "space" ? 0.07 : 0.045, vol: 0.12, slideTo: body * 0.7 });
+    if (kind === "back") this.tone(520, { type: "triangle", dur: 0.03, vol: 0.03, slideTo: 380 });
+  }
+
+  /** lighter tick for text that types itself out (decode effects) */
+  keyTick() {
+    if (!this.ready()) return;
+    this.noiseBurst({ dur: 0.018, vol: 0.035, from: 5000 + Math.random() * 2000, to: 3000 });
+    this.tone(1400 + Math.random() * 900, { type: "square", dur: 0.01, vol: 0.012 });
   }
 
   whooshIn() {

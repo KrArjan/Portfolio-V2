@@ -98,18 +98,29 @@ export default function Experience({ children }: { children: React.ReactNode }) 
     // Browsers block audio until the first click / tap / key press, so unlock on that.
     sfx.loadPref();
     const unlock = () => sfx.unlock();
+    // typing sounds for every text field on the site (contact form, terminal, …)
+    const keys = (e: KeyboardEvent) => {
+      unlock();
+      const t = e.target as HTMLElement;
+      const typing = t.matches?.("input, textarea, [contenteditable='true']");
+      if (!typing || e.repeat && e.key !== "Backspace") return;
+      if (e.key === "Enter") sfx.type("enter");
+      else if (e.key === "Backspace" || e.key === "Delete") sfx.type("back");
+      else if (e.key === " ") sfx.type("space");
+      else if (e.key.length === 1) sfx.type("key");
+    };
     const down = (e: PointerEvent) => {
       unlock();
       if ((e.target as Element).closest(sel)) sfx.click();
     };
     window.addEventListener("pointerover", over);
     window.addEventListener("pointerdown", down);
-    window.addEventListener("keydown", unlock);
+    window.addEventListener("keydown", keys);
     window.addEventListener("touchend", unlock);
     return () => {
       window.removeEventListener("pointerover", over);
       window.removeEventListener("pointerdown", down);
-      window.removeEventListener("keydown", unlock);
+      window.removeEventListener("keydown", keys);
       window.removeEventListener("touchend", unlock);
     };
   }, []);

@@ -18,6 +18,7 @@ export default function Work() {
       const tr = track.current!;
       const dist = () => tr.scrollWidth - window.innerWidth + 80;
       let lastIdx = -1;
+      let lastSkew = 0;
       const tween = gsap.to(tr, {
         x: () => -dist(),
         ease: "none",
@@ -35,7 +36,12 @@ export default function Work() {
               if (counter.current) counter.current.textContent = String(idx + 1).padStart(2, "0");
               if (st.isActive) sfx.tick();
             }
-            gsap.set(tr, { "--skew": `${gsap.utils.clamp(-6, 6, st.getVelocity() / -400)}deg` });
+            // only touch the CSS var when it really changes (each write restyles the whole reel)
+            const sk = Math.round(gsap.utils.clamp(-6, 6, st.getVelocity() / -400) * 4) / 4;
+            if (sk !== lastSkew) {
+              lastSkew = sk;
+              tr.style.setProperty("--skew", `${sk}deg`);
+            }
           },
         },
       });

@@ -129,15 +129,15 @@ export default function Contact() {
         <form className="transmit" onSubmit={submit} data-reveal="card" data-dir="right">
           <label>
             <span className="mono small dim">01 / your name</span>
-            <input name="name" required placeholder="Ada Lovelace" autoComplete="name" onKeyDown={() => sfx.type()} />
+            <input name="name" required placeholder="Ada Lovelace" autoComplete="name" />
           </label>
           <label>
             <span className="mono small dim">02 / your email</span>
-            <input name="email" type="email" required placeholder="ada@engine.dev" autoComplete="email" onKeyDown={() => sfx.type()} />
+            <input name="email" type="email" required placeholder="ada@engine.dev" autoComplete="email" />
           </label>
           <label>
             <span className="mono small dim">03 / the signal</span>
-            <textarea name="message" required rows={4} placeholder="Tell me about your project…" onKeyDown={() => sfx.type()} />
+            <textarea name="message" required rows={4} placeholder="Tell me about your project…" />
           </label>
           <Magnetic strength={0.2}>
             <button className="transmit__btn" type="submit" disabled={state === "sending"} data-cursor="send">

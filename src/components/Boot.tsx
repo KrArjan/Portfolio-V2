@@ -45,6 +45,8 @@ export default function Boot() {
       setGone(true);
       return;
     }
+    // gsap.context → cleanup reverts every tween, so a re-run (React dev double-mount) starts clean
+    const gctx = gsap.context(() => {}, root);
     const q = gsap.utils.selector(root);
     const tiles = tilesRef.current!.children;
     const fullName = `${profile.firstName} ${profile.lastName}`;
@@ -78,20 +80,23 @@ export default function Boot() {
     }, 90);
 
     // intro of the loader itself
-    const intro = gsap.timeline();
-    intro
-      .from(tiles, { opacity: 0, duration: 0.6, stagger: { amount: 0.6, grid: [grid.r, grid.c], from: "random" } })
-      .from(q(".loader__ui > *"), { y: 20, autoAlpha: 0, duration: 0.8, ease: "expo.out", stagger: 0.06 }, 0.1)
-      .add(() => name.current && scrambleTo(name.current, fullName, { duration: 1.4 }), 0.2);
+    // UI starts hidden in CSS (no flash of the server-rendered loader), animates in exactly once
+    const intro = gctx.add(() =>
+      gsap
+        .timeline()
+        .fromTo(tiles, { opacity: 0 }, { opacity: 1, duration: 0.5, stagger: { amount: 0.4, grid: [grid.r, grid.c], from: "random" } })
+        .fromTo(q(".loader__ui > *"), { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: "expo.out", stagger: 0.05 }, 0.05)
+        .add(() => name.current && scrambleTo(name.current, fullName, { duration: 1 }), 0.15)
+    ) as gsap.core.Timeline;
 
     // progress: crawl to 80, finish when the page is really ready
-    const crawl = gsap.to(state, { v: 80, duration: 2, ease: "power2.out", onUpdate: paint });
+    const crawl = gsap.to(state, { v: 80, duration: 1.2, ease: "power2.out", onUpdate: paint });
     const ready = Promise.all([
       document.fonts?.ready ?? Promise.resolve(),
       document.readyState === "complete"
         ? Promise.resolve()
         : new Promise((r) => window.addEventListener("load", r, { once: true })),
-      new Promise((r) => setTimeout(r, 2300)),
+      new Promise((r) => setTimeout(r, 1300)),
     ]);
 
     ready.then(() => {
@@ -134,6 +139,8 @@ export default function Boot() {
       clearInterval(flicker);
       intro.kill();
       crawl.kill();
+      gctx.revert();
+      state.v = 0;
     };
   }, [grid, setBooted]);
 

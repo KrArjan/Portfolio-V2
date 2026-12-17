@@ -180,7 +180,6 @@ export default function Terminal() {
               value={val}
               onChange={(e) => {
                 setVal(e.target.value);
-                sfx.type();
               }}
               onKeyDown={(e) => {
                 if (e.key === "ArrowUp") {

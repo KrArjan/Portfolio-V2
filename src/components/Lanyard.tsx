@@ -167,7 +167,20 @@ export default function Lanyard({ start }: { start: boolean }) {
     const STEP = 1000 / 60;
     let last = performance.now();
     let accum = 0;
+    let onScreen = true;
+    const vis = new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting;
+      if (onScreen && !raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(step);
+      }
+    });
+    vis.observe(el);
     const step = (now: number) => {
+      if (!onScreen) {
+        raf = 0;
+        return;
+      }
       raf = requestAnimationFrame(step);
       accum += Math.min(now - last, 3000);
       last = now;
@@ -235,6 +248,7 @@ export default function Lanyard({ start }: { start: boolean }) {
 
     return () => {
       cancelAnimationFrame(raf);
+      vis.disconnect();
       ro.disconnect();
       cd.removeEventListener("pointerdown", down);
       window.removeEventListener("pointermove", move);

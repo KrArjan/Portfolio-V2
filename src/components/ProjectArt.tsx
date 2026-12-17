@@ -19,9 +19,10 @@ export default function ProjectArt({ hue, seed }: { hue: number; seed: number })
       hover = 0,
       hoverT = 0;
     const m = { x: 0.5, y: 0.5 };
+    const paths: Path2D[] = [];
 
     const resize = () => {
-      const dpr = Math.min(devicePixelRatio, 2);
+      const dpr = 1; // dot art reads the same at 1x and costs a quarter of the pixels
       w = c.clientWidth;
       h = c.clientHeight;
       c.width = w * dpr;
@@ -61,6 +62,9 @@ export default function ProjectArt({ hue, seed }: { hue: number; seed: number })
       const cell = w < 400 ? 9 : 11;
       const freq = 0.045 + (seed % 3) * 0.01;
 
+      // bucket dots by brightness: one path + one fill per bucket instead of one per dot
+      const B = 12;
+      for (let k = 0; k < B; k++) paths[k] = new Path2D();
       for (let y = cell / 2; y < h; y += cell) {
         for (let x = cell / 2; x < w; x += cell) {
           const d1 = Math.hypot(x - s1x, y - s1y);
@@ -68,12 +72,15 @@ export default function ProjectArt({ hue, seed }: { hue: number; seed: number })
           const v = (Math.sin(d1 * freq - t * 2) + Math.sin(d2 * freq - t * 2.4)) * 0.25 + 0.5;
           const r = v * v * cell * 0.55;
           if (r < 0.4) continue;
-          const l = 35 + v * 30 + hover * 10;
-          ctx.fillStyle = `hsl(${(hue + v * 40) % 360} ${60 + hover * 30}% ${l}%)`;
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.fill();
+          const p = paths[Math.min(B - 1, (v * B) | 0)];
+          p.moveTo(x + r, y);
+          p.arc(x, y, r, 0, Math.PI * 2);
         }
+      }
+      for (let k = 0; k < B; k++) {
+        const v = (k + 0.5) / B;
+        ctx.fillStyle = `hsl(${(hue + v * 40) % 360} ${60 + hover * 30}% ${35 + v * 30 + hover * 10}%)`;
+        ctx.fill(paths[k]);
       }
     };
     raf = requestAnimationFrame(draw);
