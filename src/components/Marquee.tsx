@@ -1,0 +1,64 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+const ROW_A = ["Design engineering", "✦", "Motion systems", "✦", "Full-stack", "✦", "Realtime", "✦", "Performance", "✦"];
+const ROW_B = ["Ship it", "◐", "Break it", "◑", "Fix it", "◒", "Make it feel good", "◓"];
+
+/** Two marquee rows whose speed + skew are driven by scroll velocity. */
+export default function Marquee() {
+  const a = useRef<HTMLDivElement>(null);
+  const b = useRef<HTMLDivElement>(null);
+  const wrap = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let xa = 0,
+      xb = 0,
+      last = scrollY,
+      vel = 0,
+      raf = 0;
+    const loop = () => {
+      const s = scrollY;
+      vel += (s - last - vel) * 0.12;
+      last = s;
+      const boost = 1 + Math.min(Math.abs(vel) * 0.35, 12);
+      const dir = vel < -0.2 ? -1 : 1;
+      xa -= 0.6 * boost * dir;
+      xb += 0.6 * boost * dir;
+      const wa = a.current!.scrollWidth / 2;
+      const wb = b.current!.scrollWidth / 2;
+      if (xa < -wa) xa += wa;
+      if (xa > 0) xa -= wa;
+      if (xb > 0) xb -= wb;
+      if (xb < -wb) xb += wb;
+      const skew = Math.max(-10, Math.min(10, vel * 0.4));
+      a.current!.style.transform = `translate3d(${xa}px,0,0)`;
+      b.current!.style.transform = `translate3d(${xb}px,0,0)`;
+      wrap.current!.style.setProperty("--skew", `${skew}deg`);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  const row = (items: string[]) => [...items, ...items, ...items, ...items];
+
+  return (
+    <div className="marquee" ref={wrap} aria-hidden>
+      <div className="marquee__band marquee__band--a">
+        <div className="marquee__track display" ref={a}>
+          {row(ROW_A).map((t, i) => (
+            <span key={i}>{t}</span>
+          ))}
+        </div>
+      </div>
+      <div className="marquee__band marquee__band--b">
+        <div className="marquee__track mono" ref={b}>
+          {row(ROW_B).map((t, i) => (
+            <span key={i}>{t}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

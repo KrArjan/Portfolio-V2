@@ -1,0 +1,399 @@
+// Procedural sound engine — every sound on the site is synthesised live
+// with the Web Audio API. No audio files, nothing to download.
+
+type Listener = (on: boolean) => void;
+
+const PENTA = [0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24, 27];
+
+class SfxEngine {
+  ctx: AudioContext | null = null;
+  master: GainNode | null = null;
+  analyser: AnalyserNode | null = null;
+  noise: AudioBuffer | null = null;
+  // sound is ON by default; browsers only let audio start after the first click/tap/key,
+  // so the engine waits for that gesture (unlock) and then plays.
+  enabled = true;
+  unlocked = false;
+  private listeners = new Set<Listener>();
+  private lastHover = 0;
+
+  init() {
+    if (typeof window === "undefined") return;
+    if (!this.ctx) {
+      const AC =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext })
+          .webkitAudioContext;
+      this.ctx = new AC();
+      this.master = this.ctx.createGain();
+      this.master.gain.value = 0.55;
+      const comp = this.ctx.createDynamicsCompressor();
+      comp.threshold.value = -18;
+      comp.ratio.value = 4;
+      this.analyser = this.ctx.createAnalyser();
+      this.analyser.fftSize = 64;
+      this.master.connect(comp);
+      comp.connect(this.analyser);
+      this.analyser.connect(this.ctx.destination);
+
+      const len = this.ctx.sampleRate * 1.5;
+      this.noise = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+      const d = this.noise.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (this.ctx.state === "suspended") this.ctx.resume();
+  }
+
+  subscribe(fn: Listener) {
+    this.listeners.add(fn);
+    return () => {
+      this.listeners.delete(fn);
+    };
+  }
+
+  /** read a saved "off" preference (call once on the client) */
+  loadPref() {
+    try {
+      if (localStorage.getItem("sfx") === "0") this.enabled = false;
+    } catch {}
+    this.listeners.forEach((l) => l(this.enabled));
+  }
+
+  /** first user gesture: create/resume the audio context */
+  unlock() {
+    if (this.unlocked) return;
+    this.init();
+    this.unlocked = true;
+    if (this.enabled) this.startAir();
+    this.listeners.forEach((l) => l(this.enabled));
+  }
+
+  setEnabled(on: boolean) {
+    if (on) {
+      this.init();
+      this.unlocked = true;
+    }
+    this.enabled = on;
+    if (on) this.startAir();
+    else {
+      this.stopAir();
+      this.warpStop();
+    }
+    try {
+      localStorage.setItem("sfx", on ? "1" : "0");
+    } catch {}
+    this.listeners.forEach((l) => l(on));
+  }
+
+  toggle() {
+    this.setEnabled(!this.enabled);
+    if (this.enabled) this.click();
+  }
+
+  private ready() {
+    return this.enabled && !!this.ctx && !!this.master && this.ctx.state === "running";
+  }
+
+  private tone(
+    freq: number,
+    {
+      type = "sine" as OscillatorType,
+      dur = 0.12,
+      vol = 0.2,
+      attack = 0.004,
+      slideTo = 0,
+      delay = 0,
+      detune = 0,
+    } = {}
+  ) {
+    if (!this.ready()) return;
+    const ctx = this.ctx!;
+    const t = ctx.currentTime + delay;
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, t);
+    o.detune.value = detune;
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g);
+    g.connect(this.master!);
+    o.start(t);
+    o.stop(t + dur + 0.05);
+  }
+
+  private noiseBurst({
+    dur = 0.4,
+    vol = 0.25,
+    from = 400,
+    to = 4000,
+    q = 1.2,
+    type = "bandpass" as BiquadFilterType,
+    delay = 0,
+  } = {}) {
+    if (!this.ready() || !this.noise) return;
+    const ctx = this.ctx!;
+    const t = ctx.currentTime + delay;
+    const src = ctx.createBufferSource();
+    src.buffer = this.noise;
+    const f = ctx.createBiquadFilter();
+    f.type = type;
+    f.Q.value = q;
+    f.frequency.setValueAtTime(from, t);
+    f.frequency.exponentialRampToValueAtTime(to, t + dur);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + dur * 0.35);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f);
+    f.connect(g);
+    g.connect(this.master!);
+    src.start(t, Math.random() * 0.5);
+    src.stop(t + dur + 0.05);
+  }
+
+  // ── public palette ─────────────────────────────────────────
+  hover() {
+    const now = performance.now();
+    if (now - this.lastHover < 45) return;
+    this.lastHover = now;
+    this.tone(2400 + Math.random() * 400, { type: "sine", dur: 0.035, vol: 0.05 });
+  }
+
+  click() {
+    this.tone(880, { type: "triangle", dur: 0.06, vol: 0.18, slideTo: 440 });
+    this.tone(1760, { type: "sine", dur: 0.04, vol: 0.06, delay: 0.01 });
+  }
+
+  tick() {
+    this.tone(1200 + Math.random() * 300, { type: "square", dur: 0.018, vol: 0.025 });
+  }
+
+  type() {
+    this.tone(600 + Math.random() * 900, { type: "square", dur: 0.015, vol: 0.03 });
+  }
+
+  whooshIn() {
+    this.noiseBurst({ dur: 0.55, vol: 0.32, from: 200, to: 6000 });
+    this.tone(90, { type: "sine", dur: 0.5, vol: 0.25, slideTo: 45 });
+  }
+
+  whooshOut() {
+    this.noiseBurst({ dur: 0.5, vol: 0.22, from: 5000, to: 300 });
+    this.tone(1320, { type: "sine", dur: 0.25, vol: 0.06, delay: 0.05 });
+  }
+
+  glitch() {
+    for (let i = 0; i < 5; i++)
+      this.tone(200 + Math.random() * 3000, {
+        type: "square",
+        dur: 0.025,
+        vol: 0.04,
+        delay: i * 0.03,
+      });
+  }
+
+  grab() {
+    this.tone(320, { type: "triangle", dur: 0.09, vol: 0.18, slideTo: 520 });
+    this.noiseBurst({ dur: 0.12, vol: 0.08, from: 2000, to: 6000, type: "highpass" });
+  }
+
+  release() {
+    this.tone(520, { type: "triangle", dur: 0.18, vol: 0.14, slideTo: 180 });
+  }
+
+  clink(strength = 1) {
+    const v = Math.min(0.12, 0.03 * strength);
+    this.tone(3100 + Math.random() * 400, { type: "sine", dur: 0.09, vol: v });
+    this.tone(4700 + Math.random() * 300, { type: "sine", dur: 0.06, vol: v * 0.5 });
+  }
+
+  // musical note on a pentatonic scale — used by the stack "keyboard"
+  note(i: number) {
+    const semis = PENTA[((i % PENTA.length) + PENTA.length) % PENTA.length];
+    const f = 220 * Math.pow(2, semis / 12);
+    this.tone(f, { type: "triangle", dur: 0.6, vol: 0.14, attack: 0.008 });
+    this.tone(f * 2, { type: "sine", dur: 0.35, vol: 0.05, detune: 6 });
+  }
+
+  boot() {
+    if (!this.ready()) return;
+    [0, 4, 7, 12, 16].forEach((s, i) =>
+      this.tone(220 * Math.pow(2, s / 12), {
+        type: "triangle",
+        dur: 1.4 - i * 0.15,
+        vol: 0.11,
+        delay: i * 0.07,
+      })
+    );
+    this.noiseBurst({ dur: 1.1, vol: 0.18, from: 150, to: 7000 });
+    this.tone(55, { type: "sine", dur: 1.6, vol: 0.35, slideTo: 40 });
+  }
+
+  success() {
+    [0, 7, 12].forEach((s, i) =>
+      this.tone(440 * Math.pow(2, s / 12), { type: "triangle", dur: 0.4, vol: 0.12, delay: i * 0.08 })
+    );
+  }
+
+  // ── scroll "air": filtered wind whose loudness + brightness follow scroll speed.
+  //    Silent when you're still — no meditative drone.
+  private airNodes: { gain: GainNode; filter: BiquadFilterNode; src: AudioBufferSourceNode } | null = null;
+  private startAir() {
+    if (!this.ctx || !this.master || !this.noise || this.airNodes) return;
+    const ctx = this.ctx;
+    const src = ctx.createBufferSource();
+    src.buffer = this.noise;
+    src.loop = true;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.value = 600;
+    filter.Q.value = 0.8;
+    const gain = ctx.createGain();
+    gain.gain.value = 0;
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.master);
+    src.start();
+    this.airNodes = { gain, filter, src };
+  }
+  private stopAir() {
+    if (!this.airNodes || !this.ctx) return;
+    const { gain, src } = this.airNodes;
+    gain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
+    setTimeout(() => src.stop(), 300);
+    this.airNodes = null;
+  }
+  /** call every scroll frame with |velocity| in px/frame */
+  air(speed: number) {
+    if (!this.ready() || !this.airNodes) return;
+    const k = Math.min(1, speed / 60);
+    const t = this.ctx!.currentTime;
+    this.airNodes.gain.gain.setTargetAtTime(k * k * 0.22, t, 0.08);
+    this.airNodes.filter.frequency.setTargetAtTime(500 + k * 3200, t, 0.1);
+  }
+
+  // ── warp riser for the zoom-through, pitch follows scroll progress ──
+  private warpNodes: { o1: OscillatorNode; o2: OscillatorNode; g: GainNode; f: BiquadFilterNode } | null = null;
+  warpStart() {
+    if (!this.ready() || this.warpNodes) return;
+    const ctx = this.ctx!;
+    const o1 = ctx.createOscillator();
+    const o2 = ctx.createOscillator();
+    o1.type = "sawtooth";
+    o2.type = "square";
+    o2.detune.value = 12;
+    const f = ctx.createBiquadFilter();
+    f.type = "lowpass";
+    f.frequency.value = 300;
+    f.Q.value = 6;
+    const g = ctx.createGain();
+    g.gain.value = 0;
+    o1.connect(f);
+    o2.connect(f);
+    f.connect(g);
+    g.connect(this.master!);
+    o1.start();
+    o2.start();
+    this.warpNodes = { o1, o2, g, f };
+  }
+  warpSet(p: number) {
+    if (!this.warpNodes || !this.ctx) return;
+    const t = this.ctx.currentTime;
+    const { o1, o2, g, f } = this.warpNodes;
+    o1.frequency.setTargetAtTime(45 + p * p * 260, t, 0.05);
+    o2.frequency.setTargetAtTime(90 + p * p * 520, t, 0.05);
+    f.frequency.setTargetAtTime(250 + p * 5000, t, 0.05);
+    g.gain.setTargetAtTime(p < 0.02 ? 0 : 0.03 + p * 0.09, t, 0.06);
+  }
+  warpStop(burst = false) {
+    if (!this.warpNodes || !this.ctx) return;
+    const { o1, o2, g } = this.warpNodes;
+    g.gain.setTargetAtTime(0, this.ctx.currentTime, 0.06);
+    setTimeout(() => {
+      o1.stop();
+      o2.stop();
+    }, 400);
+    this.warpNodes = null;
+    if (burst) this.impact();
+  }
+
+  /** deep hit + shimmer — arrival moments */
+  impact() {
+    this.tone(70, { type: "sine", dur: 0.7, vol: 0.4, slideTo: 32 });
+    this.noiseBurst({ dur: 0.6, vol: 0.2, from: 6000, to: 400 });
+    this.tone(1760, { type: "triangle", dur: 0.5, vol: 0.05, delay: 0.04 });
+  }
+
+  /** soft airy swoosh for scroll reveals (throttled) */
+  private lastReveal = 0;
+  reveal(pan = 0) {
+    const now = performance.now();
+    if (now - this.lastReveal < 140 || !this.ready()) return;
+    this.lastReveal = now;
+    const ctx = this.ctx!;
+    const t = ctx.currentTime;
+    const src = ctx.createBufferSource();
+    src.buffer = this.noise;
+    const f = ctx.createBiquadFilter();
+    f.type = "bandpass";
+    f.Q.value = 2.5;
+    f.frequency.setValueAtTime(900, t);
+    f.frequency.exponentialRampToValueAtTime(3400, t + 0.28);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.09, t + 0.08);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+    const p = ctx.createStereoPanner();
+    p.pan.value = pan;
+    src.connect(f);
+    f.connect(g);
+    g.connect(p);
+    p.connect(this.master!);
+    src.start(t, Math.random());
+    src.stop(t + 0.4);
+    this.tone(520 + Math.random() * 200, { type: "sine", dur: 0.18, vol: 0.03, delay: 0.05 });
+  }
+
+  /** navbar bar ⇄ capsule morph */
+  morph(compact: boolean) {
+    if (compact) {
+      this.tone(420, { type: "triangle", dur: 0.22, vol: 0.07, slideTo: 880 });
+      this.noiseBurst({ dur: 0.25, vol: 0.05, from: 1500, to: 5000 });
+    } else {
+      this.tone(880, { type: "triangle", dur: 0.22, vol: 0.06, slideTo: 420 });
+    }
+  }
+
+  /** mobile menu / terminal open-close */
+  menu(open: boolean) {
+    if (open) {
+      [0, 7, 12].forEach((s, i) => this.tone(330 * Math.pow(2, s / 12), { type: "sine", dur: 0.18, vol: 0.06, delay: i * 0.04 }));
+      this.noiseBurst({ dur: 0.35, vol: 0.1, from: 400, to: 4000 });
+    } else {
+      [12, 7, 0].forEach((s, i) => this.tone(330 * Math.pow(2, s / 12), { type: "sine", dur: 0.15, vol: 0.05, delay: i * 0.035 }));
+    }
+  }
+
+  /** loader tile flicker */
+  blip() {
+    this.tone(1800 + Math.random() * 1600, { type: "square", dur: 0.012, vol: 0.012 });
+  }
+
+  // 0..1 levels for the little live equaliser in the nav
+  levels(out: number[]) {
+    if (!this.analyser || !this.enabled) {
+      for (let i = 0; i < out.length; i++) out[i] = 0;
+      return out;
+    }
+    const data = new Uint8Array(this.analyser.frequencyBinCount);
+    this.analyser.getByteFrequencyData(data);
+    const step = Math.floor(data.length / out.length);
+    for (let i = 0; i < out.length; i++) out[i] = data[i * step + 1] / 255;
+    return out;
+  }
+}
+
+export const sfx = new SfxEngine();

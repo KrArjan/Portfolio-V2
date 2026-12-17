@@ -1,0 +1,187 @@
+"use client";
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { sfx } from "@/lib/sfx";
+import { scrambleTo } from "@/lib/scramble";
+
+gsap.registerPlugin(ScrollTrigger);
+
+type Ctx = {
+  booted: boolean;
+  setBooted: (b: boolean) => void;
+  go: (target: string, label?: string) => void;
+  lenis: React.RefObject<Lenis | null>;
+};
+
+const ExperienceCtx = createContext<Ctx | null>(null);
+export const useExperience = () => {
+  const c = useContext(ExperienceCtx);
+  if (!c) throw new Error("useExperience outside provider");
+  return c;
+};
+
+const BARS = 9;
+
+export default function Experience({ children }: { children: React.ReactNode }) {
+  const [booted, setBooted] = useState(false);
+  const lenis = useRef<Lenis | null>(null);
+  const shutter = useRef<HTMLDivElement>(null);
+  const label = useRef<HTMLDivElement>(null);
+  const code = useRef<HTMLDivElement>(null);
+  const busy = useRef(false);
+
+  // smooth scroll, wired into GSAP's ticker
+  useEffect(() => {
+    // never resume mid-page: pinned sections + the loader break if the browser restores scroll
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    ScrollTrigger.clearScrollMemory("manual");
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo(0, 0);
+    const toTop = () => window.scrollTo(0, 0);
+    window.addEventListener("beforeunload", toTop);
+    window.addEventListener("pagehide", toTop);
+    // back/forward cache: page comes back frozen where it was — reload it cleanly
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted) location.reload();
+    };
+    window.addEventListener("pageshow", onShow);
+
+    const l = new Lenis({ duration: 1.25, smoothWheel: true, wheelMultiplier: 0.9 });
+    lenis.current = l;
+    l.on("scroll", ScrollTrigger.update);
+    // scroll "air": wind that swells with scroll speed, silent when still
+    l.on("scroll", (e: Lenis) => sfx.air(Math.abs(e.velocity)));
+    const raf = (t: number) => l.raf(t * 1000);
+    gsap.ticker.add(raf);
+    gsap.ticker.lagSmoothing(0);
+    l.scrollTo(0, { immediate: true, force: true });
+    l.stop();
+    return () => {
+      window.removeEventListener("beforeunload", toTop);
+      window.removeEventListener("pagehide", toTop);
+      window.removeEventListener("pageshow", onShow);
+      gsap.ticker.remove(raf);
+      l.destroy();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (booted) {
+      window.scrollTo(0, 0);
+      lenis.current?.scrollTo(0, { immediate: true, force: true });
+      lenis.current?.start();
+      document.documentElement.classList.add("is-booted");
+      ScrollTrigger.refresh();
+    }
+  }, [booted]);
+
+  // global UI sounds: hover + click on anything interactive
+  useEffect(() => {
+    const sel = "a, button, [data-sfx]";
+    let last: Element | null = null;
+    const over = (e: PointerEvent) => {
+      const el = (e.target as Element).closest(sel);
+      if (el && el !== last) sfx.hover();
+      last = el;
+    };
+    // sound is on by default (unless the visitor turned it off before).
+    // Browsers block audio until the first click / tap / key press, so unlock on that.
+    sfx.loadPref();
+    const unlock = () => sfx.unlock();
+    const down = (e: PointerEvent) => {
+      unlock();
+      if ((e.target as Element).closest(sel)) sfx.click();
+    };
+    window.addEventListener("pointerover", over);
+    window.addEventListener("pointerdown", down);
+    window.addEventListener("keydown", unlock);
+    window.addEventListener("touchend", unlock);
+    return () => {
+      window.removeEventListener("pointerover", over);
+      window.removeEventListener("pointerdown", down);
+      window.removeEventListener("keydown", unlock);
+      window.removeEventListener("touchend", unlock);
+    };
+  }, []);
+
+  // the "frequency shutter" section transition
+  const go = useCallback((target: string, text?: string) => {
+    if (busy.current || !shutter.current) return;
+    busy.current = true;
+    const bars = shutter.current.querySelectorAll<HTMLElement>(".shutter__bar");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      lenis.current?.scrollTo(target, { immediate: true });
+      busy.current = false;
+      return;
+    }
+    const tl = gsap.timeline({
+      onComplete: () => {
+        busy.current = false;
+        gsap.set(shutter.current, { pointerEvents: "none" });
+      },
+    });
+    gsap.set(shutter.current, { pointerEvents: "auto", autoAlpha: 1 });
+    sfx.whooshIn();
+    tl.fromTo(
+      bars,
+      { scaleY: 0, transformOrigin: "50% 100%" },
+      {
+        scaleY: 1,
+        duration: 0.55,
+        ease: "expo.inOut",
+        stagger: { each: 0.035, from: "center" },
+      }
+    )
+      .add(() => {
+        if (label.current) {
+          gsap.set(label.current, { autoAlpha: 1 });
+          scrambleTo(label.current, (text || target.replace("#", "")).toUpperCase(), {
+            duration: 0.5,
+            onTick: () => sfx.type(),
+          });
+        }
+        if (code.current) code.current.textContent = `TUNING → ${target.toUpperCase()}  ·  ${(88 + Math.random() * 20).toFixed(1)} MHz`;
+        gsap.set(code.current, { autoAlpha: 1 });
+        lenis.current?.scrollTo(target, { immediate: true, force: true });
+        ScrollTrigger.update();
+      }, "-=0.05")
+      .to({}, { duration: 0.45 })
+      .add(() => {
+        sfx.whooshOut();
+        gsap.to([label.current, code.current], { autoAlpha: 0, duration: 0.2 });
+      })
+      .to(bars, {
+        scaleY: 0,
+        transformOrigin: "50% 0%",
+        duration: 0.6,
+        ease: "expo.inOut",
+        stagger: { each: 0.035, from: "edges" },
+      });
+  }, []);
+
+  return (
+    <ExperienceCtx.Provider value={{ booted, setBooted, go, lenis }}>
+      {children}
+      <div className="shutter" ref={shutter} aria-hidden>
+        {Array.from({ length: BARS }).map((_, i) => (
+          <div className="shutter__bar" key={i}>
+            <span />
+          </div>
+        ))}
+        <div className="shutter__label" ref={label} />
+        <div className="shutter__code mono" ref={code} />
+      </div>
+    </ExperienceCtx.Provider>
+  );
+}
