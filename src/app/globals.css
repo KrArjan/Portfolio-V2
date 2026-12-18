@@ -13,7 +13,7 @@
   --accent-rgb: 157, 140, 255;
   --accent-soft: rgba(var(--accent-rgb), 0.14);
   /* side padding grows on wide screens so content stays ~1320px wide */
-  --pad: max(clamp(1.25rem, 5vw, 4rem), calc((100vw - 1320px) / 2));
+  --pad: max(clamp(1.25rem, 5vw, 4rem), calc((100vw - 82.5rem) / 2));
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --radius: 18px;
 }
@@ -49,7 +49,7 @@ html:not(.is-booted) body {
 
 body {
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.5;
   overflow-x: clip;
 }
@@ -1018,7 +1018,7 @@ html.is-booted .nav.is-hidden {
   position: absolute;
   top: 0;
   right: max(0px, calc(var(--pad) - 5rem));
-  width: min(40vw, 600px);
+  width: min(40vw, 37.5rem);
   height: 100%;
   z-index: 3;
   pointer-events: none;
@@ -2284,7 +2284,7 @@ kbd {
 }
 .foot__ring text {
   font-family: var(--font-body), monospace;
-  font-size: 9.6px;
+  font-size: 0.6rem;
   letter-spacing: 0.22em;
   fill: var(--dim);
 }
@@ -2471,4 +2471,23 @@ kbd {
 }
 .loader__tiles > i {
   opacity: 0;
+}
+
+/* ── responsive extras ─────────────────────────────────────── */
+/* body overflow propagates to the viewport, which mobile browsers ignore:
+   clip on <main> so wide transforms (3D reveals, the ID card swing) can't widen the page */
+main {
+  overflow-x: clip;
+}
+/* big screens: scale the whole rem-based layout up from 16px at 1920 wide (24px at 2880, 32px at 4K) */
+@media (min-width: 1921px) {
+  html {
+    font-size: calc(100vw / 120);
+  }
+}
+/* phones: keep the hero icon row on one line */
+@media (max-width: 600px) {
+  .hero__scroll {
+    display: none;
+  }
 }
