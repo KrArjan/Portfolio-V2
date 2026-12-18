@@ -2536,3 +2536,15 @@ main {
   min-width: 24px;
   padding: 3px 0;
 }
+
+/* zoom: while rewinding (scrolling up out of Work) the 80x-scaled type stays hidden, then fades in */
+.zt__textwrap {
+  position: relative;
+  z-index: 2;
+  transition: opacity 0.35s ease;
+}
+.zt.is-rewinding .zt__textwrap {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}

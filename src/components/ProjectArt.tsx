@@ -6,6 +6,8 @@ import { useEffect, useRef } from "react";
  * Generative cover art: a halftone interference pattern from two moving
  * wave sources. Every project gets its own hue + seed. Follows the cursor.
  */
+let instance = 0;
+
 export default function ProjectArt({ hue, seed }: { hue: number; seed: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -26,7 +28,8 @@ export default function ProjectArt({ hue, seed }: { hue: number; seed: number })
       dotB = new Uint8Array(0);
     const B = 12;
     const html = document.documentElement;
-    let tick = 0;
+    // covers draw on alternating frames (half per frame) instead of all on the same frame
+    let tick = instance++ & 1;
     const bg = `hsl(${hue} 30% 6%)`;
     let styles: string[] = [];
     let stylesHover = -1;
