@@ -1,5 +1,6 @@
 "use client";
 
+import { lite } from "@/lib/theme";
 import { useEffect, useRef } from "react";
 import { accentRGB, rgba } from "@/lib/theme";
 
@@ -23,9 +24,11 @@ export default function DotField() {
     const mouse = { x: -9999, y: -9999, sx: -9999, sy: -9999 };
     const ripples: { x: number; y: number; t: number }[] = [];
     let nextRipple = 1500;
+    const isLite = lite();
+    let frame = 0;
 
     const build = () => {
-      const dpr = Math.min(devicePixelRatio, 2);
+      const dpr = isLite ? 1 : Math.min(devicePixelRatio, 2);
       w = c.clientWidth;
       h = c.clientHeight;
       c.width = w * dpr;
@@ -61,6 +64,7 @@ export default function DotField() {
     let last = performance.now();
     const draw = (now: number) => {
       raf = requestAnimationFrame(draw);
+      if (isLite && (frame++ & 1)) return; // 30fps on phones
       const dt = Math.min(now - last, 50);
       last = now;
       if (!visible) return;

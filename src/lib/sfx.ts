@@ -335,17 +335,26 @@ class SfxEngine {
     this.warpNodes = { o1, o2, g, f };
   }
   private warpP = -1;
-  warpSet(p: number) {
+  private warpIdle = 0;
+  /** p = progress 0..1, speed = scroll velocity px/s. Silent when not moving — it can't get "stuck". */
+  warpSet(p: number, speed = 1000) {
     if (!this.warpNodes || !this.ctx) return;
     const q = Math.round(p * 100) / 100;
-    if (q === this.warpP) return;
-    this.warpP = q;
+    const motion = Math.min(1, speed / 900);
     const { o1, o2, g, f } = this.warpNodes;
-    this.glide(o1.frequency, 45 + q * q * 260, 0.05);
-    this.glide(o2.frequency, 90 + q * q * 520, 0.05);
-    this.glide(f.frequency, 250 + q * 4000, 0.05);
+    if (q !== this.warpP) {
+      this.warpP = q;
+      this.glide(o1.frequency, 45 + q * q * 260, 0.05);
+      this.glide(o2.frequency, 90 + q * q * 520, 0.05);
+      this.glide(f.frequency, 250 + q * 4000, 0.05);
+    }
     // kept well under the other sounds so the compressor doesn't duck them
-    this.glide(g.gain, q < 0.02 ? 0 : 0.015 + q * 0.045, 0.06);
+    this.glide(g.gain, q < 0.02 ? 0 : (0.015 + q * 0.045) * motion, 0.05);
+    // no update for a moment = scrolling stopped → fade out
+    clearTimeout(this.warpIdle);
+    this.warpIdle = window.setTimeout(() => {
+      if (this.warpNodes) this.glide(this.warpNodes.g.gain, 0, 0.08);
+    }, 120);
   }
   warpStop(burst = false) {
     if (!this.warpNodes || !this.ctx) return;
@@ -357,6 +366,7 @@ class SfxEngine {
     }, 400);
     this.warpNodes = null;
     this.warpP = -1;
+    clearTimeout(this.warpIdle);
     if (burst) this.impact();
   }
 

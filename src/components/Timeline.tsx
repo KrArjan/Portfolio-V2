@@ -1,5 +1,6 @@
 "use client";
 
+import { idle } from "@/lib/idle";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -11,37 +12,44 @@ export default function Timeline() {
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".tl__beam",
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: "none",
-          scrollTrigger: { trigger: ".tl", start: "top 65%", end: "bottom 65%", scrub: true },
-        }
-      );
-      gsap.utils.toArray<HTMLElement>(".tl__item").forEach((item) => {
-        ScrollTrigger.create({
-          trigger: item,
-          start: "top 65%",
-          onEnter: () => {
-            item.classList.add("is-on");
-            sfx.tick();
-          },
-          onLeaveBack: () => item.classList.remove("is-on"),
+    // queued: runs as its own small task after the page starts
+    let ctx: gsap.Context | null = null;
+    const cancel = idle(() => {
+      ctx = gsap.context(() => {
+        gsap.fromTo(
+          ".tl__beam",
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: { trigger: ".tl", start: "top 65%", end: "bottom 65%", scrub: true },
+          }
+        );
+        gsap.utils.toArray<HTMLElement>(".tl__item").forEach((item) => {
+          ScrollTrigger.create({
+            trigger: item,
+            start: "top 65%",
+            onEnter: () => {
+              item.classList.add("is-on");
+              sfx.tick();
+            },
+            onLeaveBack: () => item.classList.remove("is-on"),
+          });
+          gsap.from(item.querySelectorAll(".tl__reveal"), {
+            x: 60,
+            autoAlpha: 0,
+            duration: 1,
+            ease: "expo.out",
+            stagger: 0.07,
+            scrollTrigger: { trigger: item, start: "top 75%" },
+          });
         });
-        gsap.from(item.querySelectorAll(".tl__reveal"), {
-          x: 60,
-          autoAlpha: 0,
-          duration: 1,
-          ease: "expo.out",
-          stagger: 0.07,
-          scrollTrigger: { trigger: item, start: "top 75%" },
-        });
-      });
-    }, root);
-    return () => ctx.revert();
+      }, root);
+    });
+    return () => {
+      cancel();
+      ctx?.revert();
+    };
   }, []);
 
   return (

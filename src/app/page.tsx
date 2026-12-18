@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Experience from "@/components/Experience";
 import Boot from "@/components/Boot";
 import Cursor from "@/components/Cursor";
@@ -20,19 +21,31 @@ export default function Home() {
       <Boot />
       <Cursor />
       <Nav />
+      {/* each Suspense boundary hydrates as its own interruptible chunk instead of one long task */}
       <main>
         <Hero />
-        <Marquee />
-        <About />
-        <ZoomThrough />
-        <Work />
-        <Stack />
-        <Timeline />
-        <Contact />
-        <Footer />
+        <Suspense>
+          <Marquee />
+          <About />
+        </Suspense>
+        {/* zoom + work stay together: their pins must be created in page order */}
+        <Suspense>
+          <ZoomThrough />
+          <Work />
+        </Suspense>
+        <Suspense>
+          <Stack />
+          <Timeline />
+        </Suspense>
+        <Suspense>
+          <Contact />
+          <Footer />
+        </Suspense>
       </main>
       <Reveals />
-      <Terminal />
+      <Suspense>
+        <Terminal />
+      </Suspense>
       <div className="grain" aria-hidden />
       <div className="vignette" aria-hidden />
     </Experience>

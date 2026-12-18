@@ -7,3 +7,9 @@ export function accentRGB(): [number, number, number] {
 }
 
 export const rgba = (c: [number, number, number], a: number) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+
+/** phones / tablets / touch: use the lighter rendering path (fewer pixels, no expensive filters) */
+export function lite(): boolean {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia("(pointer: coarse), (max-width: 899px)").matches;
+}

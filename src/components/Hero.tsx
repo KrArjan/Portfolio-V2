@@ -49,8 +49,14 @@ export default function Hero() {
   // variable-weight letters that react to the cursor
   useEffect(() => {
     const chars = Array.from(root.current!.querySelectorAll<HTMLElement>(".hero__char"));
-    let rects: DOMRect[] = [];
-    const measure = () => (rects = chars.map((c) => c.getBoundingClientRect()));
+    // letter centres in PAGE coordinates: measured once (and on resize), never on scroll —
+    // measuring every letter on every scroll event forced a layout per frame
+    let rects: { cx: number; cy: number }[] = [];
+    const measure = () =>
+      (rects = chars.map((c) => {
+        const r = c.getBoundingClientRect();
+        return { cx: r.left + r.width / 2 + scrollX, cy: r.top + r.height / 2 + scrollY };
+      }));
     measure();
     const mx = { x: -999, y: -999 };
     let raf = 0;
@@ -58,7 +64,7 @@ export default function Hero() {
       chars.forEach((c, i) => {
         const r = rects[i];
         if (!r) return;
-        const d = Math.hypot(mx.x - (r.left + r.width / 2), mx.y - (r.top + r.height / 2));
+        const d = Math.hypot(mx.x + scrollX - r.cx, mx.y + scrollY - r.cy);
         const k = Math.max(0, 1 - d / 260);
         c.style.fontVariationSettings = `"wght" ${300 + k * 500}`;
         c.style.setProperty("--lift", `${-k * 10}px`);
@@ -70,15 +76,12 @@ export default function Hero() {
       mx.y = e.clientY;
       if (!raf) raf = requestAnimationFrame(tick);
     };
-    const onScroll = () => measure();
     window.addEventListener("pointermove", move);
     window.addEventListener("resize", measure);
-    window.addEventListener("scroll", onScroll, { passive: true });
     const id = setTimeout(measure, 2500);
     return () => {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("resize", measure);
-      window.removeEventListener("scroll", onScroll);
       clearTimeout(id);
     };
   }, []);

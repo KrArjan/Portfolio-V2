@@ -1,5 +1,7 @@
 "use client";
 
+import { idle } from "@/lib/idle";
+import { lite } from "@/lib/theme";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -23,7 +25,10 @@ export default function SectionHead({
 
   useEffect(() => {
     let split: SplitText | null = null;
-    const ctx = gsap.context(() => {
+    let ctx: gsap.Context | null = null;
+    // queued: letter-splitting every title at once was the biggest main-thread block on load
+    const cancel = idle(() => {
+    ctx = gsap.context(() => {
       ScrollTrigger.create({
         trigger: root.current,
         start: "top 82%",
@@ -33,28 +38,34 @@ export default function SectionHead({
         },
       });
       // characters flip up out of the floor, with a blur that sharpens as they land
-      split = SplitText.create(root.current!.querySelectorAll(".shead__line"), { type: "chars" });
+      split = SplitText.create(root.current!.querySelectorAll(".shead__line"), { type: "chars", aria: "none" });
+      const isLite = lite();
+      const s = split;
       gsap.from(split.chars, {
         yPercent: 120,
-        rotateX: -95,
+        rotateX: isLite ? 0 : -95, // phones: 2D only (a 3D transform per letter = a GPU layer per letter)
         opacity: 0,
-        filter: "blur(10px)",
+        filter: isLite ? "none" : "blur(10px)",
+        // once landed, merge the letters back into plain text: no leftover per-letter layers
+        onComplete: () => s.revert(),
         transformOrigin: "50% 100%",
         duration: 1.1,
         ease: "expo.out",
         stagger: 0.025,
         scrollTrigger: { trigger: root.current, start: "top 80%" },
       });
-      // scrub: the whole title drifts and tracks wider as it scrolls past
-      gsap.fromTo(
-        ".shead__title",
-        { letterSpacing: "-0.05em" },
-        {
-          letterSpacing: "-0.02em",
-          ease: "none",
-          scrollTrigger: { trigger: root.current, start: "top 70%", end: "bottom top", scrub: true },
-        }
-      );
+      // scrub: the title drifts sideways as it scrolls past (transform only: animating
+      // letter-spacing re-lays-out the text on every scroll frame). Skipped on phones.
+      if (!lite())
+        gsap.fromTo(
+          ".shead__title",
+          { x: 0 },
+          {
+            x: 28,
+            ease: "none",
+            scrollTrigger: { trigger: root.current, start: "top 70%", end: "bottom top", scrub: true },
+          }
+        );
       gsap.from(".shead__rule", {
         scaleX: 0,
         duration: 1.4,
@@ -62,8 +73,10 @@ export default function SectionHead({
         scrollTrigger: { trigger: root.current, start: "top 85%" },
       });
     }, root);
+    });
     return () => {
-      ctx.revert();
+      cancel();
+      ctx?.revert();
       split?.revert();
     };
   }, [index, label]);

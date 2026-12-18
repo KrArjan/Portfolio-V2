@@ -1,10 +1,11 @@
 "use client";
 
+import { idle } from "@/lib/idle";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { stack } from "@/data/profile";
 import { sfx } from "@/lib/sfx";
-import { accentRGB, rgba } from "@/lib/theme";
+import { lite, accentRGB, rgba } from "@/lib/theme";
 import SectionHead, { Line } from "./SectionHead";
 
 /** The tech stack as a playable instrument: each key is a note. */
@@ -14,18 +15,26 @@ export default function Stack() {
   const energy = useRef(0);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".key", {
-        y: 40,
-        autoAlpha: 0,
-        rotateX: -60,
-        duration: 1,
-        ease: "expo.out",
-        stagger: { each: 0.025, from: "random" },
-        scrollTrigger: { trigger: ".keys", start: "top 85%" },
-      });
-    }, root);
-    return () => ctx.revert();
+    // queued: runs as its own small task after the page starts
+    let ctx: gsap.Context | null = null;
+    const cancel = idle(() => {
+      ctx = gsap.context(() => {
+        gsap.from(".key", {
+          y: 40,
+          autoAlpha: 0,
+          rotateX: lite() ? 0 : -60,
+          clearProps: "transform,opacity,visibility",
+          duration: 1,
+          ease: "expo.out",
+          stagger: { each: 0.025, from: "random" },
+          scrollTrigger: { trigger: ".keys", start: "top 85%" },
+        });
+      }, root);
+    });
+    return () => {
+      cancel();
+      ctx?.revert();
+    };
   }, []);
 
   // little oscilloscope that reacts to what you play

@@ -15,6 +15,9 @@ import { sfx } from "@/lib/sfx";
 import { scrambleTo } from "@/lib/scramble";
 
 gsap.registerPlugin(ScrollTrigger);
+if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse), (max-width: 899px)").matches) {
+  gsap.config({ force3D: false });
+}
 
 type Ctx = {
   booted: boolean;
@@ -139,10 +142,11 @@ export default function Experience({ children }: { children: React.ReactNode }) 
     const tl = gsap.timeline({
       onComplete: () => {
         busy.current = false;
-        gsap.set(shutter.current, { pointerEvents: "none" });
+        // fully hidden while idle: no composited full-screen layers between transitions
+        gsap.set(shutter.current, { pointerEvents: "none", visibility: "hidden" });
       },
     });
-    gsap.set(shutter.current, { pointerEvents: "auto", autoAlpha: 1 });
+    gsap.set(shutter.current, { pointerEvents: "auto", autoAlpha: 1, visibility: "visible" });
     sfx.whooshIn();
     tl.fromTo(
       bars,

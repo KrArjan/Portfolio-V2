@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { sfx } from "@/lib/sfx";
 import { profile } from "@/data/profile";
-import { accentRGB, rgba } from "@/lib/theme";
+import { lite, accentRGB, rgba } from "@/lib/theme";
 
 type P = { x: number; y: number; px: number; py: number };
 
@@ -51,7 +51,7 @@ export default function Lanyard({ start }: { start: boolean }) {
     const anchor = { x: 0, y: -20 };
 
     const layout = () => {
-      dpr = Math.min(devicePixelRatio, 2);
+      dpr = lite() ? 1 : Math.min(devicePixelRatio, 2);
       w = el.clientWidth;
       h = el.clientHeight;
       cv.width = w * dpr;
@@ -72,15 +72,31 @@ export default function Lanyard({ start }: { start: boolean }) {
 
     const ro = new ResizeObserver(layout);
     ro.observe(el);
+    const prevX = new Float32Array(pts.length);
+    const prevY = new Float32Array(pts.length);
+    pts.forEach((p, i) => {
+      prevX[i] = p.x;
+      prevY[i] = p.y;
+    });
+    const rp = pts.map((p) => ({ x: p.x, y: p.y }));
 
     // ── dragging ───────────────────────────────────
     const drag = { on: false, x: 0, y: 0, ox: 0, oy: 0, lastSpeed: 0 };
-    const local = (e: PointerEvent) => {
+    // box position is read once per grab (and on scroll), never inside pointermove:
+    // reading layout right after the frame loop writes the card transform forces a reflow every move
+    let box = { left: 0, top: 0 };
+    const measureBox = () => {
       const r = el.getBoundingClientRect();
-      return { x: e.clientX - r.left, y: e.clientY - r.top };
+      box = { left: r.left, top: r.top };
     };
+    const onScroll = () => {
+      if (drag.on) measureBox();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const local = (e: PointerEvent) => ({ x: e.clientX - box.left, y: e.clientY - box.top });
     const down = (e: PointerEvent) => {
       e.preventDefault();
+      measureBox();
       const p = local(e);
       const end = pts[SEGMENTS];
       drag.on = true;
@@ -110,7 +126,17 @@ export default function Lanyard({ start }: { start: boolean }) {
 
     let angle = 0;
     let angVel = 0;
+    let lastHue = -1;
+    const holos = Array.from(cd.querySelectorAll<HTMLElement>(".idcard__holo"));
     let lastClink = 0;
+
+    // grabbed: the card end is pinned exactly under the pointer (1:1, no trailing)
+    const pin = () => {
+      if (!drag.on) return;
+      const end = pts[SEGMENTS];
+      end.x = drag.x + drag.ox;
+      end.y = drag.y + drag.oy;
+    };
 
     // fixed 60Hz physics so it behaves the same at any frame rate
     const simulate = () => {
@@ -127,11 +153,7 @@ export default function Lanyard({ start }: { start: boolean }) {
       }
       pts[0].x = anchor.x;
       pts[0].y = anchor.y;
-      if (drag.on) {
-        const end = pts[SEGMENTS];
-        end.x += (drag.x + drag.ox - end.x) * 0.5;
-        end.y += (drag.y + drag.oy - end.y) * 0.5;
-      }
+      pin();
       // constraints
       for (let k = 0; k < 24; k++) {
         for (let i = 0; i < SEGMENTS; i++) {
@@ -153,6 +175,7 @@ export default function Lanyard({ start }: { start: boolean }) {
         }
         pts[0].x = anchor.x;
         pts[0].y = anchor.y;
+        pin();
       }
       // keep inside the box
       for (const p of pts) {
@@ -186,23 +209,38 @@ export default function Lanyard({ start }: { start: boolean }) {
       last = now;
       let n = 0;
       while (accum >= STEP && n < 200) {
+        for (let i = 0; i < pts.length; i++) {
+          prevX[i] = pts[i].x;
+          prevY[i] = pts[i].y;
+        }
         simulate();
         accum -= STEP;
         n++;
       }
       if (n === 200) accum = 0;
+      // render between the last two physics states (smooth on 120/144Hz screens);
+      // a grabbed card is drawn exactly at the pointer
+      const alpha = accum / STEP;
+      for (let i = 0; i < pts.length; i++) {
+        rp[i].x = prevX[i] + (pts[i].x - prevX[i]) * alpha;
+        rp[i].y = prevY[i] + (pts[i].y - prevY[i]) * alpha;
+      }
+      if (drag.on) {
+        rp[SEGMENTS].x = drag.x + drag.ox;
+        rp[SEGMENTS].y = drag.y + drag.oy;
+      }
 
       // ── draw strap ─────────────────────────────
       ctx.clearRect(0, 0, w, h);
       const path = () => {
         ctx.beginPath();
-        ctx.moveTo(pts[0].x, pts[0].y);
-        for (let i = 1; i < pts.length - 1; i++) {
-          const mx = (pts[i].x + pts[i + 1].x) / 2;
-          const my = (pts[i].y + pts[i + 1].y) / 2;
-          ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+        ctx.moveTo(rp[0].x, rp[0].y);
+        for (let i = 1; i < rp.length - 1; i++) {
+          const mx = (rp[i].x + rp[i + 1].x) / 2;
+          const my = (rp[i].y + rp[i + 1].y) / 2;
+          ctx.quadraticCurveTo(rp[i].x, rp[i].y, mx, my);
         }
-        const last = pts[pts.length - 1];
+        const last = rp[rp.length - 1];
         ctx.lineTo(last.x, last.y);
       };
       ctx.lineCap = "round";
@@ -224,8 +262,9 @@ export default function Lanyard({ start }: { start: boolean }) {
 
       // ── card follows last point ────────────────
       const end = pts[SEGMENTS];
-      const prev = pts[SEGMENTS - 2];
-      const target = (Math.atan2(end.y - prev.y, end.x - prev.x) * 180) / Math.PI - 90;
+      const rend = rp[SEGMENTS];
+      const prev = rp[SEGMENTS - 2];
+      const target = (Math.atan2(rend.y - prev.y, rend.x - prev.x) * 180) / Math.PI - 90;
       angVel += (target - angle) * 0.18;
       angVel *= 0.72;
       angle += angVel;
@@ -240,9 +279,16 @@ export default function Lanyard({ start }: { start: boolean }) {
       const tiltY = Math.max(-35, Math.min(35, vx * 2.2)) + flipRef.current;
       const tiltX = Math.max(-25, Math.min(25, -vy * 1.6));
       cd.style.transformOrigin = "50% 14px";
-      cd.style.transform = `translate3d(${end.x}px, ${end.y}px, 0) translate(-50%, -14px) scale(${scale}) rotate(${angle}deg) rotateY(${tiltY}deg) rotateX(${tiltX}deg)`;
-      cd.style.setProperty("--shine", `${50 + angle * 3 + vx * 4}%`);
-      cd.style.setProperty("--hue", `${(angle * 4 + vx * 3 + 360) % 360}deg`);
+      cd.style.transform = `translate3d(${rend.x}px, ${rend.y}px, 0) translate(-50%, -14px) scale(${scale}) rotate(${angle}deg) rotateY(${tiltY}deg) rotateX(${tiltX}deg)`;
+      // holo sheen slides via a GPU transform (no repaint); hue only changes in 12° steps
+      const sh = Math.max(0, Math.min(1, (50 + angle * 3 + vx * 4) / 100));
+      const tx = (-(1.6 * sh) / 2.6) * 100;
+      for (const h of holos) h.style.transform = `translate3d(${tx.toFixed(2)}%,0,0)`;
+      const hue = Math.round(((angle * 4 + vx * 3 + 360) % 360) / 12) * 12;
+      if (hue !== lastHue) {
+        lastHue = hue;
+        cd.style.setProperty("--hue", `${hue}deg`);
+      }
     };
     raf = requestAnimationFrame(step);
 
@@ -253,6 +299,7 @@ export default function Lanyard({ start }: { start: boolean }) {
       cd.removeEventListener("pointerdown", down);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
+      window.removeEventListener("scroll", onScroll);
     };
   }, [start]);
 

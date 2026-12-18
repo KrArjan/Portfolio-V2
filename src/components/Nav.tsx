@@ -1,5 +1,6 @@
 "use client";
 
+import { idle } from "@/lib/idle";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { sfx } from "@/lib/sfx";
 import { profile } from "@/data/profile";
@@ -52,16 +53,29 @@ export default function Nav() {
   }, [open]);
 
   useEffect(() => {
-    const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: profile.timezone });
-    const t = () => setTime(fmt.format(new Date()));
-    t();
-    const id = setInterval(t, 10000);
-    return () => clearInterval(id);
+    // Intl formatter construction is surprisingly slow: build it after the page starts
+    let id = 0;
+    const cancel = idle(() => {
+      const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: profile.timezone });
+      const t = () => setTime(fmt.format(new Date()));
+      t();
+      id = window.setInterval(t, 10000);
+    });
+    return () => {
+      cancel();
+      clearInterval(id);
+    };
   }, []);
 
   // morph + hide-on-fast-scroll-down + progress
   useEffect(() => {
     let last = scrollY;
+    // page height cached (reading scrollHeight inside a scroll handler forces layout every frame)
+    let maxScroll = 1;
+    const measure = () => (maxScroll = document.documentElement.scrollHeight - innerHeight);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
     const onScroll = () => {
       const y = scrollY;
       setCompact(y > 60);
@@ -69,12 +83,14 @@ export default function Nav() {
       if (dy > 12 && y > 600) setHidden(true);
       else if (dy < -6) setHidden(false);
       last = y;
-      const h = document.documentElement.scrollHeight - innerHeight;
-      bar.current?.style.setProperty("--p", String(h > 0 ? y / h : 0));
+      bar.current?.style.setProperty("--p", String(maxScroll > 0 ? Math.min(1, y / maxScroll) : 0));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      ro.disconnect();
+    };
   }, []);
 
   // which section is on screen

@@ -428,6 +428,7 @@ html.has-cursor .cursor-ring {
   z-index: 120;
   display: flex;
   pointer-events: none;
+  visibility: hidden;
 }
 .shutter__bar {
   flex: 1;
@@ -1044,9 +1045,7 @@ html.is-booted .nav.is-hidden {
   --shine: 50%;
   --hue: 0deg;
 }
-.idcard.is-grabbed {
-  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.6));
-}
+/* (no filter while grabbed: a drop-shadow filter on a moving 3D card re-renders every frame) */
 .idcard__face {
   position: absolute;
   inset: 0;
@@ -1079,7 +1078,11 @@ html.is-booted .nav.is-hidden {
 }
 .idcard__holo {
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 260%;
+  will-change: transform;
   pointer-events: none;
   background: linear-gradient(
     115deg,
@@ -1089,8 +1092,6 @@ html.is-booted .nav.is-hidden {
     hsl(calc(var(--hue) + 120deg) 100% 65% / 0.22) 56%,
     transparent 72%
   );
-  background-size: 260% 100%;
-  background-position: var(--shine) 50%;
   mix-blend-mode: screen;
   z-index: 3;
 }
@@ -2326,7 +2327,7 @@ kbd {
   align-items: flex-start;
   gap: 0.85rem;
 }
-.foot__col h4 {
+.foot__col h3 {
   font-family: var(--font-body), monospace;
   font-size: 0.66rem;
   font-weight: 500;
@@ -2490,4 +2491,48 @@ main {
   .hero__scroll {
     display: none;
   }
+}
+
+/* ── lite mode: phones, tablets, touch ──────────────────────
+   the costliest effects on mobile GPUs are full-screen blended layers and backdrop blurs */
+@media (pointer: coarse), (max-width: 899px) {
+  .grain {
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .nav.is-compact .nav__bar {
+    background: rgba(12, 12, 17, 0.96);
+  }
+  .nav__bar::before {
+    animation: none;
+  }
+}
+
+/* About: words light up via their fill colour (see About.tsx) */
+.about__text {
+  position: relative;
+}
+.about__text::after {
+  content: "";
+  position: absolute;
+  inset: -0.2em -0.4em;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(7, 7, 10, 0) calc(var(--sweep, 1) * 130% - 30%),
+    rgba(7, 7, 10, 0.86) calc(var(--sweep, 1) * 130%)
+  );
+}
+/* project card "source" links: comfortable 24px+ touch target */
+.pcard__repo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 3px 0;
 }

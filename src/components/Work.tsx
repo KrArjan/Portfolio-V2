@@ -1,5 +1,6 @@
 "use client";
 
+import { idle } from "@/lib/idle";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { projects } from "@/data/profile";
@@ -13,71 +14,79 @@ export default function Work() {
   const counter = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 900px)", () => {
-      const tr = track.current!;
-      const dist = () => tr.scrollWidth - window.innerWidth + 80;
-      let lastIdx = -1;
-      let lastSkew = 0;
-      const tween = gsap.to(tr, {
-        x: () => -dist(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".work__pin",
-          start: "top top",
-          end: () => `+=${dist()}`,
-          pin: true,
-          scrub: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (st) => {
-            const idx = Math.min(projects.length - 1, Math.floor(st.progress * projects.length));
-            if (idx !== lastIdx) {
-              lastIdx = idx;
-              if (counter.current) counter.current.textContent = String(idx + 1).padStart(2, "0");
-              if (st.isActive) sfx.tick();
-            }
-            // only touch the CSS var when it really changes (each write restyles the whole reel)
-            const sk = Math.round(gsap.utils.clamp(-6, 6, st.getVelocity() / -400) * 4) / 4;
-            if (sk !== lastSkew) {
-              lastSkew = sk;
-              tr.style.setProperty("--skew", `${sk}deg`);
-            }
-          },
-        },
-      });
-      // each card scales in as it enters the viewport horizontally
-      gsap.utils.toArray<HTMLElement>(".pcard").forEach((card) => {
-        gsap.fromTo(
-          card.querySelector(".pcard__inner"),
-          { rotateY: -25, scale: 0.86, autoAlpha: 0.3 },
-          {
-            rotateY: 0,
-            scale: 1,
-            autoAlpha: 1,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: card,
-              containerAnimation: tween,
-              start: "left 100%",
-              end: "left 45%",
-              scrub: true,
+    // queued (one task each, in page order so pins still measure correctly)
+    let mm: gsap.MatchMedia | null = null;
+    const cancel = idle(() => {
+      const m = gsap.matchMedia();
+      mm = m;
+      m.add("(min-width: 900px)", () => {
+        const tr = track.current!;
+        const dist = () => tr.scrollWidth - window.innerWidth + 80;
+        let lastIdx = -1;
+        let lastSkew = 0;
+        const tween = gsap.to(tr, {
+          x: () => -dist(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".work__pin",
+            start: "top top",
+            end: () => `+=${dist()}`,
+            pin: true,
+            scrub: 1,
+            invalidateOnRefresh: true,
+            onUpdate: (st) => {
+              const idx = Math.min(projects.length - 1, Math.floor(st.progress * projects.length));
+              if (idx !== lastIdx) {
+                lastIdx = idx;
+                if (counter.current) counter.current.textContent = String(idx + 1).padStart(2, "0");
+                if (st.isActive) sfx.tick();
+              }
+              // only touch the CSS var when it really changes (each write restyles the whole reel)
+              const sk = Math.round(gsap.utils.clamp(-6, 6, st.getVelocity() / -400) * 4) / 4;
+              if (sk !== lastSkew) {
+                lastSkew = sk;
+                tr.style.setProperty("--skew", `${sk}deg`);
+              }
             },
-          }
-        );
+          },
+        });
+        // each card scales in as it enters the viewport horizontally
+        gsap.utils.toArray<HTMLElement>(".pcard").forEach((card) => {
+          gsap.fromTo(
+            card.querySelector(".pcard__inner"),
+            { rotateY: -25, scale: 0.86, autoAlpha: 0.3 },
+            {
+              rotateY: 0,
+              scale: 1,
+              autoAlpha: 1,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: card,
+                containerAnimation: tween,
+                start: "left 100%",
+                end: "left 45%",
+                scrub: true,
+              },
+            }
+          );
+        });
       });
-    });
-    mm.add("(max-width: 899px)", () => {
-      gsap.utils.toArray<HTMLElement>(".pcard").forEach((card) => {
-        gsap.from(card, {
-          y: 80,
-          autoAlpha: 0,
-          duration: 1,
-          ease: "expo.out",
-          scrollTrigger: { trigger: card, start: "top 90%" },
+      m.add("(max-width: 899px)", () => {
+        gsap.utils.toArray<HTMLElement>(".pcard").forEach((card) => {
+          gsap.from(card, {
+            y: 80,
+            autoAlpha: 0,
+            duration: 1,
+            ease: "expo.out",
+            scrollTrigger: { trigger: card, start: "top 90%" },
+          });
         });
       });
     });
-    return () => mm.revert();
+    return () => {
+      cancel();
+      mm?.revert();
+    };
   }, []);
 
   // 3D tilt on hover

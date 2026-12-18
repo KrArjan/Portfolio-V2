@@ -10,13 +10,13 @@ export default function About() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // words light up as you scroll through the paragraph
+      // the paragraph lights up top-to-bottom as you scroll: a shade over it slides away.
+      // (the text itself always keeps its full colour, so it stays readable for assistive tech)
       gsap.fromTo(
-        ".about__w",
-        { opacity: 0.12 },
+        ".about__text",
+        { "--sweep": 0 },
         {
-          opacity: 1,
-          stagger: 0.05,
+          "--sweep": 1,
           ease: "none",
           scrollTrigger: { trigger: ".about__text", start: "top 75%", end: "bottom 45%", scrub: true },
         }

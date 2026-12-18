@@ -75,7 +75,7 @@ export default function Footer() {
 
       <div className="foot__cols" data-reveal="depth">
         <div className="foot__col">
-          <h4>Navigate</h4>
+          <h3>Navigate</h3>
           {NAV.map((n) => (
             <button key={n.id} onClick={() => go(n.id, n.label)}>
               <Icon name={n.icon} size={15} /> {n.label}
@@ -83,7 +83,7 @@ export default function Footer() {
           ))}
         </div>
         <div className="foot__col">
-          <h4>Elsewhere</h4>
+          <h3>Elsewhere</h3>
           {profile.socials.map((s) => (
             <a key={s.label} href={s.href} target="_blank" rel="noreferrer">
               <Icon name={s.icon} size={15} /> {s.label}
@@ -92,7 +92,7 @@ export default function Footer() {
           ))}
         </div>
         <div className="foot__col">
-          <h4>Contact</h4>
+          <h3>Contact</h3>
           <a href={`mailto:${profile.email}`}>
             <Icon name="mail" size={15} /> {profile.email}
           </a>
@@ -104,7 +104,7 @@ export default function Footer() {
           </span>
         </div>
         <div className="foot__col foot__status">
-          <h4>Status</h4>
+          <h3>Status</h3>
           <div className="foot__badge">
             <i className={`pulse ${profile.available ? "" : "off"}`} />
             {profile.available ? "Available for new projects" : "Fully booked right now"}
