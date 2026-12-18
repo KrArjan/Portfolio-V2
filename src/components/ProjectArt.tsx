@@ -25,6 +25,8 @@ export default function ProjectArt({ hue, seed }: { hue: number; seed: number })
       dotR = new Float32Array(0),
       dotB = new Uint8Array(0);
     const B = 12;
+    const html = document.documentElement;
+    let tick = 0;
     const bg = `hsl(${hue} 30% 6%)`;
     let styles: string[] = [];
     let stylesHover = -1;
@@ -58,6 +60,8 @@ export default function ProjectArt({ hue, seed }: { hue: number; seed: number })
     const draw = (time: number) => {
       raf = requestAnimationFrame(draw);
       if (!visible || !w) return;
+      // hidden under the zoom-through, or every other frame: the slow drift reads the same at 30fps
+      if (html.classList.contains("zt-busy") || (tick++ & 1)) return;
       hover += (hoverT - hover) * 0.06;
       const t = time / 1000 * (0.6 + hover * 1.2) + seed * 10;
       ctx.fillStyle = bg;

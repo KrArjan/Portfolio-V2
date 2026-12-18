@@ -54,9 +54,19 @@ export default function ZoomThrough() {
           // warp riser: pitch climbs as you dive into the O, lands with an impact
           onEnter: () => sfx.warpStart(),
           onEnterBack: () => sfx.warpStart(),
-          onUpdate: (self) => sfx.warpSet(self.progress),
-          onLeave: () => sfx.warpStop(true),
-          onLeaveBack: () => sfx.warpStop(),
+          onUpdate: (self) => {
+            sfx.warpSet(self.progress);
+            // tell the Work covers underneath they can't be seen yet (they skip drawing)
+            document.documentElement.classList.toggle("zt-busy", self.isActive && self.progress < 0.85);
+          },
+          onLeave: () => {
+            sfx.warpStop(true);
+            document.documentElement.classList.remove("zt-busy");
+          },
+          onLeaveBack: () => {
+            sfx.warpStop();
+            document.documentElement.classList.remove("zt-busy");
+          },
         },
       });
       tl.fromTo(".zt__kicker", { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: 0.15 }, 0)
@@ -70,7 +80,11 @@ export default function ZoomThrough() {
           { scaleX: 1, opacity: (i, el) => Number((el as HTMLElement).dataset.o), x: "60vmax", ease: "power2.in", duration: 0.85, stagger: { each: 0.004, from: "random" } },
           0.05
         )
-        .to(".zt__corner", { opacity: 0, scale: 1.6, duration: 0.3 }, 0);
+        .to(".zt__corner", { opacity: 0, scale: 1.6, duration: 0.3 }, 0)
+        // the glow is a huge blur once scaled up: drop it as soon as the dive starts
+        .set(".zt__text span", { textShadow: "none" }, 0.08)
+        // finished: take the giant (now invisible) layer out of compositing entirely
+        .set(root.current, { visibility: "hidden" }, 0.999);
     });
     return () => mm.revert();
   }, []);
