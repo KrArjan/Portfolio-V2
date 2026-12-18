@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-const ROW_A = ["Design engineering", "✦", "Motion systems", "✦", "Full-stack", "✦", "Realtime", "✦", "Performance", "✦"];
-const ROW_B = ["Ship it", "◐", "Break it", "◑", "Fix it", "◒", "Make it feel good", "◓"];
+const ROW_A = ["Discord bots", "✦", "Automation", "✦", "Web tools", "✦", "Backend systems", "✦", "Cloud infra", "✦"];
+const ROW_B = ["Build it", "◐", "Deploy it", "◑", "Automate it", "◒", "Make it useful", "◓"];
 
 /** Two marquee rows whose speed + skew are driven by scroll velocity. */
 export default function Marquee() {

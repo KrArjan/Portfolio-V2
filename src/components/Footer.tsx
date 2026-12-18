@@ -109,7 +109,7 @@ export default function Footer() {
             <i className={`pulse ${profile.available ? "" : "off"}`} />
             {profile.available ? "Available for new projects" : "Fully booked right now"}
           </div>
-          <p>Freelance, full-time or a fun side quest. Replies within a day.</p>
+          <p>{profile.statusNote}</p>
         </div>
       </div>
 

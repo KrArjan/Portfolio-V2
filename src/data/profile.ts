@@ -2,43 +2,52 @@ import type { IconName } from "@/components/Icons";
 
 // ─────────────────────────────────────────────────────────────
 //  EDIT ME — everything on the site is driven from this file.
+//  Content copied from krarjan.dev
 // ─────────────────────────────────────────────────────────────
 
 export const profile = {
   firstName: "ARJAN",
   lastName: "KUMAR",
   handle: "@KrArjan",
-  role: "Full-Stack Developer",
+  role: "Student Developer",
   location: "India",
   timezone: "Asia/Kolkata",
   available: true,
-  email: "hello@example.com",
+  email: "krarjanwork@gmail.com",
   resume: "#",
-  idNumber: "DEV-2K27-0001",
-  clearance: "LEVEL 05 // ROOT",
+  idNumber: "DEV-2021-0001",
+  clearance: "LEVEL 04 // BUILDER",
   tagline:
-    "I build fast, physical-feeling interfaces and the systems underneath them.",
+    "I'm a student developer working on bots, web tools, automation systems, and technical projects. I enjoy building things that are useful, organized, and actually solve problems.",
   about:
-    "I'm a developer who treats the browser like an instrument. I care about the millisecond between a click and a response, about motion that explains instead of decorates, and about backends that don't wake anyone up at 3am. I ship products end to end — from database schema to the last easing curve.",
+    "I've been building since 2021. I started with Minecraft servers, Discord communities and bots, which taught me how real digital systems work from the ground up. Over time I moved into code: bots, automation, technical tools and backend-focused systems. Now I'm focused on growing as a developer by building practical projects, learning through real work, and making things that are actually useful.",
+  // shown in the About sidebar
+  mode: "Build → Deploy → Automate",
+  // footer "Status" column
+  statusNote: "Open to coding projects, technical builds and creative ideas. Email ~24h · Discord DM ~1–2h.",
   stats: [
-    { value: 3, suffix: "+", label: "years shipping" },
-    { value: 24, suffix: "", label: "projects deployed" },
-    { value: 12, suffix: "k", label: "commits pushed" },
-    { value: 99, suffix: "%", label: "coffee uptime" },
+    { value: 2021, suffix: "", label: "started building" },
+    { value: 10, suffix: "+", label: "projects worked on" },
+    { value: 4, suffix: "+", label: "years of experience" },
+    { value: 5, suffix: "", label: "focus areas" },
   ],
-  // icon: github | linkedin | instagram | x | mail | resume
+  // icon: github | linkedin | instagram | x | mail | discord | reddit | steam | spotify | resume
+  // the first five also appear as the icon row in the hero
   socials: [
-    { label: "GitHub", href: "https://github.com/", icon: "github" },
-    { label: "LinkedIn", href: "https://linkedin.com/", icon: "linkedin" },
-    { label: "Instagram", href: "https://instagram.com/", icon: "instagram" },
-    { label: "X / Twitter", href: "https://x.com/", icon: "x" },
-    { label: "Resume", href: "#", icon: "resume" },
+    { label: "GitHub", href: "https://github.com/KrArjan", icon: "github" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/krarjan/", icon: "linkedin" },
+    { label: "Discord", href: "https://discord.com/users/606851356854321171", icon: "discord" },
+    { label: "X / Twitter", href: "https://x.com/KrArjan_", icon: "x" },
+    { label: "Email", href: "mailto:krarjanwork@gmail.com", icon: "mail" },
+    { label: "Reddit", href: "https://www.reddit.com/user/KrArjan/", icon: "reddit" },
+    { label: "Steam", href: "https://steamcommunity.com/profiles/76561198745124911/", icon: "steam" },
+    { label: "Spotify", href: "https://open.spotify.com/user/31vuk6tjaeinwviunn4idpr74pza", icon: "spotify" },
   ] as { label: string; href: string; icon: IconName }[],
 };
 
 export type Project = {
   title: string;
-  year: string;
+  year: string; // shown top-right on the card (used here for the project's status)
   kind: string;
   blurb: string;
   stack: string[];
@@ -49,104 +58,107 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "Pulse",
-    year: "2026",
-    kind: "Realtime analytics",
+    title: "NullByte",
+    year: "Active",
+    kind: "Founder & Developer",
     blurb:
-      "Live event pipeline and dashboard that streams 40k events/sec to the browser over WebSockets with zero jank.",
-    stack: ["Next.js", "Go", "ClickHouse", "WebSockets"],
+      "A software studio developing custom Discord bots, automated server architectures, web platforms, and client-tailored technical systems.",
+    stack: ["Node.js", "Discord API", "Automation", "Systems"],
     href: "#",
-    repo: "#",
-    hue: 18,
-  },
-  {
-    title: "Nightshift",
-    year: "2026",
-    kind: "AI workspace",
-    blurb:
-      "An agent-powered notes app that turns meetings into tasks, with offline-first sync and a command palette for everything.",
-    stack: ["React", "tRPC", "Postgres", "LLMs"],
-    href: "#",
-    repo: "#",
     hue: 265,
   },
   {
-    title: "Fieldwork",
-    year: "2025",
-    kind: "Generative tool",
+    title: "DynoXium",
+    year: "Building",
+    kind: "Infrastructure & Ops",
     blurb:
-      "A browser synth for generative visuals — shader nodes, MIDI input, and exports straight to video.",
-    stack: ["WebGL", "GLSL", "Web Audio", "TypeScript"],
-    href: "#",
-    repo: "#",
-    hue: 160,
-  },
-  {
-    title: "Ledgerline",
-    year: "2025",
-    kind: "Fintech platform",
-    blurb:
-      "Multi-tenant invoicing with double-entry ledger, role-based access and an audit trail you can actually read.",
-    stack: ["Node.js", "Prisma", "Redis", "Stripe"],
-    href: "#",
-    repo: "#",
+      "A cloud hosting provider for Minecraft servers, VPS, application and bot hosting (Discord, Telegram, WhatsApp) through one integrated management panel.",
+    stack: ["Cloud hosting", "Minecraft", "VPS", "Docker", "Linux"],
+    href: "https://www.dynoxium.com/",
     hue: 200,
   },
   {
-    title: "Orbit CLI",
-    year: "2024",
-    kind: "Developer tooling",
+    title: "SkyCastle",
+    year: "Active",
+    kind: "Manager",
     blurb:
-      "A zero-config deploy CLI with live log tailing, preview environments and a tiny TUI that people actually enjoy.",
-    stack: ["Rust", "Docker", "GitHub Actions"],
+      "A free Discord bot and application hosting platform. I oversee server nodes, uptime and system operations so developers can keep their bots online.",
+    stack: ["Hosting", "Discord bots", "Apps", "Infra", "Sysadmin"],
+    href: "https://skycastle.us",
+    hue: 160,
+  },
+  {
+    title: "UPI Payment Bot",
+    year: "Building",
+    kind: "Lead Developer",
+    blurb:
+      "An automated Discord payment workflow: instant UPI QR-code transactions, real-time receipt verification, dynamic role granting and billing audits.",
+    stack: ["Node.js", "UPI gateway", "REST API", "Automation"],
     href: "#",
-    repo: "#",
     hue: 45,
+  },
+  {
+    title: "GamerzYash",
+    year: "Resigned",
+    kind: "Community Manager",
+    blurb:
+      "Community server for the GamerzYash YouTube channel. Managed moderation, events, server infrastructure and platform operations.",
+    stack: ["Community", "Minecraft", "Social media"],
+    href: "#",
+    hue: 18,
   },
 ];
 
 export const stack: { group: string; items: string[] }[] = [
   {
-    group: "Frontend",
-    items: ["TypeScript", "React", "Next.js", "GSAP", "Three.js", "Tailwind"],
-  },
-  {
-    group: "Backend",
-    items: ["Node.js", "Go", "Python", "GraphQL", "tRPC", "REST"],
+    group: "Languages",
+    items: ["JS / TS", "Node.js", "Python", "HTML / CSS", "Discord.js", "Webhooks"],
   },
   {
     group: "Data",
-    items: ["Postgres", "Redis", "MongoDB", "Prisma", "ClickHouse"],
+    items: ["PostgreSQL", "MySQL", "MariaDB", "SQLite", "Redis"],
   },
   {
-    group: "Ops",
-    items: ["Docker", "AWS", "Vercel", "CI/CD", "Linux", "Git"],
+    group: "Bots",
+    items: ["Discord API", "Slash commands", "Verification", "UPI / Stripe", "n8n"],
+  },
+  {
+    group: "Infra",
+    items: ["Linux", "Docker", "Nginx", "Traefik", "Cloudflare", "Proxmox", "Pterodactyl", "Coolify"],
+  },
+  {
+    group: "Cloud",
+    items: ["AWS", "Oracle Cloud", "GCP", "Hetzner", "Vercel", "Netlify"],
+  },
+  {
+    group: "Tools",
+    items: ["Git", "GitHub", "VS Code", "Claude", "Figma", "Notion"],
   },
 ];
 
 export const timeline = [
   {
-    when: "2025 — Now",
-    title: "Software Engineer",
-    org: "Company One",
-    text: "Own the realtime platform end to end. Cut p95 latency by 62% and rebuilt the design system the whole product now runs on.",
+    when: "2024 — Now",
+    title: "Full-Stack & AI Systems",
+    org: "Current focus",
+    text: "Exploring full-stack development, automation systems, APIs, AI-assisted tools and more practical, software-focused building.",
   },
   {
-    when: "2024 — 2025",
-    title: "Frontend Developer",
-    org: "Studio Two",
-    text: "Built award-chasing marketing sites and interactive campaigns with WebGL, GSAP and a lot of stubbornness.",
+    when: "2023 — Now",
+    title: "VPS & Cloud Engineering",
+    org: "Infrastructure",
+    text: "Hands-on deployment, hosting tools, Linux-based systems, reverse proxy setups and service management.",
   },
   {
-    when: "2023 — 2024",
-    title: "Freelance Developer",
-    org: "Independent",
-    text: "Shipped 10+ products for startups — MVPs, dashboards, e-commerce — from first commit to production.",
+    when: "2021 — 2023",
+    title: "Community Leadership",
+    org: "Discord communities",
+    text: "Ran Discord communities through support systems, permissions, role setup, structure and technical organisation.",
   },
   {
-    when: "2022",
-    title: "Hello, World",
-    org: "Where it started",
-    text: "Wrote my first line of code, broke production on a side project, and never looked back.",
+    when: "2021",
+    title: "Where it started",
+    org: "Minecraft & Discord",
+    text: "Started with Minecraft servers and Discord communities. Working on permissions, setup and structure gave me my first real interest in how systems work.",
   },
 ];

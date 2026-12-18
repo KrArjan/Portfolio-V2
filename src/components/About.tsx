@@ -24,7 +24,8 @@ export default function About() {
       // counters
       gsap.utils.toArray<HTMLElement>(".stat__num").forEach((el) => {
         const end = Number(el.dataset.v);
-        const o = { v: 0 };
+        // years (e.g. 2021) count up from just below, not from 0
+        const o = { v: end > 1000 ? end - 30 : 0 };
         gsap.to(o, {
           v: end,
           duration: 2,
@@ -74,7 +75,7 @@ export default function About() {
           </div>
           <div>
             <span className="dim">MODE</span>
-            Ship → Measure → Refine
+            {profile.mode}
           </div>
         </aside>
       </div>

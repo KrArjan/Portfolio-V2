@@ -7,6 +7,10 @@ export type IconName =
   | "instagram"
   | "x"
   | "mail"
+  | "discord"
+  | "reddit"
+  | "steam"
+  | "spotify"
   | "resume"
   | "arrow"
   | "soundOn"
@@ -56,6 +60,40 @@ const P: Record<IconName, React.ReactNode> = {
     <>
       <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
       <path d="m3.5 6.5 8.5 6 8.5-6" />
+    </>
+  ),
+  // line-drawn versions of the brand marks, in the same stroke style as the rest of the set
+  discord: (
+    <>
+      <path d="M7.5 6.2a14 14 0 0 1 9 0l1.3-1.7c1.9.4 3.3 1.1 4.2 1.9 1 2.6 1.6 6 1.4 10.2-1.4 1.4-3 2.2-4.8 2.7l-1.2-1.8c-1.1.4-2.4.6-3.4.6s-2.3-.2-3.4-.6l-1.2 1.8c-1.8-.5-3.4-1.3-4.8-2.7C.4 12.4 1 9 2 6.4c.9-.8 2.3-1.5 4.2-1.9Z" />
+      <circle cx="9" cy="12.2" r="1.4" fill="currentColor" stroke="none" />
+      <circle cx="15" cy="12.2" r="1.4" fill="currentColor" stroke="none" />
+    </>
+  ),
+  reddit: (
+    <>
+      <ellipse cx="12" cy="14.5" rx="8.5" ry="6" />
+      <circle cx="19.6" cy="9.6" r="1.8" />
+      <circle cx="4.4" cy="9.6" r="1.8" />
+      <path d="m12 8.5 1.3-5 4.2 1" />
+      <circle cx="18.6" cy="4.5" r="1.3" />
+      <circle cx="9" cy="13.5" r="1.1" fill="currentColor" stroke="none" />
+      <circle cx="15" cy="13.5" r="1.1" fill="currentColor" stroke="none" />
+      <path d="M9 17.2c1.8 1.2 4.2 1.2 6 0" />
+    </>
+  ),
+  steam: (
+    <>
+      <circle cx="12" cy="12" r="9.5" />
+      <circle cx="15.5" cy="9" r="2.6" />
+      <circle cx="9" cy="15.5" r="1.8" />
+      <path d="m2.8 13.8 4.6 1.9M10.6 14.3l3.1-3.4" />
+    </>
+  ),
+  spotify: (
+    <>
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="M7 9.3c3.5-1 7.3-.7 10.3.9M7.6 12.5c2.9-.8 6-.5 8.5.8M8.2 15.5c2.3-.6 4.6-.4 6.6.6" />
     </>
   ),
   resume: (

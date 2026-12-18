@@ -9,7 +9,7 @@ import DotField from "./DotField";
 import Icon from "./Icons";
 import Lanyard from "./Lanyard";
 
-const WORDS = ["interfaces", "systems", "experiences", "products", "tools"];
+const WORDS = ["bots", "web tools", "automation", "systems", "backends"];
 
 function Word({ text, className }: { text: string; className?: string }) {
   return (
@@ -147,7 +147,7 @@ export default function Hero() {
 
         <div className="hero__foot hero__fade">
           <div className="iconrow">
-            {profile.socials.map((s) => (
+            {profile.socials.slice(0, 5).map((s) => (
               <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} data-cursor={s.label}>
                 <Icon name={s.icon} size={17} />
               </a>
