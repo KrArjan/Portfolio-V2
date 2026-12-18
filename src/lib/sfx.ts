@@ -28,8 +28,10 @@ class SfxEngine {
       this.master = this.ctx.createGain();
       this.master.gain.value = 0.55;
       const comp = this.ctx.createDynamicsCompressor();
-      comp.threshold.value = -18;
-      comp.ratio.value = 4;
+      comp.threshold.value = -12;
+      comp.ratio.value = 3;
+      comp.attack.value = 0.005;
+      comp.release.value = 0.12;
       this.analyser = this.ctx.createAnalyser();
       this.analyser.fftSize = 64;
       this.master.connect(comp);
@@ -61,6 +63,8 @@ class SfxEngine {
 
   /** first user gesture: create/resume the audio context */
   unlock() {
+    // the browser can suspend/interrupt audio later (device change, tab sleep): wake it on any gesture
+    if (this.ctx && this.ctx.state !== "running") this.ctx.resume().catch(() => {});
     if (this.unlocked) return;
     this.init();
     this.unlocked = true;
@@ -285,13 +289,25 @@ class SfxEngine {
     setTimeout(() => src.stop(), 300);
     this.airNodes = null;
   }
-  /** call every scroll frame with |velocity| in px/frame */
+  /** glide a param toward v, replacing any pending automation instead of piling it up */
+  private glide(p: AudioParam, v: number, tc: number) {
+    const t = this.ctx!.currentTime;
+    p.cancelScheduledValues(t);
+    p.setTargetAtTime(v, t, tc);
+  }
+
+  /** call every scroll frame with |velocity| in px/frame (throttled internally) */
+  private airK = -1;
+  private airAt = 0;
   air(speed: number) {
     if (!this.ready() || !this.airNodes) return;
-    const k = Math.min(1, speed / 60);
-    const t = this.ctx!.currentTime;
-    this.airNodes.gain.gain.setTargetAtTime(k * k * 0.22, t, 0.08);
-    this.airNodes.filter.frequency.setTargetAtTime(500 + k * 3200, t, 0.1);
+    const k = Math.round(Math.min(1, speed / 60) * 20) / 20;
+    const now = performance.now();
+    if (k === this.airK || now - this.airAt < 40) return;
+    this.airK = k;
+    this.airAt = now;
+    this.glide(this.airNodes.gain.gain, k * k * 0.12, 0.08);
+    this.glide(this.airNodes.filter.frequency, 500 + k * 3200, 0.1);
   }
 
   // ── warp riser for the zoom-through, pitch follows scroll progress ──
@@ -318,14 +334,18 @@ class SfxEngine {
     o2.start();
     this.warpNodes = { o1, o2, g, f };
   }
+  private warpP = -1;
   warpSet(p: number) {
     if (!this.warpNodes || !this.ctx) return;
-    const t = this.ctx.currentTime;
+    const q = Math.round(p * 100) / 100;
+    if (q === this.warpP) return;
+    this.warpP = q;
     const { o1, o2, g, f } = this.warpNodes;
-    o1.frequency.setTargetAtTime(45 + p * p * 260, t, 0.05);
-    o2.frequency.setTargetAtTime(90 + p * p * 520, t, 0.05);
-    f.frequency.setTargetAtTime(250 + p * 5000, t, 0.05);
-    g.gain.setTargetAtTime(p < 0.02 ? 0 : 0.03 + p * 0.09, t, 0.06);
+    this.glide(o1.frequency, 45 + q * q * 260, 0.05);
+    this.glide(o2.frequency, 90 + q * q * 520, 0.05);
+    this.glide(f.frequency, 250 + q * 4000, 0.05);
+    // kept well under the other sounds so the compressor doesn't duck them
+    this.glide(g.gain, q < 0.02 ? 0 : 0.015 + q * 0.045, 0.06);
   }
   warpStop(burst = false) {
     if (!this.warpNodes || !this.ctx) return;
@@ -336,6 +356,7 @@ class SfxEngine {
       o2.stop();
     }, 400);
     this.warpNodes = null;
+    this.warpP = -1;
     if (burst) this.impact();
   }
 

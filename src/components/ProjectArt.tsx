@@ -19,7 +19,15 @@ export default function ProjectArt({ hue, seed }: { hue: number; seed: number })
       hover = 0,
       hoverT = 0;
     const m = { x: 0.5, y: 0.5 };
-    const paths: Path2D[] = [];
+    // reused every frame (no garbage → no GC hitches on long sessions)
+    let dotX = new Float32Array(0),
+      dotY = new Float32Array(0),
+      dotR = new Float32Array(0),
+      dotB = new Uint8Array(0);
+    const B = 12;
+    const bg = `hsl(${hue} 30% 6%)`;
+    let styles: string[] = [];
+    let stylesHover = -1;
 
     const resize = () => {
       const dpr = 1; // dot art reads the same at 1x and costs a quarter of the pixels
@@ -52,7 +60,7 @@ export default function ProjectArt({ hue, seed }: { hue: number; seed: number })
       if (!visible || !w) return;
       hover += (hoverT - hover) * 0.06;
       const t = time / 1000 * (0.6 + hover * 1.2) + seed * 10;
-      ctx.fillStyle = `hsl(${hue} 30% 6%)`;
+      ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
       const s1x = w * (0.5 + 0.3 * Math.sin(t * 0.4 + seed));
@@ -63,8 +71,14 @@ export default function ProjectArt({ hue, seed }: { hue: number; seed: number })
       const freq = 0.045 + (seed % 3) * 0.01;
 
       // bucket dots by brightness: one path + one fill per bucket instead of one per dot
-      const B = 12;
-      for (let k = 0; k < B; k++) paths[k] = new Path2D();
+      const cap = Math.ceil(w / cell + 1) * Math.ceil(h / cell + 1);
+      if (dotX.length < cap) {
+        dotX = new Float32Array(cap);
+        dotY = new Float32Array(cap);
+        dotR = new Float32Array(cap);
+        dotB = new Uint8Array(cap);
+      }
+      let n = 0;
       for (let y = cell / 2; y < h; y += cell) {
         for (let x = cell / 2; x < w; x += cell) {
           const d1 = Math.hypot(x - s1x, y - s1y);
@@ -72,15 +86,32 @@ export default function ProjectArt({ hue, seed }: { hue: number; seed: number })
           const v = (Math.sin(d1 * freq - t * 2) + Math.sin(d2 * freq - t * 2.4)) * 0.25 + 0.5;
           const r = v * v * cell * 0.55;
           if (r < 0.4) continue;
-          const p = paths[Math.min(B - 1, (v * B) | 0)];
-          p.moveTo(x + r, y);
-          p.arc(x, y, r, 0, Math.PI * 2);
+          dotX[n] = x;
+          dotY[n] = y;
+          dotR[n] = r;
+          dotB[n] = Math.min(B - 1, (v * B) | 0);
+          n++;
         }
       }
+      // colour strings only rebuilt when the hover glow actually changes
+      const hq = Math.round(hover * 20);
+      if (hq !== stylesHover) {
+        stylesHover = hq;
+        const hv = hq / 20;
+        styles = Array.from({ length: B }, (_, k) => {
+          const v = (k + 0.5) / B;
+          return `hsl(${(hue + v * 40) % 360} ${60 + hv * 30}% ${35 + v * 30 + hv * 10}%)`;
+        });
+      }
       for (let k = 0; k < B; k++) {
-        const v = (k + 0.5) / B;
-        ctx.fillStyle = `hsl(${(hue + v * 40) % 360} ${60 + hover * 30}% ${35 + v * 30 + hover * 10}%)`;
-        ctx.fill(paths[k]);
+        ctx.beginPath();
+        for (let i = 0; i < n; i++) {
+          if (dotB[i] !== k) continue;
+          ctx.moveTo(dotX[i] + dotR[i], dotY[i]);
+          ctx.arc(dotX[i], dotY[i], dotR[i], 0, Math.PI * 2);
+        }
+        ctx.fillStyle = styles[k];
+        ctx.fill();
       }
     };
     raf = requestAnimationFrame(draw);
