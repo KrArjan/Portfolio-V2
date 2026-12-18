@@ -89,7 +89,7 @@ export default function Contact() {
   return (
     <section className="section contact" id="contact" ref={root}>
       <div className="contact__glow" aria-hidden />
-      <p className="mono small accent" data-reveal="fade">05 — Open channel</p>
+      <p className="mono small accent" data-reveal="fade">06 — Open channel</p>
       <h2 className="contact__big display skew-on-scroll">
         <span className="shead__mask">
           <span className="shead__line">Let&apos;s make</span>

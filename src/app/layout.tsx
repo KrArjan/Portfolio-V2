@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, JetBrains_Mono, Instrument_Serif, Geist_Mono } from "next/font/google";
 import { profile } from "@/data/profile";
+import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION, KEYWORDS, FULL_NAME, structuredData } from "@/data/site";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
@@ -20,12 +21,46 @@ const serif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: `${profile.firstName} ${profile.lastName} — ${profile.role}`,
-  description: profile.tagline,
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: `%s · ${FULL_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: `${FULL_NAME} — Portfolio`,
+  keywords: KEYWORDS,
+  authors: [{ name: FULL_NAME, url: SITE_URL }],
+  creator: FULL_NAME,
+  publisher: FULL_NAME,
+  category: "technology",
+  alternates: { canonical: "/" },
+  formatDetection: { email: false, telephone: false, address: false },
+  openGraph: {
+    type: "profile",
+    url: "/",
+    siteName: `${FULL_NAME} — Portfolio`,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    locale: "en_US",
+    firstName: "Arjan",
+    lastName: "Kumar",
+    username: "KrArjan",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    creator: "@KrArjan_",
+    site: "@KrArjan_",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  other: { "contact:email": profile.email },
 };
 
 export const viewport: Viewport = {
   themeColor: "#07070a",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -40,7 +75,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {/* structured data: who this is, the site, the work and the FAQ (search + AI answer engines) */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()).replace(/</g, "\\u003c") }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

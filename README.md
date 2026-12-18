@@ -1,20 +1,27 @@
 <div align="center">
 
-<img src="docs/media/loader.webp" alt="Loader: tile grid flickers, name decodes, tiles flip away to reveal the hero" width="100%" />
+<img src="docs/media/loader.webp" alt="Arjan Kumar portfolio loader: a tile grid flickers, the name decodes, then the tiles flip away to reveal the hero" width="100%" />
 
-# Portfolio V2
+# Arjan Kumar — Portfolio V2
 
-**A dark, sound-reactive developer portfolio where every scroll is a transition.**
+**A dark, sound-reactive developer portfolio where every scroll is a transition.**<br/>
+The personal site of **Arjan Kumar (KrArjan)**, a student developer from India building Discord bots, automation systems, web tools and backend infrastructure.
 
 Next.js 16 · React 19 · GSAP · Lenis · Web Audio. No audio files, no 3D libraries, no UI kit.
+
+<a href="https://portfolio-v2-beta-beige.vercel.app"><img src="https://img.shields.io/badge/▶%20View%20the%20live%20site-9d8cff?style=for-the-badge&labelColor=07070a" alt="View the live site" height="38" /></a>
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-000?logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)](https://react.dev)
 [![GSAP](https://img.shields.io/badge/GSAP-3.15-0ae448?logo=greensock&logoColor=black)](https://gsap.com)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-![Sound](https://img.shields.io/badge/sound-100%25%20synthesised-9d8cff)
+![Sound](https://img.shields.io/badge/sound-100%25%20synthesised-9d8cff)<br/>
+![Lighthouse Performance](https://img.shields.io/badge/Performance-99-0cce6b?logo=lighthouse&logoColor=white)
+![Lighthouse Accessibility](https://img.shields.io/badge/Accessibility-100-0cce6b?logo=lighthouse&logoColor=white)
+![Lighthouse Best Practices](https://img.shields.io/badge/Best%20Practices-100-0cce6b?logo=lighthouse&logoColor=white)
+![Lighthouse SEO](https://img.shields.io/badge/SEO-100-0cce6b?logo=lighthouse&logoColor=white)
 
-[**Tour**](#-the-tour) · [**Quick start**](#-quick-start) · [**Make it yours**](#-make-it-yours) · [**Sound design**](#-sound-design) · [**Easter eggs**](#-easter-eggs) · [**Under the hood**](#-under-the-hood)
+[**Tour**](#-the-tour) · [**Quick start**](#-quick-start) · [**Make it yours**](#-make-it-yours) · [**SEO & AI-ready**](#-seo-aeo--geo) · [**Sound design**](#-sound-design) · [**Easter eggs**](#-easter-eggs) · [**Under the hood**](#-under-the-hood) · [**Author**](#-about-the-author)
 
 </div>
 
@@ -37,7 +44,8 @@ flowchart LR
     D --> E[Work reel]
     E --> F[Stack keyboard]
     F --> G[Timeline]
-    G --> H[Contact]
+    G --> Q[Quick answers]
+    Q --> H[Contact]
     H --> I([Footer])
     style D fill:#9d8cff,stroke:#9d8cff,color:#07070a
 ```
@@ -67,7 +75,7 @@ At the top it's a wide open bar. Scroll, and it **shrinks into a floating glass 
 ### Fly through the O
 <img src="docs/media/zoom.webp" alt="Zooming through the O in THE WORK into the projects section" />
 
-"THE WORK" locks in place while you scroll **straight through the hole in the O**. Light streaks rush past, a rising synth sound climbs in pitch, and you land on the projects with a deep hit.
+"THE WORK" locks in place and one small scroll **dives straight through the hole in the O**: it plays through on its own in about a second, with light streaks and a rising synth, and lands on the projects with a deep hit. Scroll back and it rewinds.
 
 </td>
 <td width="50%" valign="top">
@@ -75,7 +83,7 @@ At the top it's a wide open bar. Scroll, and it **shrinks into a floating glass 
 ### Change the channel
 <img src="docs/media/work.webp" alt="Horizontal project reel with generative cover art" />
 
-Projects play as a **sideways reel of TV channels** that you move through by scrolling. Every cover is drawn live by code, and the cards tilt in 3D as they pass.
+Projects (NullByte, DynoXium, SkyCastle, a UPI payment bot…) play as a **sideways reel of TV channels** that you move through by scrolling. Every cover is drawn live by code, and the cards tilt in 3D as they pass. On phones the reel becomes a vertical list.
 
 </td>
 </tr>
@@ -134,9 +142,9 @@ npm run dev            # → http://localhost:3000
 export const profile = {
   firstName: "ARJAN",
   lastName: "KUMAR",
-  role: "Full-Stack Developer",
+  role: "Student Developer",
   location: "India",
-  // about text, stats, timezone for the live clock…
+  // tagline, about, stats, timezone for the live clock, footer status…
 };
 ```
 
@@ -152,11 +160,11 @@ The loader, nav, hero, ID card and footer wordmark all read their text from here
 socials: [
   { label: "GitHub",   href: "https://github.com/you",   icon: "github" },
   { label: "LinkedIn", href: "https://linkedin.com/in/you", icon: "linkedin" },
-  // icon: github | linkedin | instagram | x | resume | mail …
+  // icon: github | linkedin | discord | x | mail | reddit | steam | spotify | instagram | resume
 ]
 ```
 
-The icons are inline SVGs in [`Icons.tsx`](src/components/Icons.tsx). To add one, add a path there and its name to `IconName`.
+The first five socials also form the icon row in the hero. The icons are inline SVGs in [`Icons.tsx`](src/components/Icons.tsx). To add one, add a path there and its name to `IconName`.
 </details>
 
 <details>
@@ -167,6 +175,20 @@ The icons are inline SVGs in [`Icons.tsx`](src/components/Icons.tsx). To add one
 - **Projects** become cards in the Work reel, each with generated cover art. Change its `hue` to recolour the cover.
 - **Stack** entries become the keys of a playable keyboard, and each one plays a note.
 - **Timeline** entries draw in along a glowing line as you scroll.
+</details>
+
+<details>
+<summary><b>🌐 Domain, SEO text and FAQ</b></summary>
+
+<br/>
+
+Search and sharing settings live in [`src/data/site.ts`](src/data/site.ts): the page title, description, keywords and the **Quick answers** FAQ (shown on the page and sent to search engines as structured data).
+
+When you move to your own domain, set one environment variable in Vercel and every canonical URL, sitemap entry, social card and structured-data link follows:
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://your-domain.dev
+```
 </details>
 
 <details>
@@ -200,6 +222,35 @@ Put a `data-reveal` attribute on any element and [`Reveals.tsx`](src/components/
 | `data-reveal="clip"` | Wipe open from the bottom |
 | `data-reveal="stagger"` | Children cascade in one after another |
 | `class="skew-on-scroll"` | Leans with your scroll speed |
+</details>
+
+---
+
+## 🔎 SEO, AEO & GEO
+
+Built to be found by search engines, quoted by answer engines and understood by AI assistants. Everything is generated from the same data file, so it never drifts from what's on the page.
+
+| | What ships |
+|---|---|
+| **Search (SEO)** | Title and description, canonical URL, Open Graph and Twitter cards with a generated 1200×630 preview image, icons, web manifest, `robots.txt`, `sitemap.xml` |
+| **Structured data** | One JSON-LD graph: `Person` (with every profile in `sameAs`), `WebSite`, `ProfilePage`, the projects as an `ItemList`, and `FAQPage` |
+| **Answer engines (AEO)** | A visible *Quick answers* section: short, answer-first replies to "who is…", "what does he build…", "how to contact…" |
+| **AI assistants (GEO)** | [`/llms.txt`](https://portfolio-v2-beta-beige.vercel.app/llms.txt): a plain-text profile for language models; AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended…) explicitly allowed |
+| **Crawlable by default** | Every section, including collapsed FAQ answers, is in the server-rendered HTML, with one `h1` and an ordered heading outline |
+
+<details>
+<summary><b>Lighthouse scores</b></summary>
+
+<br/>
+
+Measured on the production build with Lighthouse 13:
+
+| | Performance | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|
+| Desktop | 99–100 | 100 | 100 | 100 |
+| Mobile | 84–89 | 100 | 100 | 100 |
+
+Mobile performance is held back by the start-up cost of the animation system under Lighthouse's 4× CPU slowdown; everything else is maxed.
 </details>
 
 ---
@@ -269,8 +320,11 @@ $ clear | exit
 ```text
 src/
 ├─ app/
-│  ├─ layout.tsx        fonts + scroll-to-top-before-paint script
-│  ├─ page.tsx          section order
+│  ├─ layout.tsx        fonts, metadata, JSON-LD, scroll-to-top-before-paint script
+│  ├─ page.tsx          section order (Suspense-chunked hydration)
+│  ├─ opengraph-image   generated social preview (also twitter-image, icon, apple-icon)
+│  ├─ robots.ts · sitemap.ts · manifest.ts
+│  ├─ llms.txt/         plain-text profile for AI assistants
 │  └─ globals.css       all styles (one file, organised by section)
 ├─ components/
 │  ├─ Experience.tsx    Lenis smooth scroll, shutter transitions, global SFX
@@ -282,9 +336,13 @@ src/
 │  ├─ Work.tsx          pinned horizontal reel
 │  ├─ Reveals.tsx       data-reveal system
 │  ├─ Terminal.tsx      hidden terminal
+│  ├─ Faq.tsx           quick answers (mirrors the FAQ structured data)
 │  └─ …                 About, Stack, Timeline, Contact, Footer, Cursor, Marquee
-├─ data/profile.ts      ← all content
+├─ data/
+│  ├─ profile.ts        ← all content
+│  └─ site.ts           ← site URL, SEO text, FAQ, structured data, llms.txt
 └─ lib/
+   ├─ idle.ts           runs setup work one small task at a time after load
    ├─ sfx.ts            procedural audio engine
    ├─ scramble.ts       text-decode effect
    └─ theme.ts          reads the accent colour for canvases
@@ -309,16 +367,32 @@ src/
 <br/>
 
 - Fully static build, with no data fetching at runtime.
-- The dot grid and project covers stop drawing when they're off-screen.
+- Heavy setup runs as a queue of small tasks after load, and hydration is split into chunks, so the page never blocks for long.
+- Phones and touch devices get a lighter rendering path: no grain or backdrop blurs, 1× canvases, one-shot reveals.
+- The dot grid, project covers, ID card physics and marquee stop when they're off-screen.
 - Only `transform`, `opacity` and `filter` are animated, so nothing triggers layout work.
 - Fonts load through `next/font`, so text doesn't flash or shift as they arrive.
 </details>
 
 ---
 
-<div align="center">
+## 👋 About the author
 
-<img src="docs/media/hero.jpg" alt="Hero section" width="100%" />
+<img src="docs/media/hero.jpg" alt="Hero of Arjan Kumar's portfolio: name, role and the hanging ID card" width="100%" />
+
+**Arjan Kumar** ([@KrArjan](https://github.com/KrArjan)) is a student developer from India, building since 2021: Discord bots and community systems, automation, web tools and backend infrastructure. Founder of **NullByte**, currently building the **DynoXium** cloud hosting platform.
+
+<p>
+<a href="https://portfolio-v2-beta-beige.vercel.app"><img src="https://img.shields.io/badge/Website-07070a?style=flat-square&logo=vercel&logoColor=white" alt="Website" /></a>
+<a href="https://www.linkedin.com/in/krarjan/"><img src="https://img.shields.io/badge/LinkedIn-0a66c2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+<a href="https://x.com/KrArjan_"><img src="https://img.shields.io/badge/X-000?style=flat-square&logo=x&logoColor=white" alt="X" /></a>
+<a href="https://discord.com/users/606851356854321171"><img src="https://img.shields.io/badge/Discord-5865f2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
+<a href="mailto:krarjanwork@gmail.com"><img src="https://img.shields.io/badge/Email-9d8cff?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
+</p>
+
+---
+
+<div align="center">
 
 Designed and built by **Arjan Kumar** · Inspired by the craft of the creative-dev community.<br/>
 If it made you scroll twice, leave a ⭐

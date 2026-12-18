@@ -1,0 +1,10 @@
+/* TEAM */
+Developer: Arjan Kumar (KrArjan)
+Contact: krarjanwork [at] gmail.com
+GitHub: https://github.com/KrArjan
+From: India
+
+/* SITE */
+Standards: HTML5, CSS3, JSON-LD
+Built with: Next.js, React, GSAP, Lenis, Web Audio API
+Source: https://github.com/KrArjan/Portfolio-V2

@@ -14,6 +14,7 @@ import Terminal from "@/components/Terminal";
 import ZoomThrough from "@/components/ZoomThrough";
 import Footer from "@/components/Footer";
 import Reveals from "@/components/Reveals";
+import Faq from "@/components/Faq";
 
 export default function Home() {
   return (
@@ -36,6 +37,7 @@ export default function Home() {
         <Suspense>
           <Stack />
           <Timeline />
+          <Faq />
         </Suspense>
         <Suspense>
           <Contact />
