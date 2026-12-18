@@ -100,11 +100,12 @@ html.has-cursor * {
 .accent {
   color: var(--accent);
 }
+/* accent words in headings: same upright display font, picked out in the accent colour */
 em {
-  font-family: var(--font-serif), serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-family: inherit;
+  font-style: normal;
+  font-weight: inherit;
+  letter-spacing: inherit;
   color: var(--accent);
 }
 
