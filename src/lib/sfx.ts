@@ -3,8 +3,6 @@
 
 type Listener = (on: boolean) => void;
 
-const PENTA = [0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24, 27];
-
 class SfxEngine {
   ctx: AudioContext | null = null;
   master: GainNode | null = null;
@@ -236,11 +234,53 @@ class SfxEngine {
   }
 
   // musical note on a pentatonic scale — used by the stack "keyboard"
-  note(i: number) {
-    const semis = PENTA[((i % PENTA.length) + PENTA.length) % PENTA.length];
-    const f = 220 * Math.pow(2, semis / 12);
-    this.tone(f, { type: "triangle", dur: 0.6, vol: 0.14, attack: 0.008 });
-    this.tone(f * 2, { type: "sine", dur: 0.35, vol: 0.05, detune: 6 });
+  /** stack pads: a warm electric-piano note. i = scale step, vel 0..1, pan -1..1 */
+  pad(i: number, vel = 0.6, pan = 0, delay = 0) {
+    if (!this.ready()) return;
+    const ctx = this.ctx!;
+    const t = ctx.currentTime + delay;
+    const f = 98 * Math.pow(2, (Math.floor(i / 5) * 12 + [0, 3, 5, 7, 10][i % 5]) / 12);
+    const end = t + 1.5;
+    const out = ctx.createGain();
+    out.gain.setValueAtTime(0.0001, t);
+    out.gain.exponentialRampToValueAtTime(0.2 * vel, t + 0.006);
+    out.gain.exponentialRampToValueAtTime(0.0001, end);
+    // the modulator's quick decay gives the struck "tine", then leaves a round tone
+    const car = ctx.createOscillator();
+    car.frequency.value = f;
+    const mod = ctx.createOscillator();
+    mod.frequency.value = f * 2;
+    const depth = ctx.createGain();
+    depth.gain.setValueAtTime(f * (0.5 + vel * 1.6), t);
+    depth.gain.exponentialRampToValueAtTime(f * 0.05, t + 0.35);
+    mod.connect(depth);
+    depth.connect(car.frequency);
+    car.connect(out);
+    const p = ctx.createStereoPanner();
+    p.pan.value = Math.max(-1, Math.min(1, pan));
+    out.connect(p);
+    p.connect(this.master!);
+    const send = ctx.createGain();
+    send.gain.value = 0.5;
+    p.connect(send);
+    send.connect(this.room());
+    car.start(t);
+    mod.start(t);
+    car.stop(end);
+    mod.stop(end);
+    car.onended = () => send.disconnect();
+  }
+
+  /** soft low knock under a pressed pad */
+  thump() {
+    this.tone(92, { type: "sine", dur: 0.16, vol: 0.3, slideTo: 46 });
+    this.noiseBurst({ dur: 0.05, vol: 0.05, from: 900, to: 300 });
+  }
+
+  /** the pads arriving: a quiet rolled chord over a low swell */
+  padsIn() {
+    [0, 2, 3, 5, 7, 10].forEach((n, k) => this.pad(n, 0.32, (k / 5 - 0.5) * 1.2, 0.1 + k * 0.11));
+    this.noiseBurst({ dur: 0.9, vol: 0.05, from: 180, to: 1400 });
   }
 
   boot() {

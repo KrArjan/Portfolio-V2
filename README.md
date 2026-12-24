@@ -42,7 +42,7 @@ flowchart LR
     B --> C[About]
     C --> D{{"THE WORK<br/>zoom-through"}}
     D --> E[Work reel]
-    E --> F[Stack keyboard]
+    E --> F[Stack pads]
     F --> G[Timeline]
     G --> Q[Quick answers]
     Q --> H[Contact]
@@ -173,7 +173,7 @@ The first five socials also form the icon row in the hero. The icons are inline 
 <br/>
 
 - **Projects** become cards in the Work reel, each with generated cover art. Change its `hue` to recolour the cover.
-- **Stack** entries become the keys of a playable keyboard, and each one plays a note.
+- **Stack** entries become the pads of a playable 6×6 pad machine, each with its logo and its own note. A new tool needs an entry in [`tech.ts`](src/data/tech.ts) and a symbol in `public/stack.svg`.
 - **Timeline** entries draw in along a glowing line as you scroll.
 </details>
 
@@ -267,7 +267,7 @@ Every sound is **synthesised live** in [`src/lib/sfx.ts`](src/lib/sfx.ts) with t
 | Navbar morph | A rising chirp into the capsule, a falling one back out |
 | Hover / click | Soft ticks and clicks |
 | Section jumps | A whoosh through the frequency shutter |
-| Stack keys | Musical notes (pentatonic, so they always sound good together) |
+| Stack pads | Warm electric-piano notes that always sound good together, panned across the grid; pressing adds a soft thump, groups strum |
 | ID card | A grab, a release and strap clinks |
 | Loader | Tiny digital blips |
 
@@ -276,25 +276,13 @@ Every sound is **synthesised live** in [`src/lib/sfx.ts`](src/lib/sfx.ts) with t
 ## 🥚 Easter eggs
 
 <details>
-<summary><b>Press <kbd>/</kbd> anywhere</b>: a hidden terminal</summary>
+<summary><b>Press <kbd>/</kbd> anywhere</b>: ask me anything</summary>
 
 <br/>
 
-```text
-$ help        list commands
-$ whoami      who built this
-$ projects    list the work
-$ stack       tools of the trade
-$ socials     where to find me
-$ goto work   fly to a section
-$ sound off   mute / unmute
-$ hire        😏
-$ sudo …      nice try
-$ rm -rf /    …go on
-$ clear | exit
-```
+Type a normal question ("what are you building?", "do you know docker", typos welcome) and get an answer with cards, or tap a quick question. It runs in the browser with no AI service or API key, and answers only from [`profile.ts`](src/data/profile.ts), so it never makes things up. The matching lives in [`ask.ts`](src/lib/ask.ts).
 
-<kbd>↑</kbd>/<kbd>↓</kbd> step through your command history, and <kbd>Esc</kbd> closes the terminal.
+Shortcuts: `take me to work`, `sound off`, `clear`, `exit`. <kbd>↑</kbd>/<kbd>↓</kbd> step through your questions, and <kbd>Esc</kbd> closes it.
 </details>
 
 <details>
@@ -304,7 +292,7 @@ $ clear | exit
 
 - Double-click the ID card to flip it over.
 - Click anywhere on the hero's dot grid to send out a ripple.
-- Play a tune on the stack keyboard.
+- Play a tune on the stack pads, or strum a whole group.
 - Hover the giant footer name.
 </details>
 
@@ -335,7 +323,7 @@ src/
 │  ├─ ZoomThrough.tsx   pinned "THE WORK" warp
 │  ├─ Work.tsx          pinned horizontal reel
 │  ├─ Reveals.tsx       data-reveal system
-│  ├─ Terminal.tsx      hidden terminal
+│  ├─ Terminal.tsx      ask-me-anything terminal
 │  ├─ Faq.tsx           quick answers (mirrors the FAQ structured data)
 │  └─ …                 About, Stack, Timeline, Contact, Footer, Cursor, Marquee
 ├─ data/

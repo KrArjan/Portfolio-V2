@@ -90,7 +90,7 @@ export default function Experience({ children }: { children: React.ReactNode }) 
 
   // global UI sounds: hover + click on anything interactive
   useEffect(() => {
-    const sel = "a, button, [data-sfx]";
+    const sel = "a, button:not([data-silent]), [data-sfx]";
     let last: Element | null = null;
     const over = (e: PointerEvent) => {
       const el = (e.target as Element).closest(sel);
