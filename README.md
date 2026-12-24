@@ -75,7 +75,7 @@ At the top it's a wide open bar. Scroll, and it **shrinks into a floating glass 
 ### Fly through the O
 <img src="docs/media/zoom.webp" alt="Zooming through the O in THE WORK into the projects section" />
 
-"THE WORK" locks in place and one small scroll **dives straight through the hole in the O**: it plays through on its own in about a second, with light streaks and a rising synth, and lands on the projects with a deep hit. Scroll back and it rewinds.
+"THE WORK" locks in place and one small scroll **dives straight through the hole in the O**: it plays through on its own in about a second, with light streaks over a low, building drone, a split second of silence, then a heavy sub hit as you land on the projects. Scroll back and it rewinds.
 
 </td>
 <td width="50%" valign="top">
@@ -262,7 +262,7 @@ Every sound is **synthesised live** in [`src/lib/sfx.ts`](src/lib/sfx.ts) with t
 | Moment | What you hear |
 |---|---|
 | Scrolling | Wind that swells and brightens with scroll speed, and goes silent when you stop |
-| Diving into "THE WORK" | A rising synth whose pitch follows your scroll, ending in a deep hit with a shimmer |
+| Diving into "THE WORK" | A low drone and dark air that build as you go in, with a pulse that speeds up, a held breath of silence, then a sub drop and a low brass-like chord ringing out in a synthesised hall |
 | 3D reveals | An airy swoosh, panned left or right to match the swing |
 | Navbar morph | A rising chirp into the capsule, a falling one back out |
 | Hover / click | Soft ticks and clicks |

@@ -45,6 +45,7 @@ export default function Lanyard({ start }: { start: boolean }) {
       dpr = 1,
       seg = 22,
       scale = 1,
+      floor = 0,
       raf = 0;
 
     const pts: P[] = [];
@@ -59,7 +60,10 @@ export default function Lanyard({ start }: { start: boolean }) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       anchor.x = w * 0.5;
       scale = w < 600 ? 0.74 : 1;
-      seg = Math.max(10, (h * (w < 600 ? 0.3 : 0.42)) / SEGMENTS);
+      floor = h - 372 * scale - 10;
+      // never longer than the space available, or the card would rest on the floor and tremble
+      const len = Math.min(h * (w < 600 ? 0.3 : 0.42), floor - anchor.y - 10);
+      seg = Math.max(10, len / SEGMENTS);
     };
     layout();
 
@@ -81,7 +85,7 @@ export default function Lanyard({ start }: { start: boolean }) {
     const rp = pts.map((p) => ({ x: p.x, y: p.y }));
 
     // ── dragging ───────────────────────────────────
-    const drag = { on: false, x: 0, y: 0, ox: 0, oy: 0, lastSpeed: 0 };
+    const drag = { on: false, x: 0, y: 0, ox: 0, oy: 0 };
     // box position is read once per grab (and on scroll), never inside pointermove:
     // reading layout right after the frame loop writes the card transform forces a reflow every move
     let box = { left: 0, top: 0 };
@@ -117,52 +121,83 @@ export default function Lanyard({ start }: { start: boolean }) {
     const up = () => {
       if (!drag.on) return;
       drag.on = false;
+      // throw with the smoothed speed: the last single step can read 0 or double
+      const end = pts[SEGMENTS];
+      const k = Math.min(1, 34 / (Math.hypot(vel.x, vel.y) || 1)) / PER_60;
+      end.px = end.x - vel.x * k;
+      end.py = end.y - vel.y * k;
       cd.classList.remove("is-grabbed");
       sfx.release();
     };
     cd.addEventListener("pointerdown", down);
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+
+    // physics runs at a fixed 120Hz whatever the screen does; rendering interpolates between steps
+    const PER_60 = 2; // physics steps per 1/60 s
+    const DT = 1 / (60 * PER_60);
+    const GRAVITY = 0.55 / (PER_60 * PER_60);
+    const DAMP = Math.pow(0.985, 1 / PER_60);
 
     let angle = 0;
-    let angVel = 0;
+    let prevAngle = 0;
+    let angVel = 0; // deg/s
+    let link = seg; // current link length: stretches while over-pulled, eases back after
+    const vel = { x: 0, y: 0 }; // smoothed card speed, px per 1/60 s
     let lastHue = -1;
     const holos = Array.from(cd.querySelectorAll<HTMLElement>(".idcard__holo"));
     let lastClink = 0;
+    let wasFast = false;
 
-    // grabbed: the card end is pinned exactly under the pointer (1:1, no trailing)
+    // where the held clip goes: exactly under the pointer within the strap's reach,
+    // then increasingly elastic instead of fighting the physics
+    const hold = { x: 0, y: 0 };
+    const STRETCH = 150;
+    const aim = () => {
+      const x = Math.max(30, Math.min(w - 30, drag.x + drag.ox));
+      const y = Math.max(4, Math.min(floor, drag.y + drag.oy));
+      const dx = x - anchor.x;
+      const dy = y - anchor.y;
+      const d = Math.hypot(dx, dy) || 1;
+      const reach = seg * SEGMENTS;
+      const k = d > reach ? (reach + STRETCH * (1 - Math.exp((reach - d) / STRETCH))) / d : 1;
+      hold.x = anchor.x + dx * k;
+      hold.y = anchor.y + dy * k;
+    };
     const pin = () => {
       if (!drag.on) return;
-      const end = pts[SEGMENTS];
-      end.x = drag.x + drag.ox;
-      end.y = drag.y + drag.oy;
+      pts[SEGMENTS].x = hold.x;
+      pts[SEGMENTS].y = hold.y;
     };
 
-    // fixed 60Hz physics so it behaves the same at any frame rate
     const simulate = () => {
-      const g = 0.55;
       // integrate
       for (let i = 1; i < pts.length; i++) {
         const p = pts[i];
-        const vx = (p.x - p.px) * 0.985;
-        const vy = (p.y - p.py) * 0.985;
+        const vx = (p.x - p.px) * DAMP;
+        const vy = (p.y - p.py) * DAMP;
         p.px = p.x;
         p.py = p.y;
         p.x += vx;
-        p.y += vy + g;
+        p.y += vy + GRAVITY;
       }
       pts[0].x = anchor.x;
       pts[0].y = anchor.y;
+      if (drag.on) aim();
       pin();
+      // the strap gives just enough to reach the hand, then relaxes smoothly once let go
+      link += (seg - link) * (1 - Math.exp(-DT / 0.09));
+      if (drag.on) link = Math.max(link, Math.hypot(hold.x - anchor.x, hold.y - anchor.y) / SEGMENTS);
       // constraints
-      for (let k = 0; k < 24; k++) {
+      for (let k = 0; k < 20; k++) {
         for (let i = 0; i < SEGMENTS; i++) {
           const a = pts[i];
           const b = pts[i + 1];
           const dx = b.x - a.x;
           const dy = b.y - a.y;
           const d = Math.hypot(dx, dy) || 0.0001;
-          const diff = (d - seg) / d;
+          const diff = (d - link) / d;
           if (i === 0) {
             b.x -= dx * diff;
             b.y -= dy * diff;
@@ -177,17 +212,32 @@ export default function Lanyard({ start }: { start: boolean }) {
         pts[0].y = anchor.y;
         pin();
       }
-      // keep inside the box
+      // keep inside the box; touching an edge kills the speed into it
       for (const p of pts) {
-        if (p.x < 30) p.x = 30;
-        if (p.x > w - 30) p.x = w - 30;
-        if (p.y > h - 40) p.y = h - 40;
+        if (p.x < 30) p.x = p.px = 30;
+        else if (p.x > w - 30) p.x = p.px = w - 30;
       }
-      const floor = h - 372 * scale - 10;
-      if (pts[SEGMENTS].y > floor) pts[SEGMENTS].y = floor;
+      const end = pts[SEGMENTS];
+      if (end.y > floor) end.y = end.py = floor;
+
+      // smoothed speed of the clip
+      const s = 1 - Math.exp(-DT / 0.06);
+      vel.x += ((end.x - end.px) * PER_60 - vel.x) * s;
+      vel.y += ((end.y - end.py) * PER_60 - vel.y) * s;
+
+      // hang angle: follow the strap when it is taut, hang straight down when it is slack
+      const from = pts[SEGMENTS - 3];
+      const taut = Math.hypot(end.x - anchor.x, end.y - anchor.y) / (link * SEGMENTS);
+      const t = Math.max(0, Math.min(1, (taut - 0.7) / 0.25));
+      const strap = (Math.atan2(from.x - end.x, Math.max(1, end.y - from.y)) * 180) / Math.PI;
+      const swing = Math.max(-24, Math.min(24, vel.x * 1.1)) * (1 - t);
+      const target = Math.max(-75, Math.min(75, strap)) * t * t * (3 - 2 * t) + swing;
+      prevAngle = angle;
+      angVel += ((target - angle) * 190 - angVel * 15) * DT;
+      angle += angVel * DT;
     };
 
-    const STEP = 1000 / 60;
+    const STEP = 1000 * DT;
     let last = performance.now();
     let accum = 0;
     let onScreen = true;
@@ -205,19 +255,17 @@ export default function Lanyard({ start }: { start: boolean }) {
         return;
       }
       raf = requestAnimationFrame(step);
-      accum += Math.min(now - last, 3000);
+      // after a stall just carry on from here rather than fast-forwarding (that looked like a jump)
+      accum += Math.min(now - last, 100);
       last = now;
-      let n = 0;
-      while (accum >= STEP && n < 200) {
+      while (accum >= STEP) {
         for (let i = 0; i < pts.length; i++) {
           prevX[i] = pts[i].x;
           prevY[i] = pts[i].y;
         }
         simulate();
         accum -= STEP;
-        n++;
       }
-      if (n === 200) accum = 0;
       // render between the last two physics states (smooth on 120/144Hz screens);
       // a grabbed card is drawn exactly at the pointer
       const alpha = accum / STEP;
@@ -226,8 +274,9 @@ export default function Lanyard({ start }: { start: boolean }) {
         rp[i].y = prevY[i] + (pts[i].y - prevY[i]) * alpha;
       }
       if (drag.on) {
-        rp[SEGMENTS].x = drag.x + drag.ox;
-        rp[SEGMENTS].y = drag.y + drag.oy;
+        aim();
+        rp[SEGMENTS].x = hold.x;
+        rp[SEGMENTS].y = hold.y;
       }
 
       // ── draw strap ─────────────────────────────
@@ -261,30 +310,23 @@ export default function Lanyard({ start }: { start: boolean }) {
       ctx.setLineDash([]);
 
       // ── card follows last point ────────────────
-      const end = pts[SEGMENTS];
       const rend = rp[SEGMENTS];
-      const prev = rp[SEGMENTS - 2];
-      const target = (Math.atan2(rend.y - prev.y, rend.x - prev.x) * 180) / Math.PI - 90;
-      angVel += (target - angle) * 0.18;
-      angVel *= 0.72;
-      angle += angVel;
-      const vx = end.x - end.px;
-      const vy = end.y - end.py;
-      const speed = Math.hypot(vx, vy);
-      if (speed > 14 && drag.lastSpeed <= 14 && performance.now() - lastClink > 180) {
-        lastClink = performance.now();
+      const rot = prevAngle + (angle - prevAngle) * alpha;
+      const speed = Math.hypot(vel.x, vel.y);
+      if (speed > 14 && !wasFast && now - lastClink > 180) {
+        lastClink = now;
         sfx.clink(speed / 8);
       }
-      drag.lastSpeed = speed;
-      const tiltY = Math.max(-35, Math.min(35, vx * 2.2)) + flipRef.current;
-      const tiltX = Math.max(-25, Math.min(25, -vy * 1.6));
+      wasFast = speed > (wasFast ? 9 : 14);
+      const tiltY = Math.max(-32, Math.min(32, vel.x * 1.7)) + flipRef.current;
+      const tiltX = Math.max(-22, Math.min(22, -vel.y * 1.3));
       cd.style.transformOrigin = "50% 14px";
-      cd.style.transform = `translate3d(${rend.x}px, ${rend.y}px, 0) translate(-50%, -14px) scale(${scale}) rotate(${angle}deg) rotateY(${tiltY}deg) rotateX(${tiltX}deg)`;
-      // holo sheen slides via a GPU transform (no repaint); hue only changes in 12° steps
-      const sh = Math.max(0, Math.min(1, (50 + angle * 3 + vx * 4) / 100));
+      cd.style.transform = `translate3d(${rend.x}px, ${rend.y}px, 0) translate(-50%, -14px) scale(${scale}) rotate(${rot}deg) rotateY(${tiltY}deg) rotateX(${tiltX}deg)`;
+      // holo sheen slides via a GPU transform (no repaint); hue changes in small steps
+      const sh = Math.max(0, Math.min(1, (50 + rot * 3 + vel.x * 4) / 100));
       const tx = (-(1.6 * sh) / 2.6) * 100;
       for (const h of holos) h.style.transform = `translate3d(${tx.toFixed(2)}%,0,0)`;
-      const hue = Math.round(((angle * 4 + vx * 3 + 360) % 360) / 12) * 12;
+      const hue = Math.round(((rot * 4 + vel.x * 3 + 720) % 360) / 6) * 6;
       if (hue !== lastHue) {
         lastHue = hue;
         cd.style.setProperty("--hue", `${hue}deg`);
@@ -299,6 +341,7 @@ export default function Lanyard({ start }: { start: boolean }) {
       cd.removeEventListener("pointerdown", down);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
       window.removeEventListener("scroll", onScroll);
     };
   }, [start]);

@@ -199,72 +199,50 @@ em {
 }
 
 /* ── cursor ──────────────────────────────────────────────── */
-.cursor-dot,
-.cursor-ring {
+.cursor {
   position: fixed;
   left: 0;
   top: 0;
   z-index: 200;
-  pointer-events: none;
-  opacity: 0;
-}
-html.has-cursor .cursor-dot,
-html.has-cursor .cursor-ring {
-  opacity: 1;
-}
-.cursor-dot {
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-.cursor-ring {
   width: 0;
   height: 0;
+  pointer-events: none;
+  opacity: 0;
+  /* inverts what is behind it, so it stays visible on dark, light and violet */
+  mix-blend-mode: difference;
+  color: #fff;
 }
-.cursor-ring__shape {
+html.has-cursor .cursor {
+  opacity: 1;
+}
+.cursor__dot {
   position: absolute;
-  --s: 38px;
-  left: calc(var(--s) / -2);
-  top: calc(var(--s) / -2);
-  width: var(--s);
-  height: var(--s);
-  border: 1px solid rgba(236, 232, 225, 0.45);
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  transition: width 0.35s var(--ease), height 0.35s var(--ease), left 0.35s var(--ease),
-    top 0.35s var(--ease), background 0.3s, border-color 0.3s;
+  background: currentColor;
+  transition: transform 0.25s var(--ease);
 }
-.cursor-ring[data-state="hover"] .cursor-ring__shape {
-  --s: 64px;
-  background: var(--accent-soft);
-  border-color: var(--accent);
+.cursor[data-state="hover"] .cursor__dot,
+.cursor[data-state="label"] .cursor__dot {
+  transform: scale(1.5);
 }
-.cursor-ring[data-state="label"] .cursor-ring__shape {
-  --s: 96px;
-  background: var(--accent);
-  border-color: var(--accent);
-}
-.cursor-ring.is-down .cursor-ring__shape {
-  --s: 26px;
-}
-.cursor-ring__label {
+.cursor__label {
   position: absolute;
-  left: 0;
-  top: 0;
-  transform: translate(-50%, -50%) scale(0.6);
+  left: 16px;
+  top: 10px;
   font-size: 0.62rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   white-space: nowrap;
-  color: var(--bg);
-  font-weight: 700;
   opacity: 0;
-  transition: opacity 0.25s, transform 0.35s var(--ease);
+  transition: opacity 0.2s;
 }
-.cursor-ring[data-state="label"] .cursor-ring__label {
+.cursor[data-state="label"] .cursor__label {
   opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
 }
 
 /* ── loader ──────────────────────────────────────────────── */
