@@ -50,14 +50,7 @@ export default function Experience({ children }: { children: React.ReactNode }) 
     ScrollTrigger.clearScrollMemory("manual");
     if (location.hash) history.replaceState(null, "", location.pathname + location.search);
     window.scrollTo(0, 0);
-    const toTop = () => window.scrollTo(0, 0);
-    window.addEventListener("beforeunload", toTop);
-    window.addEventListener("pagehide", toTop);
-    // back/forward cache: page comes back frozen where it was — reload it cleanly
-    const onShow = (e: PageTransitionEvent) => {
-      if (e.persisted) location.reload();
-    };
-    window.addEventListener("pageshow", onShow);
+    // (nothing on unload: moving the old page as it closes shows up as a jump on reload)
 
     const l = new Lenis({ duration: 1.25, smoothWheel: true, wheelMultiplier: 0.9 });
     lenis.current = l;
@@ -70,9 +63,6 @@ export default function Experience({ children }: { children: React.ReactNode }) 
     l.scrollTo(0, { immediate: true, force: true });
     l.stop();
     return () => {
-      window.removeEventListener("beforeunload", toTop);
-      window.removeEventListener("pagehide", toTop);
-      window.removeEventListener("pageshow", onShow);
       gsap.ticker.remove(raf);
       l.destroy();
     };
