@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { FULL_NAME } from "@/data/site";
 import { profile } from "@/data/profile";
@@ -8,7 +10,8 @@ export const contentType = "image/png";
 
 const ACCENT = "#9d8cff";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const photo = `data:image/jpeg;base64,${(await readFile(join(process.cwd(), "public/arjan.jpg"))).toString("base64")}`;
   const tags = ["Discord bots", "Automation", "Web tools", "Backend", "Cloud infra"];
   return new ImageResponse(
     (
@@ -37,11 +40,14 @@ export default function OpengraphImage() {
             OPEN TO PROJECTS
           </div>
         </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 44 }}>
+        <img src={photo} width={250} height={250} alt="" style={{ borderRadius: 32 }} />
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 132, fontWeight: 800, letterSpacing: -6, lineHeight: 0.95 }}>{FULL_NAME.toUpperCase()}</div>
-          <div style={{ display: "flex", fontSize: 40, marginTop: 18, color: "rgba(236,232,225,0.85)" }}>
+          <div style={{ fontSize: 100, fontWeight: 800, letterSpacing: -5, lineHeight: 0.95 }}>{FULL_NAME.toUpperCase()}</div>
+          <div style={{ display: "flex", fontSize: 34, marginTop: 18, color: "rgba(236,232,225,0.85)" }}>
             {profile.role} building&nbsp;<span style={{ color: ACCENT }}>bots, tools &amp; systems</span>
           </div>
+        </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
           <div style={{ display: "flex", gap: 12 }}>

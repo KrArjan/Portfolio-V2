@@ -365,10 +365,7 @@ export default function Lanyard({ start }: { start: boolean }) {
             <span className="accent">● LIVE</span>
           </div>
           <div className="idcard__photo">
-            <div className="idcard__initials display">
-              {profile.firstName[0]}
-              {profile.lastName[0]}
-            </div>
+            <img src="/arjan-sm.webp" alt="" width={480} height={480} draggable={false} />
             <div className="idcard__scan" />
           </div>
           <div className="idcard__name display">

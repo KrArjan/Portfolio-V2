@@ -207,8 +207,10 @@ export default function Stack() {
             <div className="deck__now" key={cur?.name ?? "idle"}>
               {cur ? (
                 <>
-                  <Logo icon={cur.icon} />
-                  <strong className="display">{cur.name}</strong>
+                  <div className="deck__name">
+                    <Logo icon={cur.icon} />
+                    <strong className="display">{cur.name}</strong>
+                  </div>
                   <span className="mono">
                     {cur.group}
                     {uses.length > 0 && ` · used on ${uses.join(", ")}`}
@@ -216,8 +218,10 @@ export default function Stack() {
                 </>
               ) : (
                 <>
-                  <b className="deck__count display">{PADS.length}</b>
-                  <strong className="display">tools I use</strong>
+                  <div className="deck__name">
+                    <b className="deck__count display">{PADS.length}</b>
+                    <strong className="display">tools I use</strong>
+                  </div>
                   <span className="mono">Hover or tap a pad to play it</span>
                 </>
               )}

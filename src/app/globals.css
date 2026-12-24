@@ -224,25 +224,20 @@ html.has-cursor .cursor-tail {
 html.has-cursor .cursor {
   opacity: 1;
 }
-.cursor__spark {
+.cursor__dot {
   position: absolute;
-  /* drawn at its largest size and scaled down at rest, so it is crisp in both states */
-  left: -12px;
-  top: -12px;
-  width: 24px;
-  height: 24px;
-  overflow: visible;
-  fill: #fff;
+  left: -3.5px;
+  top: -3.5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
   /* hairline dark edge: unseen on the page, keeps it visible on light and violet */
-  stroke: #07070a;
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-  paint-order: stroke;
-  transform: scale(0.7);
-  transition: transform 0.35s var(--ease);
+  box-shadow: 0 0 0 1px rgba(7, 7, 10, 0.75);
+  transition: transform 0.25s var(--ease);
 }
-.cursor.is-over .cursor__spark {
-  transform: rotate(90deg) scale(0.85);
+.cursor.is-over .cursor__dot {
+  transform: scale(1.45);
 }
 
 /* ── loader ──────────────────────────────────────────────── */
@@ -1091,19 +1086,15 @@ html.is-booted .nav.is-hidden {
   display: grid;
   place-items: center;
 }
-.idcard__photo::before {
-  content: "";
+.idcard__photo img {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(0, 0, 0, 0.55) 1px, transparent 1.4px);
-  background-size: 4px 4px;
-}
-.idcard__initials {
-  position: relative;
-  font-size: 4.2rem;
-  letter-spacing: -0.08em;
-  mix-blend-mode: overlay;
-  color: #fff;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* frame the face, headphones included */
+  object-position: 50% 16%;
+  pointer-events: none;
 }
 .idcard__scan {
   position: absolute;
@@ -1526,9 +1517,9 @@ html.is-booted .nav.is-hidden {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  gap: 0.4rem;
-  padding: 1.6rem 1.6rem 0.8rem;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.6rem;
   animation: deck-in 0.45s var(--ease);
 }
 @keyframes deck-in {
@@ -1538,19 +1529,24 @@ html.is-booted .nav.is-hidden {
   }
 }
 .deck__now svg {
-  width: clamp(72px, 11vw, 176px);
-  height: clamp(72px, 11vw, 176px);
-  margin-bottom: auto;
+  flex: none;
+  width: clamp(48px, 4.6vw, 72px);
+  height: clamp(48px, 4.6vw, 72px);
   color: var(--c);
 }
 .deck__now strong {
-  font-size: clamp(1.8rem, 2.8vw, 2.8rem);
+  font-size: clamp(1.7rem, 2.4vw, 2.4rem);
   line-height: 1.05;
   letter-spacing: -0.04em;
 }
+/* logo (or count) first, then the name, on one line */
+.deck__name {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
 .deck__count {
-  margin-bottom: auto;
-  font-size: clamp(5rem, 12vw, 11rem);
+  font-size: clamp(3.4rem, 5.4vw, 5.4rem);
   font-weight: 700;
   line-height: 0.8;
   letter-spacing: -0.07em;
@@ -1602,13 +1598,11 @@ html.is-booted .nav.is-hidden {
 .pad__face {
   position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
+  gap: clamp(0.5rem, 0.7vw, 0.75rem);
   height: 100%;
-  min-height: clamp(84px, 11.5vh, 116px);
-  padding: 0.6rem 0.3rem;
+  min-height: clamp(66px, 9.5vh, 96px);
+  padding: 0.5rem clamp(0.6rem, 0.9vw, 1rem);
   border-radius: 14px;
   border: 1px solid var(--faint);
   background: var(--bg-2);
@@ -1646,25 +1640,27 @@ html.is-booted .nav.is-hidden {
 }
 .pad svg {
   position: relative;
-  width: clamp(24px, 2.2vw, 34px);
-  height: clamp(24px, 2.2vw, 34px);
+  flex: none;
+  width: clamp(22px, 1.8vw, 28px);
+  height: clamp(22px, 1.8vw, 28px);
   color: var(--c);
   transition: transform 0.4s var(--ease);
 }
 .pad:hover svg,
 .pad:focus-visible svg,
 .pad.is-in svg {
-  transform: translateY(-2px) scale(1.16);
+  transform: scale(1.16);
 }
 .pad__name {
   position: relative;
-  font-size: clamp(0.68rem, 0.85vw, 0.86rem);
+  min-width: 0;
+  font-size: clamp(0.74rem, 0.88vw, 0.9rem);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.01em;
-  text-align: center;
+  text-align: left;
 }
-@media (max-width: 1100px) {
+@media (max-width: 1280px) {
   .deck {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1672,12 +1668,22 @@ html.is-booted .nav.is-hidden {
     min-height: 210px;
   }
 }
-@media (max-width: 600px) {
+@media (max-width: 860px) {
   .pads {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+@media (max-width: 600px) {
+  .pads {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
   .pad__face {
-    min-height: 82px;
+    min-height: 60px;
+    gap: 0.4rem;
+    padding-inline: 0.5rem;
+  }
+  .pad__name {
+    font-size: 0.7rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2006,6 +2012,12 @@ kbd {
   display: flex;
   align-items: center;
   gap: 0.6rem;
+}
+.term__id img {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  object-fit: cover;
 }
 .term__id i {
   width: 7px;

@@ -72,7 +72,7 @@ export function structuredData() {
     jobTitle: profile.role,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
-    image: `${SITE_URL}/opengraph-image`,
+    image: `${SITE_URL}/arjan.jpg`,
     email: `mailto:${profile.email}`,
     nationality: { "@type": "Country", name: "India" },
     homeLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressCountry: "IN" } },

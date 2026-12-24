@@ -11,7 +11,7 @@ const spline = (a: number, b: number, c: number, d: number, u: number) => [
   0.5 * (c - a + 2 * (2 * a - 5 * b + 4 * c - d) * u + 3 * (3 * b - a - 3 * c + d) * u * u),
 ];
 
-/** A slim four-point spark with a fine comet tail; it turns and grows over anything clickable. */
+/** A small dot with a fine comet tail; it grows over anything clickable. */
 export default function Cursor() {
   const head = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -126,9 +126,7 @@ export default function Cursor() {
     <>
       <canvas className="cursor-tail" ref={canvas} aria-hidden />
       <div className="cursor" ref={head} aria-hidden>
-        <svg className="cursor__spark" viewBox="-10 -10 20 20">
-          <path d="M0-10Q.9-.9 10 0 .9 .9 0 10-.9 .9-10 0-.9-.9 0-10Z" />
-        </svg>
+        <span className="cursor__dot" />
       </div>
     </>
   );
