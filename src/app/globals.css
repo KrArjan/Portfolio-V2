@@ -554,28 +554,22 @@ html.is-booted .nav.is-hidden {
   min-width: 0;
 }
 .nav__mark {
-  position: relative;
-  display: grid;
-  place-items: center;
   flex: none;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 11px;
-  background: var(--fg);
-  color: var(--bg);
-  font-size: 0.95rem;
-  letter-spacing: -0.04em;
-  transition: background 0.3s, border-radius 0.9s var(--ease), transform 0.9s var(--ease), width 0.9s var(--ease), height 0.9s var(--ease);
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.5);
+  transition: box-shadow 0.3s, border-radius 0.9s var(--ease), transform 0.9s var(--ease), width 0.9s var(--ease), height 0.9s var(--ease);
 }
 .nav.is-compact .nav__mark {
   width: 34px;
   height: 34px;
   border-radius: 50%;
   transform: rotate(360deg);
-  background: var(--accent);
 }
 .nav__logo:hover .nav__mark {
-  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
 }
 .nav__who {
   display: flex;
@@ -1009,15 +1003,13 @@ html.is-booted .nav.is-hidden {
   left: 0;
   top: 0;
   width: 250px;
-  height: 372px;
+  height: 392px;
   pointer-events: auto;
   transform-style: preserve-3d;
   will-change: transform;
   transform: translate3d(-999px, -999px, 0);
   touch-action: none;
   user-select: none;
-  --shine: 50%;
-  --hue: 0deg;
 }
 /* (no filter while grabbed: a drop-shadow filter on a moving 3D card re-renders every frame) */
 .idcard__face {
@@ -1061,9 +1053,9 @@ html.is-booted .nav.is-hidden {
   background: linear-gradient(
     115deg,
     transparent 25%,
-    hsl(var(--hue) 100% 65% / 0.22) 40%,
+    hsl(268 100% 70% / 0.24) 40%,
     rgba(255, 255, 255, 0.22) 48%,
-    hsl(calc(var(--hue) + 120deg) 100% 65% / 0.22) 56%,
+    hsl(205 100% 65% / 0.2) 56%,
     transparent 72%
   );
   mix-blend-mode: screen;
@@ -1078,13 +1070,13 @@ html.is-booted .nav.is-hidden {
 }
 .idcard__photo {
   position: relative;
-  height: 128px;
+  /* above the holo sheen, which would tint the face */
+  z-index: 4;
+  height: 146px;
+  flex: none;
   border-radius: 10px;
   overflow: hidden;
-  background: radial-gradient(circle at 30% 20%, rgba(var(--accent-rgb), 0.65), transparent 55%),
-    radial-gradient(circle at 80% 90%, rgba(120, 80, 255, 0.45), transparent 50%), #111116;
-  display: grid;
-  place-items: center;
+  background: #16122b;
 }
 .idcard__photo img {
   position: absolute;
@@ -1092,8 +1084,6 @@ html.is-booted .nav.is-hidden {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* frame the face, headphones included */
-  object-position: 50% 16%;
   pointer-events: none;
 }
 .idcard__scan {
@@ -1101,7 +1091,7 @@ html.is-booted .nav.is-hidden {
   left: 0;
   right: 0;
   height: 30%;
-  background: linear-gradient(to bottom, transparent, rgba(var(--accent-rgb), 0.35), transparent);
+  background: linear-gradient(to bottom, transparent, rgba(var(--accent-rgb), 0.14), transparent);
   animation: idscan 2.8s linear infinite;
 }
 @keyframes idscan {

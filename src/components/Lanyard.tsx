@@ -60,7 +60,7 @@ export default function Lanyard({ start }: { start: boolean }) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       anchor.x = w * 0.5;
       scale = w < 600 ? 0.74 : 1;
-      floor = h - 372 * scale - 10;
+      floor = h - 392 * scale - 10;
       // never longer than the space available, or the card would rest on the floor and tremble
       const len = Math.min(h * (w < 600 ? 0.3 : 0.42), floor - anchor.y - 10);
       seg = Math.max(10, len / SEGMENTS);
@@ -145,7 +145,6 @@ export default function Lanyard({ start }: { start: boolean }) {
     let angVel = 0; // deg/s
     let link = seg; // current link length: stretches while over-pulled, eases back after
     const vel = { x: 0, y: 0 }; // smoothed card speed, px per 1/60 s
-    let lastHue = -1;
     const holos = Array.from(cd.querySelectorAll<HTMLElement>(".idcard__holo"));
     let lastClink = 0;
     let wasFast = false;
@@ -322,15 +321,10 @@ export default function Lanyard({ start }: { start: boolean }) {
       const tiltX = Math.max(-22, Math.min(22, -vel.y * 1.3));
       cd.style.transformOrigin = "50% 14px";
       cd.style.transform = `translate3d(${rend.x}px, ${rend.y}px, 0) translate(-50%, -14px) scale(${scale}) rotate(${rot}deg) rotateY(${tiltY}deg) rotateX(${tiltX}deg)`;
-      // holo sheen slides via a GPU transform (no repaint); hue changes in small steps
+      // holo sheen slides via a GPU transform (no repaint)
       const sh = Math.max(0, Math.min(1, (50 + rot * 3 + vel.x * 4) / 100));
       const tx = (-(1.6 * sh) / 2.6) * 100;
       for (const h of holos) h.style.transform = `translate3d(${tx.toFixed(2)}%,0,0)`;
-      const hue = Math.round(((rot * 4 + vel.x * 3 + 720) % 360) / 6) * 6;
-      if (hue !== lastHue) {
-        lastHue = hue;
-        cd.style.setProperty("--hue", `${hue}deg`);
-      }
     };
     raf = requestAnimationFrame(step);
 
@@ -365,7 +359,7 @@ export default function Lanyard({ start }: { start: boolean }) {
             <span className="accent">● LIVE</span>
           </div>
           <div className="idcard__photo">
-            <img src="/arjan-sm.webp" alt="" width={480} height={480} draggable={false} />
+            <img src="/arjan-card.webp" alt="" width={660} height={440} draggable={false} />
             <div className="idcard__scan" />
           </div>
           <div className="idcard__name display">
