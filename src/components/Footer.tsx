@@ -56,11 +56,11 @@ export default function Footer() {
       <div className="foot__cta" data-reveal="card" data-dir="up">
         <div>
           <p className="foot__kicker">Got a project in mind?</p>
-          <button className="foot__big display" onClick={() => go("#contact", "Contact")} data-cursor="let's go">
+          <button className="foot__big display" onClick={() => go("#contact", "Contact")}>
             Let&apos;s build it <span className="foot__arrow"><Icon name="arrow" size={40} /></span>
           </button>
         </div>
-        <button className="foot__top" onClick={() => go("#top", "Home")} aria-label="Back to top" data-cursor="top">
+        <button className="foot__top" onClick={() => go("#top", "Home")} aria-label="Back to top">
           <svg viewBox="0 0 120 120" className="foot__ring" aria-hidden>
             <defs>
               <path id="foot-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />

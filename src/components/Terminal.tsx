@@ -144,7 +144,7 @@ export default function Terminal() {
 
   return (
     <>
-      <button className={`term-chip mono small ${booted ? "is-in" : ""}`} onClick={() => setOpen(true)} data-cursor="terminal">
+      <button className={`term-chip mono small ${booted ? "is-in" : ""}`} onClick={() => setOpen(true)}>
         <kbd>/</kbd> terminal
       </button>
       <div className="term" ref={panel} role="dialog" aria-label="Terminal" style={{ display: "none" }}>

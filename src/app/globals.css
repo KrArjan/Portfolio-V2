@@ -199,6 +199,16 @@ em {
 }
 
 /* ── cursor ──────────────────────────────────────────────── */
+.cursor-tail {
+  position: fixed;
+  inset: 0;
+  z-index: 199;
+  pointer-events: none;
+  display: none;
+}
+html.has-cursor .cursor-tail {
+  display: block;
+}
 .cursor {
   position: fixed;
   left: 0;
@@ -208,41 +218,31 @@ em {
   height: 0;
   pointer-events: none;
   opacity: 0;
-  /* inverts what is behind it, so it stays visible on dark, light and violet */
-  mix-blend-mode: difference;
-  color: #fff;
+  transform: translate3d(-100px, -100px, 0);
+  will-change: transform;
 }
 html.has-cursor .cursor {
   opacity: 1;
 }
-.cursor__dot {
+.cursor__spark {
   position: absolute;
-  left: -5px;
-  top: -5px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: currentColor;
-  transition: transform 0.25s var(--ease);
+  /* drawn at its largest size and scaled down at rest, so it is crisp in both states */
+  left: -12px;
+  top: -12px;
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+  fill: #fff;
+  /* hairline dark edge: unseen on the page, keeps it visible on light and violet */
+  stroke: #07070a;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  transform: scale(0.7);
+  transition: transform 0.35s var(--ease);
 }
-.cursor[data-state="hover"] .cursor__dot,
-.cursor[data-state="label"] .cursor__dot {
-  transform: scale(1.5);
-}
-.cursor__label {
-  position: absolute;
-  left: 16px;
-  top: 10px;
-  font-size: 0.62rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-.cursor[data-state="label"] .cursor__label {
-  opacity: 1;
+.cursor.is-over .cursor__spark {
+  transform: rotate(90deg);
 }
 
 /* ── loader ──────────────────────────────────────────────── */

@@ -186,7 +186,6 @@ export default function Nav() {
               className={`nav__icon ${on ? "is-on" : ""}`}
               onClick={() => sfx.toggle()}
               aria-label={on ? "Mute sound effects" : "Turn on sound effects"}
-              data-cursor={on ? "mute" : "sound on"}
             >
               <Icon name={on ? "soundOn" : "soundOff"} size={17} />
             </button>

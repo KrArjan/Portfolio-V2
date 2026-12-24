@@ -136,7 +136,7 @@ export default function Hero() {
             <span className="dim">{profile.tagline}</span>
           </p>
           <div className="hero__ctas hero__fade">
-            <button className="btn btn--solid" onClick={() => go("#work", "Work")} data-cursor="tune in">
+            <button className="btn btn--solid" onClick={() => go("#work", "Work")}>
               <span className="btn__dot" /> See the work
             </button>
             <button className="btn btn--ghost" onClick={() => go("#contact", "Contact")}>
@@ -148,7 +148,7 @@ export default function Hero() {
         <div className="hero__foot hero__fade">
           <div className="iconrow">
             {profile.socials.slice(0, 5).map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} data-cursor={s.label}>
+              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label}>
                 <Icon name={s.icon} size={17} />
               </a>
             ))}

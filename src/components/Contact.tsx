@@ -104,7 +104,7 @@ export default function Contact() {
       <div className="contact__grid">
         <div className="contact__left" data-reveal="card" data-dir="left">
           <Magnetic>
-            <button className="contact__mail display" onClick={copy} data-cursor={copied ? "copied" : "copy"}>
+            <button className="contact__mail display" onClick={copy}>
               <Icon name="mail" size={28} className="contact__mailicon" />
               <span ref={mail}>{profile.email}</span>
             </button>
@@ -140,7 +140,7 @@ export default function Contact() {
             <textarea name="message" required rows={4} placeholder="Tell me about your project…" />
           </label>
           <Magnetic strength={0.2}>
-            <button className="transmit__btn" type="submit" disabled={state === "sending"} data-cursor="send">
+            <button className="transmit__btn" type="submit" disabled={state === "sending"}>
               <span className="transmit__fill" />
               <span className="transmit__text mono">
                 {state === "idle" ? "Transmit message →" : state === "sending" ? "Transmitting…" : "Signal sent ✓"}

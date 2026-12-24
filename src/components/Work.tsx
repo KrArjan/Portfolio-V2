@@ -126,7 +126,7 @@ export default function Work() {
         <div className="work__track" ref={track}>
           {projects.map((p, i) => (
             <article className="pcard" key={p.title}>
-              <div className="pcard__inner" onPointerMove={tilt} onPointerLeave={untilt} data-cursor="open ↗">
+              <div className="pcard__inner" onPointerMove={tilt} onPointerLeave={untilt}>
                 <a href={p.href} target="_blank" rel="noreferrer" className="pcard__link" aria-label={`Open ${p.title}`} />
                 <div className="pcard__art">
                   <ProjectArt hue={p.hue} seed={i + 1} />

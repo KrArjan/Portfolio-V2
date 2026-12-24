@@ -352,7 +352,6 @@ export default function Lanyard({ start }: { start: boolean }) {
       <div
         className="idcard"
         ref={card}
-        data-cursor="drag · 2×click"
         onDoubleClick={() => {
           setFlipped((f) => !f);
           sfx.glitch();
