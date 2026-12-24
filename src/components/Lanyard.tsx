@@ -60,7 +60,7 @@ export default function Lanyard({ start }: { start: boolean }) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       anchor.x = w * 0.5;
       scale = w < 600 ? 0.74 : 1;
-      floor = h - 392 * scale - 10;
+      floor = h - 412 * scale - 10;
       // never longer than the space available, or the card would rest on the floor and tremble
       const len = Math.min(h * (w < 600 ? 0.3 : 0.42), floor - anchor.y - 10);
       seg = Math.max(10, len / SEGMENTS);
@@ -366,6 +366,10 @@ export default function Lanyard({ start }: { start: boolean }) {
             {profile.firstName}
             <br />
             {profile.lastName}
+          </div>
+          <div className="idcard__handle mono">
+            <span>{profile.handle}</span>
+            <span>say “Ar-jan”</span>
           </div>
           <div className="idcard__role mono">{profile.role}</div>
           <div className="idcard__row mono">

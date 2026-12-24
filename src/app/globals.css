@@ -1003,7 +1003,7 @@ html.is-booted .nav.is-hidden {
   left: 0;
   top: 0;
   width: 250px;
-  height: 392px;
+  height: 412px;
   pointer-events: auto;
   transform-style: preserve-3d;
   will-change: transform;
@@ -1108,6 +1108,12 @@ html.is-booted .nav.is-hidden {
   text-transform: uppercase;
   margin-top: 4px;
 }
+.idcard__handle {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.62rem;
+  color: rgba(236, 232, 225, 0.72);
+}
 .idcard__role {
   font-size: 0.62rem;
   letter-spacing: 0.12em;
@@ -1133,6 +1139,7 @@ html.is-booted .nav.is-hidden {
   display: flex;
   gap: 2px;
   height: 26px;
+  flex: none;
 }
 .idcard__barcode i {
   background: var(--fg);

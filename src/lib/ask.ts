@@ -130,6 +130,9 @@ export function ask(raw: string): Reply {
       next: ["What else are you working on?", "What are your skills?"],
     };
 
+  if (is("pronounce", "pronunciation", "how do you say", "how to say"))
+    return { text: "Just say Ar-jan. KrArjan is my handle online; the Kr isn't spoken.", next: ["Who are you?", "What are you working on?"] };
+
   if (is("resume", "cv"))
     return {
       text: "I don't have a resume file on here yet. LinkedIn is the closest thing, or email me and I'll tell you what you need to know.",
