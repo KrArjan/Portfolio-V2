@@ -130,7 +130,7 @@ Press <kbd>/</kbd> or the **Ask me** button and type a normal question. It answe
 
 ## ⚡ Quick start
 
-**Making your own portfolio?** Click [**Use this template**](https://github.com/new?template_name=Portfolio-V2&template_owner=KrArjan) to get your own copy, then clone that instead.
+**Making your own portfolio?** [**Fork this repo**](https://github.com/KrArjan/Portfolio-V2/fork), then clone your fork instead.
 
 ```bash
 git clone https://github.com/KrArjan/Portfolio-V2.git
