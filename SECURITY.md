@@ -3,7 +3,7 @@
 Found a vulnerability? Please report it privately, not in a public issue:
 
 - **[Report it on GitHub](https://github.com/KrArjan/Portfolio-V2/security/advisories/new)** (preferred), or
-- email krarjanwork@gmail.com with "Security" in the subject.
+- email hello@krarjan.dev with "Security" in the subject.
 
 Include the steps to reproduce it and what someone could do with it. You'll get a reply within a few days.
 
