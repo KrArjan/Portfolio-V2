@@ -3,15 +3,19 @@
 import { idle } from "@/lib/idle";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { profile, projects } from "@/data/profile";
 import { sfx } from "@/lib/sfx";
 import SectionHead, { Line } from "./SectionHead";
 import ProjectArt from "./ProjectArt";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const GITHUB = profile.socials.find((x) => x.icon === "github")?.href ?? "https://github.com";
 
 export default function Work() {
   const root = useRef<HTMLElement>(null);
+  const reel = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const counter = useRef<HTMLSpanElement>(null);
 
@@ -24,16 +28,21 @@ export default function Work() {
       m.add("(min-width: 900px)", () => {
         const tr = track.current!;
         const dist = () => tr.scrollWidth - window.innerWidth + 80;
+        // the reel is held in place by CSS (position: sticky); this makes room for the sideways scroll
+        const room = () => {
+          reel.current!.style.height = `calc(100vh + ${dist()}px)`;
+        };
+        room();
+        ScrollTrigger.addEventListener("refreshInit", room);
         let lastIdx = -1;
         let lastSkew = 0;
         const tween = gsap.to(tr, {
           x: () => -dist(),
           ease: "none",
           scrollTrigger: {
-            trigger: ".work__pin",
+            trigger: reel.current,
             start: "top top",
             end: () => `+=${dist()}`,
-            pin: true,
             scrub: 1,
             invalidateOnRefresh: true,
             onUpdate: (st) => {
@@ -72,6 +81,10 @@ export default function Work() {
             }
           );
         });
+        return () => {
+          ScrollTrigger.removeEventListener("refreshInit", room);
+          if (reel.current) reel.current.style.height = "";
+        };
       });
       m.add("(max-width: 899px)", () => {
         gsap.utils.toArray<HTMLElement>(".pcard").forEach((card) => {
@@ -119,6 +132,7 @@ export default function Work() {
           </>
         }
       />
+      <div className="work__reel" ref={reel}>
       <div className="work__pin">
         <div className="work__hud mono small">
           <span>
@@ -186,6 +200,7 @@ export default function Work() {
             </div>
           </article>
         </div>
+      </div>
       </div>
     </section>
   );

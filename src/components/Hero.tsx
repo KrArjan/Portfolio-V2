@@ -10,6 +10,7 @@ import Icon from "./Icons";
 import Lanyard from "./Lanyard";
 
 const WORDS = profile.builds;
+const LONGEST = Math.max(...WORDS.map((w) => w.length));
 
 function Word({ text, className }: { text: string; className?: string }) {
   return (
@@ -131,7 +132,7 @@ export default function Hero() {
 
         <div className="hero__bottom">
           <p className="hero__lede hero__fade">
-            {profile.role} who builds <span className="accent" ref={rotator}>{WORDS[0]}</span>
+            {profile.role} who builds <span className="accent hero__rotator" style={{ "--n": LONGEST } as React.CSSProperties} ref={rotator}>{WORDS[0]}</span>
             <br />
             <span className="dim">{profile.tagline}</span>
           </p>
