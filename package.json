@@ -2,7 +2,9 @@
   "name": "portfolio-v2",
   "version": "2.0.0",
   "private": true,
-  "description": "Arjan Kumar's animated, sound-reactive developer portfolio",
+  "description": "Animated, sound-reactive developer portfolio template built with Next.js, React, TypeScript, GSAP and Lenis",
+  "keywords": ["portfolio", "portfolio-template", "developer-portfolio", "nextjs", "nextjs-template", "react", "typescript", "gsap", "lenis", "web-audio"],
+  "homepage": "https://www.krarjan.dev",
   "license": "MIT",
   "author": "Arjan Kumar (https://github.com/KrArjan)",
   "repository": {

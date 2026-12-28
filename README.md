@@ -1,13 +1,14 @@
 <div align="center">
 
-<a href="https://cdn.jsdelivr.net/gh/KrArjan/Portfolio-V2@main/docs/media/144fps/loader.mp4"><img src="docs/media/72fps/loader.webp" alt="Arjan Kumar portfolio loader: a tile grid flickers, the name decodes, then the tiles flip away to reveal the hero" width="100%" /></a>
+<a href="https://cdn.jsdelivr.net/gh/KrArjan/Portfolio-V2@main/docs/media/144fps/loader.mp4"><img src="docs/media/72fps/loader.webp" alt="Animated Next.js developer portfolio template: a tile grid flickers, the name decodes, then the tiles flip away to reveal the hero" width="100%" /></a>
 
-# Arjan Kumar — Portfolio V2
+# Portfolio V2: animated developer portfolio template for Next.js
 
-**A dark, sound-reactive developer portfolio where every scroll is a transition.**<br/>
-The personal site of **Arjan Kumar (KrArjan)**, a student developer from India building Discord bots, automation systems, web tools and backend infrastructure.
+**A free, open-source developer portfolio template where every scroll is a transition.**<br/>
+Dark, animated and sound-reactive, built with Next.js 16, React 19, TypeScript, GSAP and Lenis. Edit one file to make it yours.
 
-Next.js 16 · React 19 · GSAP · Lenis · Web Audio. No audio files, no 3D libraries, no UI kit.
+Made by **[Arjan Kumar (KrArjan)](https://www.krarjan.dev)**, a student developer from India, who runs his own site on it.<br/>
+No audio files, no 3D libraries, no UI kit.
 
 <a href="https://www.krarjan.dev"><img src="https://img.shields.io/badge/▶%20View%20the%20live%20site-9d8cff?style=for-the-badge&labelColor=07070a" alt="View the live site" height="38" /></a>
 
@@ -21,7 +22,7 @@ Next.js 16 · React 19 · GSAP · Lenis · Web Audio. No audio files, no 3D libr
 ![Lighthouse Best Practices](https://img.shields.io/badge/Best%20Practices-100-0cce6b?logo=lighthouse&logoColor=white)
 ![Lighthouse SEO](https://img.shields.io/badge/SEO-100-0cce6b?logo=lighthouse&logoColor=white)
 
-[**Tour**](#-the-tour) · [**Quick start**](#-quick-start) · [**Make it yours**](#-make-it-yours) · [**SEO & AI-ready**](#-seo-aeo--geo) · [**Sound design**](#-sound-design) · [**Easter eggs**](#-easter-eggs) · [**Under the hood**](#-under-the-hood) · [**Contributing**](CONTRIBUTING.md) · [**Author**](#-about-the-author)
+[**Tour**](#-the-tour) · [**Quick start**](#-quick-start) · [**Make it yours**](#-make-it-yours) · [**SEO & AI-ready**](#-seo-aeo--geo) · [**Sound design**](#-sound-design) · [**Easter eggs**](#-easter-eggs) · [**Under the hood**](#-under-the-hood) · [**FAQ**](#-faq) · [**Contributing**](CONTRIBUTING.md) · [**Author**](#-about-the-author)
 
 </div>
 
@@ -420,6 +421,34 @@ The form works without any set-up by opening the visitor's email app. To receive
 | [Upstash Redis](https://upstash.com) *(recommended)* | Shares rate limits between server instances | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` |
 
 How the endpoint is protected, and how to report a problem: [SECURITY.md](SECURITY.md).
+
+---
+
+## ❓ FAQ
+
+**What is Portfolio V2?**<br/>
+A free, open-source portfolio website template for developers, built with Next.js 16, React 19, TypeScript, GSAP and Lenis. It has scroll-driven animations, a physics ID card, live-generated sound, a project reel, a working contact form and an "Ask me" terminal.
+
+**Can I use it for my own portfolio?**<br/>
+Yes, for free, including commercial use, under the MIT license. Keep the copyright line in `LICENSE`, and swap in your own name, photo, writing and projects.
+
+**How do I put my own details in?**<br/>
+Edit [`src/data/profile.ts`](src/data/profile.ts) and replace the pictures. The page, SEO tags, structured data, `llms.txt` and terminal answers all read from that file. See [Make it yours](#-make-it-yours).
+
+**Do I need to know GSAP or animation?**<br/>
+No. The animations work with whatever content you put in. To animate something new, add a `data-reveal` attribute to it.
+
+**Where can I host it?**<br/>
+Anywhere that runs Next.js. Vercel's free plan is enough for a personal portfolio. The contact form also works with free plans of Cloudflare Turnstile, Resend and Upstash.
+
+**Does it work on phones, and is it fast?**<br/>
+Yes. Phones get a lighter version of the effects. See the [Lighthouse scores](#-seo-aeo--geo).
+
+**Does it use Tailwind CSS or Three.js?**<br/>
+No. The styles are one plain CSS file, and the 3D look comes from CSS transforms and canvas.
+
+**Can I turn the sound off?**<br/>
+Visitors can mute it with the speaker button in the navbar, and the site remembers their choice.
 
 ---
 

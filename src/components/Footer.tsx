@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { profile } from "@/data/profile";
+import { profile, seo } from "@/data/profile";
 import { useExperience } from "./Experience";
 import Icon, { type IconName } from "./Icons";
 
@@ -123,7 +123,12 @@ export default function Footer() {
 
       <div className="foot__base">
         <span>© {new Date().getFullYear()} {profile.firstName} {profile.lastName}. All rights reserved.</span>
-        <span>Designed &amp; built from scratch · Next.js · GSAP · Web Audio</span>
+        <span>
+          Built with Next.js · GSAP · Web Audio ·{" "}
+          <a className="foot__source" href={seo.sourceCode} target="_blank" rel="noreferrer">
+            Open-source portfolio template ↗
+          </a>
+        </span>
       </div>
     </footer>
   );
