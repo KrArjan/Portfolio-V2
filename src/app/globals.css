@@ -240,6 +240,55 @@ html.has-cursor .cursor {
   transform: scale(1.45);
 }
 
+/* ── "click anywhere for sound" ──────────────────────────── */
+.sound-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.45);
+  background: rgba(13, 13, 18, 0.94);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 14px);
+  transition: opacity 0.35s, transform 0.35s var(--ease), visibility 0s 0.35s;
+}
+.sound-hint.is-in {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity 0.5s 1.2s, transform 0.5s var(--ease) 1.2s, visibility 0s 1.2s;
+}
+.sound-hint svg {
+  color: var(--accent);
+}
+.sound-hint__touch {
+  display: none;
+}
+@media (pointer: coarse) {
+  .sound-hint {
+    left: 1rem;
+    transform: translate(0, 14px);
+  }
+  .sound-hint.is-in {
+    transform: none;
+  }
+  .sound-hint__mouse {
+    display: none;
+  }
+  .sound-hint__touch {
+    display: inline;
+  }
+}
+
 /* ── loader ──────────────────────────────────────────────── */
 .loader {
   position: fixed;

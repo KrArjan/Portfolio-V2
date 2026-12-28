@@ -2,7 +2,7 @@
 
 import { idle } from "@/lib/idle";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { sfx } from "@/lib/sfx";
+import { sfx, type SoundState } from "@/lib/sfx";
 import { profile } from "@/data/profile";
 import { useExperience } from "./Experience";
 import Icon, { type IconName } from "./Icons";
@@ -20,8 +20,8 @@ const LINKS: { id: string; label: string; icon: IconName }[] = [
  * morphs into a floating glass capsule (with a scroll-progress line) once you scroll.
  */
 export default function Nav() {
-  const { go } = useExperience();
-  const [on, setOn] = useState(true);
+  const { go, booted } = useExperience();
+  const [{ on, waiting }, setSound] = useState<SoundState>({ on: false, waiting: false });
   const [open, setOpen] = useState(false);
   const [time, setTime] = useState("");
   const [active, setActive] = useState<string | null>(null);
@@ -32,7 +32,7 @@ export default function Nav() {
   const linksRef = useRef<HTMLElement>(null);
   const pill = useRef<HTMLSpanElement>(null);
 
-  useEffect(() => sfx.subscribe(setOn), []);
+  useEffect(() => sfx.subscribe(setSound), []);
 
   // transition sounds: bar ⇄ capsule morph, menu open/close
   const firstMorph = useRef(true);
@@ -181,6 +181,7 @@ export default function Nav() {
               className={`nav__icon ${on ? "is-on" : ""}`}
               onClick={() => sfx.toggle()}
               aria-label={on ? "Mute sound effects" : "Turn on sound effects"}
+              aria-describedby={waiting ? "sound-hint" : undefined}
             >
               <Icon name={on ? "soundOn" : "soundOff"} size={17} />
             </button>
@@ -196,6 +197,12 @@ export default function Nav() {
           <span className="nav__progress" aria-hidden />
         </div>
       </header>
+      {/* the browser is holding sound back until a click: say so instead of staying silent */}
+      <p id="sound-hint" className={`sound-hint mono ${booted && waiting ? "is-in" : ""}`} aria-hidden={!waiting}>
+        <Icon name="soundOff" size={15} />
+        <span className="sound-hint__mouse">Click</span>
+        <span className="sound-hint__touch">Tap</span> anywhere for sound
+      </p>
 
       <div className={`menu ${open ? "is-open" : ""}`}>
         {LINKS.map((l, i) => (

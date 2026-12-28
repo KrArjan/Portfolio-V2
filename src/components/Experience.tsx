@@ -1,5 +1,6 @@
 "use client";
 
+import { idle } from "@/lib/idle";
 import {
   createContext,
   useCallback,
@@ -88,9 +89,11 @@ export default function Experience({ children }: { children: React.ReactNode }) 
       last = el;
     };
     // sound is on by default (unless the visitor turned it off before).
-    // Browsers block audio until the first click / tap / key press, so unlock on that.
+    // Browsers may block audio until a click / tap / key press: try now, then on every gesture.
     sfx.loadPref();
     const unlock = () => sfx.unlock();
+    const stopTry = idle(unlock);
+    const wake = () => document.visibilityState === "visible" && unlock();
     // typing sounds for every text field on the site (contact form, terminal, …)
     const keys = (e: KeyboardEvent) => {
       unlock();
@@ -110,11 +113,16 @@ export default function Experience({ children }: { children: React.ReactNode }) 
     window.addEventListener("pointerdown", down);
     window.addEventListener("keydown", keys);
     window.addEventListener("touchend", unlock);
+    window.addEventListener("click", unlock, true);
+    document.addEventListener("visibilitychange", wake);
     return () => {
+      stopTry();
       window.removeEventListener("pointerover", over);
       window.removeEventListener("pointerdown", down);
       window.removeEventListener("keydown", keys);
       window.removeEventListener("touchend", unlock);
+      window.removeEventListener("click", unlock, true);
+      document.removeEventListener("visibilitychange", wake);
     };
   }, []);
 

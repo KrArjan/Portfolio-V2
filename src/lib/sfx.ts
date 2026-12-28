@@ -1,17 +1,19 @@
 // Procedural sound engine — every sound on the site is synthesised live
 // with the Web Audio API. No audio files, nothing to download.
 
-type Listener = (on: boolean) => void;
+/** on = sound can really be heard; waiting = wanted, but the browser is still blocking it */
+export type SoundState = { on: boolean; waiting: boolean };
+type Listener = (s: SoundState) => void;
 
 class SfxEngine {
   ctx: AudioContext | null = null;
   master: GainNode | null = null;
   analyser: AnalyserNode | null = null;
   noise: AudioBuffer | null = null;
-  // sound is ON by default; browsers only let audio start after the first click/tap/key,
-  // so the engine waits for that gesture (unlock) and then plays.
+  // Sound is ON by default, but browsers may hold audio back until the first click, tap or key.
+  // We try at load (allowed on many reloads and return visits) and again on every gesture.
   enabled = true;
-  unlocked = false;
+  private wokeAt = -1e9;
   private listeners = new Set<Listener>();
   private lastHover = 0;
 
@@ -23,6 +25,10 @@ class SfxEngine {
         (window as unknown as { webkitAudioContext: typeof AudioContext })
           .webkitAudioContext;
       this.ctx = new AC();
+      this.ctx.onstatechange = () => {
+        if (this.ctx?.state === "running") this.wokeAt = performance.now();
+        this.emit();
+      };
       this.master = this.ctx.createGain();
       this.master.gain.value = 0.55;
       const comp = this.ctx.createDynamicsCompressor();
@@ -41,11 +47,20 @@ class SfxEngine {
       const d = this.noise.getChannelData(0);
       for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
     }
-    if (this.ctx.state === "suspended") this.ctx.resume();
+    if (this.ctx.state !== "running") this.ctx.resume().catch(() => {});
+  }
+
+  get state(): SoundState {
+    const running = this.ctx?.state === "running";
+    return { on: this.enabled && running, waiting: this.enabled && !running };
+  }
+  private emit() {
+    this.listeners.forEach((l) => l(this.state));
   }
 
   subscribe(fn: Listener) {
     this.listeners.add(fn);
+    fn(this.state);
     return () => {
       this.listeners.delete(fn);
     };
@@ -56,26 +71,19 @@ class SfxEngine {
     try {
       if (localStorage.getItem("sfx") === "0") this.enabled = false;
     } catch {}
-    this.listeners.forEach((l) => l(this.enabled));
+    this.emit();
   }
 
-  /** first user gesture: create/resume the audio context */
+  /** start or wake audio. Safe to call any time: at load, on every gesture, when the tab comes back */
   unlock() {
-    // the browser can suspend/interrupt audio later (device change, tab sleep): wake it on any gesture
-    if (this.ctx && this.ctx.state !== "running") this.ctx.resume().catch(() => {});
-    if (this.unlocked) return;
+    if (!this.enabled || this.ctx?.state === "running") return;
     this.init();
-    this.unlocked = true;
-    if (this.enabled) this.startAir();
-    this.listeners.forEach((l) => l(this.enabled));
+    this.startAir();
   }
 
   setEnabled(on: boolean) {
-    if (on) {
-      this.init();
-      this.unlocked = true;
-    }
     this.enabled = on;
+    if (on) this.init();
     // mute instantly, including anything still ringing out
     if (this.master) this.glide(this.master.gain, on ? 0.55 : 0, 0.02);
     if (on) this.startAir();
@@ -86,11 +94,13 @@ class SfxEngine {
     try {
       localStorage.setItem("sfx", on ? "1" : "0");
     } catch {}
-    this.listeners.forEach((l) => l(on));
+    this.emit();
   }
 
+  /** the sound button. If this very press is what woke the audio, it means "on", not "mute" */
   toggle() {
-    this.setEnabled(!this.enabled);
+    const waking = this.enabled && (this.ctx?.state !== "running" || performance.now() - this.wokeAt < 700);
+    this.setEnabled(waking || !this.enabled);
     if (this.enabled) this.click();
   }
 
