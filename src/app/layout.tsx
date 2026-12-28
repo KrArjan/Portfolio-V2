@@ -7,7 +7,7 @@ import "./globals.css";
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-display",
-  axes: ["wdth", "opsz"],
+  axes: ["opsz"], // optical size only: the width axis would add weight nobody sees
   display: "swap",
 });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
@@ -18,6 +18,7 @@ const serif = Instrument_Serif({
   style: ["italic"],
   variable: "--font-serif",
   display: "swap",
+  preload: false, // one small detail far down the page
 });
 
 export const metadata: Metadata = {
