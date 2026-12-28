@@ -1,66 +1,18 @@
-import { profile, projects, stack, timeline } from "./profile";
+import { faq, profile, projects, seo, stack, timeline } from "./profile";
 
 /**
- * Canonical address of the site. Set NEXT_PUBLIC_SITE_URL in Vercel when you
- * move to a custom domain (e.g. https://krarjan.dev) and every canonical URL,
- * sitemap entry, social card and structured-data URL follows.
+ * Turns profile.ts into what search engines and AI assistants read. Nothing to edit here.
+ * Address: NEXT_PUBLIC_SITE_URL, else seo.url, else the one Vercel gives the project.
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.krarjan.dev").replace(/\/$/, "");
+const onVercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || seo.url || (onVercel ? `https://${onVercel}` : "http://localhost:3000")).replace(/\/$/, "");
 
-export const FULL_NAME = "Arjan Kumar";
-export const ALT_NAMES = ["Arjan Kr", "KrArjan"];
-
-export const SITE_TITLE = `${FULL_NAME} (KrArjan) — Student Developer · Discord Bots, Automation & Backend`;
-export const SITE_DESCRIPTION =
-  "Arjan Kumar (KrArjan) is a student developer from India building Discord bots, automation systems, web tools and backend infrastructure since 2021 — founder of NullByte, building DynoXium cloud hosting.";
-
-export const KEYWORDS = [
-  "Arjan Kumar",
-  "Arjan Kr",
-  "KrArjan",
-  "student developer",
-  "developer portfolio",
-  "Discord bot developer",
-  "Discord.js",
-  "Node.js developer",
-  "automation",
-  "backend developer",
-  "web tools",
-  "cloud hosting",
-  "Minecraft server hosting",
-  "NullByte",
-  "DynoXium",
-  "SkyCastle",
-  "India",
-];
-
-/** Answer-first Q&A: shown on the page (FAQ section) and mirrored in FAQPage structured data. */
-export const FAQ: { q: string; a: string }[] = [
-  {
-    q: "Who is Arjan Kumar?",
-    a: "Arjan Kumar, also known as Arjan Kr or KrArjan, is a student developer from India. He has been building since 2021 — Discord bots, automation systems, web tools and backend-focused projects — and is the founder of the NullByte software studio.",
-  },
-  {
-    q: "How do you say KrArjan?",
-    a: "Just say \u201cAr-jan\u201d. KrArjan is the handle he uses online; the Kr isn\u2019t spoken.",
-  },
-  {
-    q: "What does Arjan build?",
-    a: "Custom Discord bots and community systems, automation workflows, web tools and dashboards, payment automation (UPI) and hosting infrastructure. Current projects include NullByte, the DynoXium cloud hosting platform and SkyCastle bot hosting.",
-  },
-  {
-    q: "What is Arjan's tech stack?",
-    a: `JavaScript/TypeScript, Node.js, Python and Discord.js; PostgreSQL, MySQL, MariaDB, SQLite and Redis for data; Linux, Docker, Nginx, Traefik, Cloudflare and Pterodactyl for infrastructure, deployed on clouds like AWS, Oracle Cloud and Hetzner.`,
-  },
-  {
-    q: "Is Arjan available for projects?",
-    a: "Yes. He is open to coding projects, technical builds, bots and automation work, and collaborations. Email usually gets a reply within about 24 hours; Discord DMs within 1–2 hours.",
-  },
-  {
-    q: "How can I contact Arjan?",
-    a: `Email ${profile.email}, message him on Discord, or connect on LinkedIn or GitHub (KrArjan). All links are in the contact section of this site.`,
-  },
-];
+export const FULL_NAME = seo.fullName;
+export const ALT_NAMES = seo.otherNames;
+export const SITE_TITLE = seo.title;
+export const SITE_DESCRIPTION = seo.description;
+export const KEYWORDS = seo.keywords;
+export const FAQ = faq;
 
 const sameAs = profile.socials.map((s) => s.href).filter((h) => h.startsWith("http"));
 
@@ -71,24 +23,18 @@ export function structuredData() {
     "@id": `${SITE_URL}/#person`,
     name: FULL_NAME,
     alternateName: ALT_NAMES,
-    givenName: "Arjan",
-    familyName: "Kumar",
+    givenName: FULL_NAME.split(" ")[0],
+    familyName: FULL_NAME.split(" ").slice(1).join(" "),
     jobTitle: profile.role,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
-    image: `${SITE_URL}/arjan.jpg`,
+    image: `${SITE_URL}/avatar.jpg`,
     email: `mailto:${profile.email}`,
-    nationality: { "@type": "Country", name: "India" },
-    homeLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressCountry: "IN" } },
+    nationality: { "@type": "Country", name: seo.country.name },
+    homeLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressCountry: seo.country.code } },
     sameAs,
-    knowsAbout: [...new Set(stack.flatMap((g) => g.items))].concat([
-      "Discord bot development",
-      "Automation systems",
-      "Backend development",
-      "Cloud hosting",
-      "Linux server administration",
-    ]),
-    worksFor: { "@type": "Organization", name: "NullByte", description: projects[0]?.blurb },
+    knowsAbout: [...new Set(stack.flatMap((g) => g.items))].concat(seo.knowsAbout),
+    ...(seo.worksFor ? { worksFor: { "@type": "Organization", ...seo.worksFor } } : {}),
   };
 
   return {
@@ -150,7 +96,7 @@ export function structuredData() {
 /** Plain-text profile for AI assistants (served at /llms.txt). */
 export function llmsText() {
   const lines = [
-    `# ${FULL_NAME} (${ALT_NAMES.join(", ")})`,
+    `# ${FULL_NAME}${ALT_NAMES.length ? ` (${ALT_NAMES.join(", ")})` : ""}`,
     "",
     `> ${SITE_DESCRIPTION}`,
     "",
@@ -182,7 +128,7 @@ export function llmsText() {
     "## Links",
     "",
     ...profile.socials.map((s) => `- [${s.label}](${s.href})`),
-    `- [Source code of this site](https://github.com/KrArjan/Portfolio-V2)`,
+    `- [Source code of this site](${seo.sourceCode})`,
     "",
   ];
   return lines.join("\n");

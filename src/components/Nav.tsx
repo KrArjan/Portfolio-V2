@@ -1,6 +1,6 @@
 "use client";
 
-import avatar from "@/assets/arjan-sm.webp";
+import avatar from "@/assets/avatar.webp";
 import { idle } from "@/lib/idle";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { sfx, type SoundState } from "@/lib/sfx";

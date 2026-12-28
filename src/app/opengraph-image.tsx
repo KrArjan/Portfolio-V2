@@ -2,17 +2,16 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { FULL_NAME } from "@/data/site";
-import { profile } from "@/data/profile";
+import { profile, seo } from "@/data/profile";
 
-export const alt = `${FULL_NAME} (KrArjan) — Student Developer building Discord bots, automation and backend systems`;
+export const alt = seo.card.alt;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const ACCENT = "#9d8cff";
 
 export default async function OpengraphImage() {
-  const photo = `data:image/jpeg;base64,${(await readFile(join(process.cwd(), "public/arjan.jpg"))).toString("base64")}`;
-  const tags = ["Discord bots", "Automation", "Web tools", "Backend", "Cloud infra"];
+  const photo = `data:image/jpeg;base64,${(await readFile(join(process.cwd(), "public/avatar.jpg"))).toString("base64")}`;
   return new ImageResponse(
     (
       <div
@@ -31,13 +30,13 @@ export default async function OpengraphImage() {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 22, letterSpacing: 4, color: "rgba(236,232,225,0.6)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
             <div style={{ width: 52, height: 52, borderRadius: 14, background: ACCENT, color: "#07070a", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, fontWeight: 800, letterSpacing: 0 }}>
-              AK
+              {profile.firstName[0] + profile.lastName[0]}
             </div>
-            PORTFOLIO · V2
+            PORTFOLIO
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <div style={{ width: 12, height: 12, borderRadius: 6, background: "#3ddc84" }} />
-            OPEN TO PROJECTS
+            {profile.available ? "OPEN TO PROJECTS" : "CURRENTLY BOOKED"}
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 44 }}>
@@ -45,19 +44,19 @@ export default async function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 100, fontWeight: 800, letterSpacing: -5, lineHeight: 0.95 }}>{FULL_NAME.toUpperCase()}</div>
           <div style={{ display: "flex", fontSize: 34, marginTop: 18, color: "rgba(236,232,225,0.85)" }}>
-            {profile.role} building&nbsp;<span style={{ color: ACCENT }}>bots, tools &amp; systems</span>
+            {profile.role} building&nbsp;<span style={{ color: ACCENT }}>{seo.card.line}</span>
           </div>
         </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
           <div style={{ display: "flex", gap: 12 }}>
-            {tags.map((t) => (
+            {seo.card.tags.map((t) => (
               <div key={t} style={{ display: "flex", padding: "10px 18px", borderRadius: 999, border: "1px solid rgba(236,232,225,0.22)", fontSize: 22, color: "rgba(236,232,225,0.8)" }}>
                 {t}
               </div>
             ))}
           </div>
-          <div style={{ fontSize: 24, color: ACCENT }}>@KrArjan</div>
+          <div style={{ fontSize: 24, color: ACCENT }}>{profile.handle}</div>
         </div>
       </div>
     ),

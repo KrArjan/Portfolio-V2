@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
+import { seo } from "@/data/profile";
 import { FULL_NAME, SITE_DESCRIPTION } from "@/data/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${FULL_NAME} — Portfolio`,
-    short_name: "KrArjan",
+    short_name: seo.username,
     description: SITE_DESCRIPTION,
     start_url: "/",
     display: "standalone",

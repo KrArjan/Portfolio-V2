@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, JetBrains_Mono, Instrument_Serif, Geist_Mono } from "next/font/google";
-import { profile } from "@/data/profile";
+import { profile, seo } from "@/data/profile";
 import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION, KEYWORDS, FULL_NAME, structuredData } from "@/data/site";
 import "./globals.css";
 
@@ -40,16 +40,15 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     locale: "en_US",
-    firstName: "Arjan",
-    lastName: "Kumar",
-    username: "KrArjan",
+    firstName: FULL_NAME.split(" ")[0],
+    lastName: FULL_NAME.split(" ").slice(1).join(" "),
+    username: seo.username,
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    creator: "@KrArjan_",
-    site: "@KrArjan_",
+    ...(seo.xHandle ? { creator: seo.xHandle, site: seo.xHandle } : {}),
   },
   robots: {
     index: true,

@@ -1,9 +1,9 @@
 "use client";
 
-import avatar from "@/assets/arjan-sm.webp";
+import avatar from "@/assets/avatar.webp";
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { profile, timeline } from "@/data/profile";
+import { profile, talk, timeline } from "@/data/profile";
 import { ask, QUICK, type Reply, type View } from "@/lib/ask";
 import { sfx } from "@/lib/sfx";
 import { useExperience } from "./Experience";
@@ -13,7 +13,7 @@ type Entry = { id: number; q?: string; reply: Reply };
 
 const HELLO: Entry = {
   id: 0,
-  reply: { text: "Hey, I'm Arjan. Ask me anything in your own words, or tap a question below." },
+  reply: { text: `Hey, I'm ${talk.name}. Ask me anything in your own words, or tap a question below.` },
 };
 
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;

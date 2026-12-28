@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { profile } from "@/data/profile";
 
-const ROW_A = ["Discord bots", "✦", "Automation", "✦", "Web tools", "✦", "Backend systems", "✦", "Cloud infra", "✦"];
-const ROW_B = ["Build it", "◐", "Deploy it", "◑", "Automate it", "◒", "Make it useful", "◓"];
+const MARKS = ["◐", "◑", "◒", "◓"];
+const ROW_A = profile.bands[0].flatMap((t) => [t, "✦"]);
+const ROW_B = profile.bands[1].flatMap((t, i) => [t, MARKS[i % 4]]);
 
 /** Two marquee rows whose speed + skew are driven by scroll velocity. */
 export default function Marquee() {

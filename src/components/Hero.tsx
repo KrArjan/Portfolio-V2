@@ -9,7 +9,7 @@ import DotField from "./DotField";
 import Icon from "./Icons";
 import Lanyard from "./Lanyard";
 
-const WORDS = ["bots", "web tools", "automation", "systems", "backends"];
+const WORDS = profile.builds;
 
 function Word({ text, className }: { text: string; className?: string }) {
   return (

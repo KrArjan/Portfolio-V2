@@ -1,4 +1,4 @@
-import { profile, projects, stack, timeline, type Project } from "../data/profile.ts"; // relative, so the tests can run it directly in Node
+import { profile, projects, stack, talk, type Project } from "../data/profile.ts"; // relative, so the tests can run it directly in Node
 
 /**
  * Answers plain-language questions about the site's owner, in the browser.
@@ -53,10 +53,6 @@ const ALSO: Record<string, string[]> = {
   "VS Code": ["vscode"],
 };
 
-const PROJECT_WORDS: Record<string, string[]> = {
-  "UPI Payment Bot": ["upi", "payment", "payments"],
-};
-
 const clean = (s: string) =>
   s
     .toLowerCase()
@@ -107,18 +103,20 @@ const findProject = (words: string[]) =>
   projects.find((p) => {
     const name = clean(p.title).replace(/ /g, "");
     // "null byte" and "dyno xium" count too
-    return words.some((w, i) => near(w, name) || near(w + (words[i + 1] ?? ""), name)) || (PROJECT_WORDS[p.title] ?? []).some((w) => words.includes(w));
+    return words.some((w, i) => near(w, name) || near(w + (words[i + 1] ?? ""), name)) || (talk.projectWords[p.title] ?? []).some((w) => words.includes(w));
   });
 
 const statusLine = (p: Project) =>
   ({ Active: "It's live and running.", Building: "I'm still building it.", Resigned: "I've since moved on from this one." })[p.year] ?? "";
 
+const NAMES = [talk.name.toLowerCase(), ...talk.alsoCalled];
+
 export function ask(raw: string): Reply {
   const q = clean(raw);
   const words = q.split(" ");
   const is = (...list: string[]) => has(q, words, list);
-  // broad words ("make", "where") only count when the question is about Arjan, or is just that word
-  const mine = words.length <= 2 || is("you", "your", "u", "ur", "arjan", "krarjan", "aap", "tum");
+  // broad words ("make", "where") only count when the question is about you, or is just that word
+  const mine = words.length <= 2 || is("you", "your", "u", "ur", ...NAMES, "aap", "tum");
 
   // "take me to the contact section", "go to work"
   const nav = q.match(/^(?:please )?(?:goto|go to|take me to|jump to|open|scroll to|navigate to)(?: the| your| my)? ([a-z]+)/);
@@ -133,8 +131,8 @@ export function ask(raw: string): Reply {
       next: ["What else are you working on?", "What are your skills?"],
     };
 
-  if (is("pronounce", "pronunciation", "how do you say", "how to say"))
-    return { text: "Just say Ar-jan. KrArjan is my handle online; the Kr isn't spoken.", next: ["Who are you?", "What are you working on?"] };
+  if (talk.pronounce && is("pronounce", "pronunciation", "how do you say", "how to say"))
+    return { text: talk.pronounce, next: ["Who are you?", "What are you working on?"] };
 
   if (is("resume", "cv"))
     return {
@@ -145,7 +143,7 @@ export function ask(raw: string): Reply {
 
   if (is("price", "pricing", "cost", "costs", "charge", "rate", "rates", "budget", "how much"))
     return {
-      text: "It depends on what you need built. Tell me about the project by email or Discord and we'll work it out from there.",
+      text: "It depends on what you need built. Tell me about the project and we'll work it out from there.",
       view: { kind: "contact" },
       next: ["What are you working on?"],
     };
@@ -158,7 +156,7 @@ export function ask(raw: string): Reply {
   ) {
     const hire = is("hire", "hiring", "available", "availability", "freelance", "collab", "collaborate", "collaboration", "work with you", "work together");
     return {
-      text: `${hire && profile.available ? "Yes, I'm open to work: coding projects, technical builds and creative ideas. " : ""}Email me at ${profile.email} (I reply in about 24 hours) or DM me on Discord, which is faster at 1 to 2 hours.`,
+      text: `${hire && profile.available ? `Yes, I'm open to work: ${talk.openTo}. ` : ""}Email me at ${profile.email} ${talk.reach}`,
       view: { kind: "contact" },
       next: ["What are you working on?", "What are your skills?"],
     };
@@ -191,20 +189,20 @@ export function ask(raw: string): Reply {
 
   if (is("this site", "this website", "website built", "site built", "this portfolio", "built this", "made this", "source code"))
     return {
-      text: "I built it with Next.js, React, GSAP and Lenis. Every sound is generated live in your browser, so there isn't a single audio file. The code is public on my GitHub, in the Portfolio-V2 repo.",
+      text: talk.siteBuilt,
       next: ["Show me something fun", "What are your skills?"],
     };
 
   if (is("start", "started", "begin", "began", "journey", "experience", "background", "history", "story", "career", "timeline", "years", "since", "how long"))
     return {
-      text: `I started in 2021 with Minecraft servers and Discord communities, and that's what got me interested in how systems work. From there I moved into bots, automation and backend work. Right now I'm on ${timeline[0].title.toLowerCase().replace("ai", "AI")}.`,
+      text: talk.journey,
       view: { kind: "journey" },
       next: ["What are you working on?", "What are your skills?"],
     };
 
   if (is("skill", "skills", "stack", "tech", "technology", "technologies", "tools", "language", "languages", "framework", "frameworks", "programming", "good at", "what do you use"))
     return {
-      text: "I mostly write JavaScript, TypeScript and Python, and I'm at home on Linux servers: bots, backends and the infrastructure under them.",
+      text: talk.skills,
       view: { kind: "skills", groups: stack },
       next: ["Do you know Docker?", "What are you working on?"],
     };
@@ -221,14 +219,14 @@ export function ask(raw: string): Reply {
     return { text: `I'm based in ${profile.location}. It's ${time} for me right now.`, next: ["Who are you?", "How can I contact you?"] };
   }
 
-  if (is("who are you", "who r u", "who is this", "who is he", "who is arjan", "who is krarjan", "about you", "about yourself", "about arjan", "yourself", "your name", "you called", "your bio", "introduce", "kaun", "naam") || (words.length <= 2 && is("who", "me", "about", "arjan", "krarjan", "bio", "name")))
+  if (is("who are you", "who r u", "who is this", "who is he", "who is she", ...NAMES.map((n) => `who is ${n}`), ...NAMES.map((n) => `about ${n}`), "about you", "about yourself", "yourself", "your name", "you called", "your bio", "introduce", "kaun", "naam") || (words.length <= 2 && is("who", "me", "about", ...NAMES, "bio", "name")))
     return {
-      text: `I'm Arjan, a ${profile.role.toLowerCase()} from ${profile.location}. ${profile.about}`,
+      text: `I'm ${talk.name}, a ${profile.role.toLowerCase()} from ${profile.location}. ${profile.about}`,
       next: ["What are you working on?", "What are your skills?", "How did you start?"],
     };
 
   if (is("hi", "hii", "hello", "hey", "yo", "sup", "namaste", "good morning", "good evening") || q === "")
-    return { text: "Hey! I'm Arjan. Ask me about my projects, my skills or how to work together.", next: ["Who are you?", "What are you working on?"] };
+    return { text: `Hey! I'm ${talk.name}. Ask me about my projects, my skills or how to work together.`, next: ["Who are you?", "What are you working on?"] };
   if (is("thanks", "thank", "thx", "nice", "great", "awesome", "bye", "ok", "okay"))
     return { text: "Glad you stopped by. If you want to build something, my inbox is open.", next: ["How can I contact you?"] };
   if (/^(how are you|how r u|how is it going|what s up|whats up)/.test(q))

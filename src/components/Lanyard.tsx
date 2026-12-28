@@ -1,6 +1,6 @@
 "use client";
 
-import photo from "@/assets/arjan-card.webp";
+import photo from "@/assets/card.webp";
 import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { sfx } from "@/lib/sfx";
@@ -370,7 +370,7 @@ export default function Lanyard({ start }: { start: boolean }) {
           </div>
           <div className="idcard__handle mono">
             <span>{profile.handle}</span>
-            <span>say “Ar-jan”</span>
+            {profile.say && <span>say “{profile.say}”</span>}
           </div>
           <div className="idcard__role mono">{profile.role}</div>
           <div className="idcard__row mono">

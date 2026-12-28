@@ -1,8 +1,8 @@
 import type { IconName } from "@/components/Icons";
 
 // ─────────────────────────────────────────────────────────────
-//  EDIT ME — everything on the site is driven from this file.
-//  Content copied from krarjan.dev
+//  EDIT ME — every word about you lives in this file.
+//  The pictures are public/avatar.jpg, src/assets/ and src/app/*icon.png
 // ─────────────────────────────────────────────────────────────
 
 export const profile = {
@@ -15,6 +15,15 @@ export const profile = {
   available: true,
   email: "krarjanwork@gmail.com",
   resume: "#",
+  // how to say the handle, shown on the ID card. "" hides it
+  say: "Ar-jan",
+  // the word that keeps changing in "{role} who builds …"
+  builds: ["bots", "web tools", "automation", "systems", "backends"],
+  // the two scrolling bands under the hero
+  bands: [
+    ["Discord bots", "Automation", "Web tools", "Backend systems", "Cloud infra"],
+    ["Build it", "Deploy it", "Automate it", "Make it useful"],
+  ],
   idNumber: "DEV-2021-0001",
   clearance: "LEVEL 04 // BUILDER",
   tagline:
@@ -166,3 +175,92 @@ export const timeline = [
     text: "Started with Minecraft servers and Discord communities. Working on permissions, setup and structure gave me my first real interest in how systems work.",
   },
 ];
+
+/** Search engines, link previews and AI assistants */
+export const seo = {
+  // your address, without a slash at the end. "" uses the address Vercel gives the project
+  url: "https://www.krarjan.dev",
+  fullName: "Arjan Kumar",
+  username: "KrArjan",
+  otherNames: ["Arjan Kr", "KrArjan"],
+  xHandle: "@KrArjan_",
+  title: "Arjan Kumar (KrArjan) — Student Developer · Discord Bots, Automation & Backend",
+  description:
+    "Arjan Kumar (KrArjan) is a student developer from India building Discord bots, automation systems, web tools and backend infrastructure since 2021 — founder of NullByte, building DynoXium cloud hosting.",
+  keywords: [
+    "Arjan Kumar",
+    "Arjan Kr",
+    "KrArjan",
+    "student developer",
+    "developer portfolio",
+    "Discord bot developer",
+    "Discord.js",
+    "Node.js developer",
+    "automation",
+    "backend developer",
+    "web tools",
+    "cloud hosting",
+    "Minecraft server hosting",
+    "NullByte",
+    "DynoXium",
+    "SkyCastle",
+    "India",
+  ],
+  country: { name: "India", code: "IN" },
+  // where you work or what you founded. null leaves it out
+  worksFor: { name: "NullByte", description: projects[0].blurb } as { name: string; description: string } | null,
+  knowsAbout: ["Discord bot development", "Automation systems", "Backend development", "Cloud hosting", "Linux server administration"],
+  // the picture people see when your link is shared
+  card: {
+    alt: "Arjan Kumar (KrArjan) — Student Developer building Discord bots, automation and backend systems",
+    line: "bots, tools & systems",
+    tags: ["Discord bots", "Automation", "Web tools", "Backend", "Cloud infra"],
+  },
+  sourceCode: "https://github.com/KrArjan/Portfolio-V2",
+};
+
+/** Quick answers: shown on the page and sent to search engines as structured data */
+export const faq: { q: string; a: string }[] = [
+  {
+    q: "Who is Arjan Kumar?",
+    a: "Arjan Kumar, also known as Arjan Kr or KrArjan, is a student developer from India. He has been building since 2021 — Discord bots, automation systems, web tools and backend-focused projects — and is the founder of the NullByte software studio.",
+  },
+  {
+    q: "How do you say KrArjan?",
+    a: "Just say \u201cAr-jan\u201d. KrArjan is the handle he uses online; the Kr isn\u2019t spoken.",
+  },
+  {
+    q: "What does Arjan build?",
+    a: "Custom Discord bots and community systems, automation workflows, web tools and dashboards, payment automation (UPI) and hosting infrastructure. Current projects include NullByte, the DynoXium cloud hosting platform and SkyCastle bot hosting.",
+  },
+  {
+    q: "What is Arjan's tech stack?",
+    a: `JavaScript/TypeScript, Node.js, Python and Discord.js; PostgreSQL, MySQL, MariaDB, SQLite and Redis for data; Linux, Docker, Nginx, Traefik, Cloudflare and Pterodactyl for infrastructure, deployed on clouds like AWS, Oracle Cloud and Hetzner.`,
+  },
+  {
+    q: "Is Arjan available for projects?",
+    a: "Yes. He is open to coding projects, technical builds, bots and automation work, and collaborations. Email usually gets a reply within about 24 hours; Discord DMs within 1–2 hours.",
+  },
+  {
+    q: "How can I contact Arjan?",
+    a: `Email ${profile.email}, message him on Discord, or connect on LinkedIn or GitHub (KrArjan). All links are in the contact section of this site.`,
+  },
+];
+
+/** What the "Ask me" terminal says about you. Everything else it knows comes from the lists above */
+export const talk = {
+  name: "Arjan",
+  // other names people may use for you, in lower case
+  alsoCalled: ["krarjan"],
+  // answer to "how do you say your name?". "" if there is nothing to explain
+  pronounce: "Just say Ar-jan. KrArjan is my handle online; the Kr isn't spoken.",
+  reach: "(I reply in about 24 hours) or DM me on Discord, which is faster at 1 to 2 hours.",
+  openTo: "coding projects, technical builds and creative ideas",
+  skills: "I mostly write JavaScript, TypeScript and Python, and I'm at home on Linux servers: bots, backends and the infrastructure under them.",
+  journey:
+    "I started in 2021 with Minecraft servers and Discord communities, and that's what got me interested in how systems work. From there I moved into bots, automation and backend work. Right now I'm on full-stack & AI systems.",
+  siteBuilt:
+    "I built it with Next.js, React, GSAP and Lenis. Every sound is generated live in your browser, so there isn't a single audio file. The code is public on my GitHub, in the Portfolio-V2 repo.",
+  // extra words that mean one of your projects
+  projectWords: { "UPI Payment Bot": ["upi", "payment", "payments"] } as Record<string, string[]>,
+};
