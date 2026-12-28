@@ -79,17 +79,15 @@ export default function ZoomThrough() {
             scrub: 0.35,
             onRefresh: () => gsap.set(t, { transformOrigin: origin() }),
             onEnter: () => {
-              sfx.warpStart();
               rewinding(false);
             },
             // coming back up from Work: the text is at 80x scale here. Redrawing type that big is
             // what stuttered, so keep it hidden while it shrinks and fade it in once it's ~normal size
             onEnterBack: () => {
-              sfx.warpStart();
               rewinding(true);
             },
             onUpdate: (self) => {
-              sfx.warpSet(self.progress, Math.abs(self.getVelocity()));
+              sfx.dive(self.progress);
               if (self.progress < 0.2) rewinding(false);
               // Work covers underneath can't be seen yet: let them idle
               // (also while rewinding upward: the covers are about to be hidden anyway)
@@ -99,12 +97,11 @@ export default function ZoomThrough() {
               else if (self.direction < 0 && self.progress < 0.98 && self.progress > 0.05) play(self.start - 2, 0.8);
             },
             onLeave: () => {
-              sfx.warpStop(true);
+              sfx.land();
               html.classList.remove("zt-busy");
             },
             onLeaveBack: () => {
               rewinding(false);
-              sfx.warpStop();
               html.classList.remove("zt-busy");
             },
           },

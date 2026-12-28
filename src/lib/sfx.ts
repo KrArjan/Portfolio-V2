@@ -79,10 +79,7 @@ class SfxEngine {
     // mute instantly, including anything still ringing out
     if (this.master) this.glide(this.master.gain, on ? 0.55 : 0, 0.02);
     if (on) this.startAir();
-    else {
-      this.stopAir();
-      this.warpStop();
-    }
+    else this.stopAir();
     try {
       localStorage.setItem("sfx", on ? "1" : "0");
     } catch {}
@@ -323,7 +320,7 @@ class SfxEngine {
     gain.connect(this.master);
     src.start();
     this.airNodes = { gain, filter, src };
-    // build the zoom's reverb now, in a quiet moment, so the dive itself never hitches
+    // build the pads' reverb now, in a quiet moment, so the first note never hitches
     setTimeout(() => this.room(), 400);
   }
   private stopAir() {
@@ -354,123 +351,29 @@ class SfxEngine {
     this.glide(this.airNodes.filter.frequency, 500 + k * 3200, 0.1);
   }
 
-  // ── the dive: a trailer-style build for the zoom-through ──
-  //    Low drone + breath swell with progress, a pulse underneath accelerates,
-  //    then impact() lands it.
-  private warpNodes: {
-    voices: OscillatorNode[];
-    lfo: OscillatorNode;
-    air: AudioBufferSourceNode;
-    lp: BiquadFilterNode;
-    bp: BiquadFilterNode;
-    airGain: GainNode;
-    out: GainNode;
-  } | null = null;
-  warpStart() {
-    if (!this.ready() || !this.noise || this.warpNodes) return;
-    const ctx = this.ctx!;
-    const out = ctx.createGain();
-    out.gain.value = 0;
-    out.connect(this.master!);
-    // only a touch of room, so nothing is left ringing under the landing
-    const send = ctx.createGain();
-    send.gain.value = 0.2;
-    out.connect(send);
-    send.connect(this.room());
-
-    // pulse: tremolo around 0.6, its rate climbs with progress
-    const pulse = ctx.createGain();
-    pulse.gain.value = 0.6;
-    const lfo = ctx.createOscillator();
-    lfo.frequency.value = 3;
-    const depth = ctx.createGain();
-    depth.gain.value = 0.4;
-    lfo.connect(depth);
-    depth.connect(pulse.gain);
-    pulse.connect(out);
-
-    const lp = ctx.createBiquadFilter();
-    lp.type = "lowpass";
-    lp.frequency.value = 110;
-    lp.Q.value = 0.9;
-    lp.connect(pulse);
-    // D1 sub, two slowly beating D2 saws, and the fifth (A2)
-    const voices = (
-      [
-        [36.71, "sine", 0, 0.9],
-        [73.42, "sawtooth", -9, 0.34],
-        [73.42, "sawtooth", 9, 0.34],
-        [110, "sawtooth", 4, 0.18],
-      ] as [number, OscillatorType, number, number][]
-    ).map(([hz, type, cents, vol]) => {
-      const o = ctx.createOscillator();
-      o.type = type;
-      o.frequency.value = hz;
-      o.detune.value = cents;
-      const g = ctx.createGain();
-      g.gain.value = vol;
-      o.connect(g);
-      g.connect(lp);
-      o.start();
-      return o;
-    });
-
-    // dark breath of air, not a hiss
-    const air = ctx.createBufferSource();
-    air.buffer = this.noise;
-    air.loop = true;
-    const bp = ctx.createBiquadFilter();
-    bp.type = "bandpass";
-    bp.frequency.value = 160;
-    bp.Q.value = 0.7;
-    const airGain = ctx.createGain();
-    airGain.gain.value = 0;
-    air.connect(bp);
-    bp.connect(airGain);
-    airGain.connect(out);
-
-    lfo.start();
-    air.start();
-    this.warpNodes = { voices, lfo, air, lp, bp, airGain, out };
+  // ── the zoom-through: a burst of typing as you dive in, Enter as you land ──
+  private diveStep = -1;
+  private diveAt = 0;
+  /** p = progress 0..1. One keystroke per slice of progress, so it stops the moment you do. */
+  dive(p: number) {
+    const step = Math.floor(p * 26);
+    const now = performance.now();
+    if (step === this.diveStep || now - this.diveAt < 34) return;
+    this.diveStep = step;
+    this.diveAt = now;
+    if (p <= 0.02 || p >= 0.97 || !this.ready()) return;
+    // hands move around the board: every key lands a little differently
+    const r = Math.random();
+    const vol = 0.7 + r * 0.5;
+    this.noiseBurst({ dur: 0.022, vol: 0.15 * vol, from: 3600 + r * 2600, to: 2200, q: 0.9 });
+    this.tone(185 + Math.random() * 90, { type: "sine", dur: 0.045, vol: 0.18 * vol, slideTo: 130 });
   }
-  private warpP = -1;
-  private warpIdle = 0;
-  /** p = progress 0..1, speed = scroll velocity px/s. Silent when not moving, so it can't get "stuck". */
-  warpSet(p: number, speed = 1000) {
-    if (!this.warpNodes || !this.ctx) return;
-    const q = Math.round(p * 100) / 100;
-    const { voices, lfo, lp, bp, airGain, out } = this.warpNodes;
-    if (q !== this.warpP) {
-      this.warpP = q;
-      this.glide(lp.frequency, 110 + q * q * 900, 0.05);
-      this.glide(bp.frequency, 160 + q * q * 1100, 0.05);
-      this.glide(airGain.gain, q * q * 0.5, 0.05);
-      this.glide(lfo.frequency, 3 + q * 11, 0.05);
-      // the whole chord leans up by under a tone: tension without a cartoon riser
-      voices.forEach((o, i) => this.glide(o.detune, [0, -9, 9, 4][i] + q * 160, 0.08));
-    }
-    // clear the way for the hit at the very end
-    const hush = q > 0.985;
-    const motion = Math.min(1, speed / 700);
-    this.glide(out.gain, q < 0.01 || hush ? 0 : (0.1 + q * 0.24) * motion, hush ? 0.02 : 0.06);
-    // no update for a moment = scrolling stopped → fade out
-    clearTimeout(this.warpIdle);
-    this.warpIdle = window.setTimeout(() => {
-      if (this.warpNodes) this.glide(this.warpNodes.out.gain, 0, 0.1);
-    }, 120);
-  }
-  warpStop(burst = false) {
-    if (!this.warpNodes || !this.ctx) return;
-    const { voices, lfo, air, out } = this.warpNodes;
-    this.glide(out.gain, 0, 0.05);
-    setTimeout(() => {
-      [...voices, lfo, air].forEach((n) => n.stop());
-      out.disconnect();
-    }, 400);
-    this.warpNodes = null;
-    this.warpP = -1;
-    clearTimeout(this.warpIdle);
-    if (burst) this.impact();
+
+  /** landing on Work: a solid Enter key, down then up */
+  land() {
+    this.noiseBurst({ dur: 0.035, vol: 0.2, from: 3000, to: 1000, q: 0.8 });
+    this.tone(150, { type: "sine", dur: 0.1, vol: 0.34, attack: 0.002, slideTo: 88 });
+    this.noiseBurst({ dur: 0.02, vol: 0.07, from: 4200, to: 2600, delay: 0.085 });
   }
 
   // a large dark hall, synthesised: decaying noise that loses its highs as it fades
@@ -496,46 +399,6 @@ class SfxEngine {
     hall.connect(wet);
     wet.connect(this.master!);
     return (this.hall = hall);
-  }
-
-  /** the landing: one short, bold hit. A tight punch with a solid power chord on it, no long tail */
-  impact() {
-    if (!this.ready() || !this.noise) return;
-    const ctx = this.ctx!;
-    const t = ctx.currentTime;
-
-    // punch: drops fast and stops, so it reads as a hit rather than a boom
-    this.tone(165, { type: "sine", dur: 0.26, vol: 0.95, attack: 0.002, slideTo: 58 });
-    this.noiseBurst({ dur: 0.03, vol: 0.28, from: 2600, to: 1200, q: 0.7 });
-
-    // chord: D3 A3 D4, driven a little for weight; audible on phone and laptop speakers
-    const lp = ctx.createBiquadFilter();
-    lp.type = "lowpass";
-    lp.Q.value = 0.7;
-    lp.frequency.setValueAtTime(2400, t);
-    lp.frequency.exponentialRampToValueAtTime(420, t + 0.34);
-    const drive = ctx.createWaveShaper();
-    drive.curve = Float32Array.from({ length: 257 }, (_, i) => Math.tanh((i / 128 - 1) * 2.2));
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.42, t + 0.006);
-    g.gain.setValueAtTime(0.42, t + 0.09);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
-    drive.connect(lp);
-    lp.connect(g);
-    g.connect(this.master!);
-    for (const [hz, cents, vol] of [[146.83, -6, 0.34], [146.83, 6, 0.34], [220, 0, 0.26], [293.66, 3, 0.16]]) {
-      const o = ctx.createOscillator();
-      o.type = "sawtooth";
-      o.frequency.value = hz;
-      o.detune.value = cents;
-      const v = ctx.createGain();
-      v.gain.value = vol;
-      o.connect(v);
-      v.connect(drive);
-      o.start(t);
-      o.stop(t + 0.45);
-    }
   }
 
   /** soft airy swoosh for scroll reveals (throttled) */
