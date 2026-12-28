@@ -5,7 +5,7 @@ import { profile, projects, stack, timeline } from "./profile";
  * move to a custom domain (e.g. https://krarjan.dev) and every canonical URL,
  * sitemap entry, social card and structured-data URL follows.
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio-v2-beta-beige.vercel.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.krarjan.dev").replace(/\/$/, "");
 
 export const FULL_NAME = "Arjan Kumar";
 export const ALT_NAMES = ["Arjan Kr", "KrArjan"];

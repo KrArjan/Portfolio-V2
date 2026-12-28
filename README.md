@@ -9,7 +9,7 @@ The personal site of **Arjan Kumar (KrArjan)**, a student developer from India b
 
 Next.js 16 · React 19 · GSAP · Lenis · Web Audio. No audio files, no 3D libraries, no UI kit.
 
-<a href="https://portfolio-v2-beta-beige.vercel.app"><img src="https://img.shields.io/badge/▶%20View%20the%20live%20site-9d8cff?style=for-the-badge&labelColor=07070a" alt="View the live site" height="38" /></a>
+<a href="https://www.krarjan.dev"><img src="https://img.shields.io/badge/▶%20View%20the%20live%20site-9d8cff?style=for-the-badge&labelColor=07070a" alt="View the live site" height="38" /></a>
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-000?logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)](https://react.dev)
@@ -236,7 +236,7 @@ Built to be found by search engines, quoted by answer engines and understood by 
 | **Search (SEO)** | Title and description, canonical URL, Open Graph and Twitter cards with a generated 1200×630 preview image, icons, web manifest, `robots.txt`, `sitemap.xml` |
 | **Structured data** | One JSON-LD graph: `Person` (with every profile in `sameAs`), `WebSite`, `ProfilePage`, the projects as an `ItemList`, and `FAQPage` |
 | **Answer engines (AEO)** | A visible *Quick answers* section: short, answer-first replies to "who is…", "what does he build…", "how to contact…" |
-| **AI assistants (GEO)** | [`/llms.txt`](https://portfolio-v2-beta-beige.vercel.app/llms.txt): a plain-text profile for language models; AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended…) explicitly allowed |
+| **AI assistants (GEO)** | [`/llms.txt`](https://www.krarjan.dev/llms.txt): a plain-text profile for language models; AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended…) explicitly allowed |
 | **Crawlable by default** | Every section, including collapsed FAQ answers, is in the server-rendered HTML, with one `h1` and an ordered heading outline |
 
 <details>
@@ -395,7 +395,7 @@ The code is [MIT](LICENSE): use it, change it, learn from it. My name, photo, wr
 **Arjan Kumar** ([@KrArjan](https://github.com/KrArjan)) is a student developer from India, building since 2021: Discord bots and community systems, automation, web tools and backend infrastructure. Founder of **NullByte**, currently building the **DynoXium** cloud hosting platform.
 
 <p>
-<a href="https://portfolio-v2-beta-beige.vercel.app"><img src="https://img.shields.io/badge/Website-07070a?style=flat-square&logo=vercel&logoColor=white" alt="Website" /></a>
+<a href="https://www.krarjan.dev"><img src="https://img.shields.io/badge/Website-07070a?style=flat-square&logo=vercel&logoColor=white" alt="Website" /></a>
 <a href="https://www.linkedin.com/in/krarjan/"><img src="https://img.shields.io/badge/LinkedIn-0a66c2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 <a href="https://x.com/KrArjan_"><img src="https://img.shields.io/badge/X-000?style=flat-square&logo=x&logoColor=white" alt="X" /></a>
 <a href="https://discord.com/users/606851356854321171"><img src="https://img.shields.io/badge/Discord-5865f2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
