@@ -14,7 +14,7 @@ export const profile = {
   timezone: "Asia/Kolkata",
   clockLabel: "IST", // shown after the time in the nav
   available: true,
-  email: "krarjanwork@gmail.com",
+  email: "hello@krarjan.dev",
   resume: "#",
   // how to say the handle, shown on the ID card. "" hides it
   say: "Ar-jan",
@@ -48,7 +48,7 @@ export const profile = {
     { label: "LinkedIn", href: "https://www.linkedin.com/in/krarjan/", icon: "linkedin" },
     { label: "Discord", href: "https://discord.com/users/606851356854321171", icon: "discord" },
     { label: "X / Twitter", href: "https://x.com/KrArjan_", icon: "x" },
-    { label: "Email", href: "mailto:krarjanwork@gmail.com", icon: "mail" },
+    { label: "Email", href: "mailto:hello@krarjan.dev", icon: "mail" },
     { label: "Reddit", href: "https://www.reddit.com/user/KrArjan/", icon: "reddit" },
     { label: "Steam", href: "https://steamcommunity.com/profiles/76561198745124911/", icon: "steam" },
     { label: "Spotify", href: "https://open.spotify.com/user/31vuk6tjaeinwviunn4idpr74pza", icon: "spotify" },

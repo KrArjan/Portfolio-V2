@@ -1,4 +1,4 @@
 Contact: https://github.com/KrArjan/Portfolio-V2/security/advisories/new
-Contact: mailto:krarjanwork@gmail.com
+Contact: mailto:hello@krarjan.dev
 Expires: 2027-12-01T00:00:00.000Z
 Preferred-Languages: en, hi
