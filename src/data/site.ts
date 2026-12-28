@@ -30,8 +30,12 @@ export function structuredData() {
     url: SITE_URL,
     image: `${SITE_URL}/avatar.jpg`,
     email: `mailto:${profile.email}`,
-    nationality: { "@type": "Country", name: seo.country.name },
-    homeLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressCountry: seo.country.code } },
+    ...(seo.country
+      ? {
+          nationality: { "@type": "Country", name: seo.country.name },
+          homeLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressCountry: seo.country.code } },
+        }
+      : {}),
     sameAs,
     knowsAbout: [...new Set(stack.flatMap((g) => g.items))].concat(seo.knowsAbout),
     ...(seo.worksFor ? { worksFor: { "@type": "Organization", ...seo.worksFor } } : {}),
