@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="docs/media/144fps/loader.mp4"><img src="docs/media/loader.webp" alt="Arjan Kumar portfolio loader: a tile grid flickers, the name decodes, then the tiles flip away to reveal the hero" width="100%" /></a>
+<a href="https://cdn.jsdelivr.net/gh/KrArjan/Portfolio-V2@main/docs/media/144fps/loader.mp4"><img src="docs/media/loader.webp" alt="Arjan Kumar portfolio loader: a tile grid flickers, the name decodes, then the tiles flip away to reveal the hero" width="100%" /></a>
 
 # Arjan Kumar — Portfolio V2
 
@@ -55,7 +55,7 @@ flowchart LR
 <td width="50%" valign="top">
 
 ### Hang your ID
-<a href="docs/media/144fps/lanyard.mp4"><img src="docs/media/lanyard.webp" alt="Dragging and throwing the lanyard ID card" /></a>
+<a href="https://cdn.jsdelivr.net/gh/KrArjan/Portfolio-V2@main/docs/media/144fps/lanyard.mp4"><img src="docs/media/lanyard.webp" alt="Dragging and throwing the lanyard ID card" /></a>
 
 A rope simulated with real physics holds a holographic ID card. **Drag it, throw it, double-click to flip it.** The strap clinks as it swings.
 
@@ -63,7 +63,7 @@ A rope simulated with real physics holds a holographic ID card. **Drag it, throw
 <td width="50%" valign="top">
 
 ### A navbar that changes shape
-<a href="docs/media/144fps/nav.mp4"><img src="docs/media/nav.webp" alt="Navbar morphing from a full-width bar into a floating capsule" /></a>
+<a href="https://cdn.jsdelivr.net/gh/KrArjan/Portfolio-V2@main/docs/media/144fps/nav.mp4"><img src="docs/media/nav.webp" alt="Navbar morphing from a full-width bar into a floating capsule" /></a>
 
 At the top it's a wide open bar. Scroll, and it **shrinks into a floating glass capsule** with a spinning glow border and a progress line. It hides when you scroll down fast and comes back when you scroll up. Each link icon draws itself in when you hover.
 
@@ -73,7 +73,7 @@ At the top it's a wide open bar. Scroll, and it **shrinks into a floating glass 
 <td width="50%" valign="top">
 
 ### Fly through the O
-<a href="docs/media/144fps/zoom.mp4"><img src="docs/media/zoom.webp" alt="Zooming through the O in THE WORK into the projects section" /></a>
+<a href="https://cdn.jsdelivr.net/gh/KrArjan/Portfolio-V2@main/docs/media/144fps/zoom.mp4"><img src="docs/media/zoom.webp" alt="Zooming through the O in THE WORK into the projects section" /></a>
 
 "THE WORK" locks in place and one small scroll **dives straight through the hole in the O**: it plays through on its own in about a second, with light streaks over a low, building drone, which lets go into a soft breath of air as you land on the projects. Scroll back and it rewinds.
 
@@ -81,7 +81,7 @@ At the top it's a wide open bar. Scroll, and it **shrinks into a floating glass 
 <td width="50%" valign="top">
 
 ### Change the channel
-<a href="docs/media/144fps/work.mp4"><img src="docs/media/work.webp" alt="Horizontal project reel with generative cover art" /></a>
+<a href="https://cdn.jsdelivr.net/gh/KrArjan/Portfolio-V2@main/docs/media/144fps/work.mp4"><img src="docs/media/work.webp" alt="Horizontal project reel with generative cover art" /></a>
 
 Projects (NullByte, DynoXium, SkyCastle, a UPI payment bot…) play as a **sideways reel of TV channels** that you move through by scrolling. Every cover is drawn live by code, and the cards tilt in 3D as they pass. On phones the reel is a row you swipe.
 
@@ -91,7 +91,7 @@ Projects (NullByte, DynoXium, SkyCastle, a UPI payment bot…) play as a **sidew
 <td width="50%" valign="top">
 
 ### Everything arrives
-<a href="docs/media/144fps/reveals.mp4"><img src="docs/media/reveals.webp" alt="Scroll-scrubbed 3D reveals in the About section" /></a>
+<a href="https://cdn.jsdelivr.net/gh/KrArjan/Portfolio-V2@main/docs/media/144fps/reveals.mp4"><img src="docs/media/reveals.webp" alt="Scroll-scrubbed 3D reveals in the About section" /></a>
 
 Section titles flip in **letter by letter**. Blocks swing in at an angle, and stats rise from deep in the screen. All of it is tied to the scrollbar, so it **plays in reverse when you scroll back up**.
 
@@ -99,7 +99,7 @@ Section titles flip in **letter by letter**. Blocks swing in at an angle, and st
 <td width="50%" valign="top">
 
 ### A footer worth reaching
-<a href="docs/media/144fps/footer.mp4"><img src="docs/media/footer.webp" alt="Timeline, contact form and the giant footer wordmark" /></a>
+<a href="https://cdn.jsdelivr.net/gh/KrArjan/Portfolio-V2@main/docs/media/144fps/footer.mp4"><img src="docs/media/footer.webp" alt="Timeline, contact form and the giant footer wordmark" /></a>
 
 A timeline that draws itself, a contact form that sends a real email, then a **giant name that rises letter by letter** and a spinning back-to-top badge.
 
@@ -109,7 +109,7 @@ A timeline that draws itself, a contact form that sends a real email, then a **g
 <td width="50%" valign="top">
 
 ### Play the stack
-<a href="docs/media/144fps/stack.mp4"><img src="docs/media/stack.webp" alt="Playing the stack pads: each tool lights up with its logo and moves the sound wave" /></a>
+<a href="https://cdn.jsdelivr.net/gh/KrArjan/Portfolio-V2@main/docs/media/144fps/stack.mp4"><img src="docs/media/stack.webp" alt="Playing the stack pads: each tool lights up with its logo and moves the sound wave" /></a>
 
 Every tool is a pad on a **playable pad machine**. Hover or tap to hear its note and see its logo on the screen, or press a group to strum it.
 
@@ -117,7 +117,7 @@ Every tool is a pad on a **playable pad machine**. Hover or tap to hear its note
 <td width="50%" valign="top">
 
 ### Ask it anything
-<a href="docs/media/144fps/ask.mp4"><img src="docs/media/ask.webp" alt="The Ask me terminal answering what are you building with project cards" /></a>
+<a href="https://cdn.jsdelivr.net/gh/KrArjan/Portfolio-V2@main/docs/media/144fps/ask.mp4"><img src="docs/media/ask.webp" alt="The Ask me terminal answering what are you building with project cards" /></a>
 
 Press <kbd>/</kbd> or the **Ask me** button and type a normal question. It answers with cards, using only what's on the site. No AI service involved.
 
