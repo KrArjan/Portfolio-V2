@@ -356,7 +356,7 @@ class SfxEngine {
 
   // ── the dive: a trailer-style build for the zoom-through ──
   //    Low drone + breath swell with progress, a pulse underneath accelerates,
-  //    everything cuts to silence just before landing, then impact().
+  //    then impact() lands it.
   private warpNodes: {
     voices: OscillatorNode[];
     lfo: OscillatorNode;
@@ -372,7 +372,11 @@ class SfxEngine {
     const out = ctx.createGain();
     out.gain.value = 0;
     out.connect(this.master!);
-    out.connect(this.room());
+    // only a touch of room, so nothing is left ringing under the landing
+    const send = ctx.createGain();
+    send.gain.value = 0.2;
+    out.connect(send);
+    send.connect(this.room());
 
     // pulse: tremolo around 0.6, its rate climbs with progress
     const pulse = ctx.createGain();
@@ -445,10 +449,10 @@ class SfxEngine {
       // the whole chord leans up by under a tone: tension without a cartoon riser
       voices.forEach((o, i) => this.glide(o.detune, [0, -9, 9, 4][i] + q * 160, 0.08));
     }
-    // the held breath: cut to near silence right before landing
-    const hush = q > 0.93;
+    // clear the way for the hit at the very end
+    const hush = q > 0.985;
     const motion = Math.min(1, speed / 700);
-    this.glide(out.gain, q < 0.01 || hush ? 0 : (0.12 + q * 0.3) * motion, hush ? 0.02 : 0.06);
+    this.glide(out.gain, q < 0.01 || hush ? 0 : (0.1 + q * 0.24) * motion, hush ? 0.02 : 0.06);
     // no update for a moment = scrolling stopped → fade out
     clearTimeout(this.warpIdle);
     this.warpIdle = window.setTimeout(() => {
@@ -494,68 +498,44 @@ class SfxEngine {
     return (this.hall = hall);
   }
 
-  /** the landing: sub drop, short thud and a low brass-like chord, ringing out in the hall */
+  /** the landing: one short, bold hit. A tight punch with a solid power chord on it, no long tail */
   impact() {
     if (!this.ready() || !this.noise) return;
     const ctx = this.ctx!;
     const t = ctx.currentTime;
-    const bus = ctx.createGain();
-    bus.connect(this.master!);
-    bus.connect(this.room());
 
-    // sub drop: felt on headphones and speakers
-    const sub = ctx.createOscillator();
-    sub.frequency.setValueAtTime(105, t);
-    sub.frequency.exponentialRampToValueAtTime(34, t + 0.45);
-    const subGain = ctx.createGain();
-    subGain.gain.setValueAtTime(0.0001, t);
-    subGain.gain.exponentialRampToValueAtTime(0.75, t + 0.008);
-    subGain.gain.exponentialRampToValueAtTime(0.0001, t + 1.7);
-    sub.connect(subGain);
-    subGain.connect(bus);
-    sub.start(t);
-    sub.stop(t + 1.8);
+    // punch: drops fast and stops, so it reads as a hit rather than a boom
+    this.tone(165, { type: "sine", dur: 0.26, vol: 0.95, attack: 0.002, slideTo: 58 });
+    this.noiseBurst({ dur: 0.03, vol: 0.28, from: 2600, to: 1200, q: 0.7 });
 
-    // thud: the body of the hit
-    const thud = ctx.createBufferSource();
-    thud.buffer = this.noise;
-    const tf = ctx.createBiquadFilter();
-    tf.type = "lowpass";
-    tf.frequency.setValueAtTime(900, t);
-    tf.frequency.exponentialRampToValueAtTime(70, t + 0.2);
-    const tg = ctx.createGain();
-    tg.gain.setValueAtTime(0.7, t);
-    tg.gain.exponentialRampToValueAtTime(0.0001, t + 0.26);
-    thud.connect(tf);
-    tf.connect(tg);
-    tg.connect(bus);
-    thud.start(t, Math.random());
-    thud.stop(t + 0.3);
-
-    // low chord (D2 A2 D3), bright on the attack then closing down.
-    // Carries the weight on laptop and phone speakers that can't play the sub.
+    // chord: D3 A3 D4, driven a little for weight; audible on phone and laptop speakers
     const lp = ctx.createBiquadFilter();
     lp.type = "lowpass";
-    lp.Q.value = 0.8;
-    lp.frequency.setValueAtTime(180, t);
-    lp.frequency.exponentialRampToValueAtTime(1300, t + 0.07);
-    lp.frequency.exponentialRampToValueAtTime(130, t + 1.9);
-    const cg = ctx.createGain();
-    cg.gain.setValueAtTime(0.0001, t);
-    cg.gain.exponentialRampToValueAtTime(0.13, t + 0.04);
-    cg.gain.exponentialRampToValueAtTime(0.0001, t + 2.1);
-    lp.connect(cg);
-    cg.connect(bus);
-    for (const [hz, cents] of [[73.42, -11], [73.42, 11], [110, -6], [110, 7], [146.83, 3]]) {
+    lp.Q.value = 0.7;
+    lp.frequency.setValueAtTime(2400, t);
+    lp.frequency.exponentialRampToValueAtTime(420, t + 0.34);
+    const drive = ctx.createWaveShaper();
+    drive.curve = Float32Array.from({ length: 257 }, (_, i) => Math.tanh((i / 128 - 1) * 2.2));
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.42, t + 0.006);
+    g.gain.setValueAtTime(0.42, t + 0.09);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+    drive.connect(lp);
+    lp.connect(g);
+    g.connect(this.master!);
+    for (const [hz, cents, vol] of [[146.83, -6, 0.34], [146.83, 6, 0.34], [220, 0, 0.26], [293.66, 3, 0.16]]) {
       const o = ctx.createOscillator();
       o.type = "sawtooth";
       o.frequency.value = hz;
       o.detune.value = cents;
-      o.connect(lp);
+      const v = ctx.createGain();
+      v.gain.value = vol;
+      o.connect(v);
+      v.connect(drive);
       o.start(t);
-      o.stop(t + 2.2);
+      o.stop(t + 0.45);
     }
-    setTimeout(() => bus.disconnect(), 2600);
   }
 
   /** soft airy swoosh for scroll reveals (throttled) */
