@@ -176,7 +176,7 @@ export default function Nav() {
           <div className="nav__right">
             <span className="nav__time">
               <i className={`pulse ${profile.available ? "" : "off"}`} />
-              {time} IST
+              {time} {profile.clockLabel}
             </span>
             <button
               className={`nav__icon ${on ? "is-on" : ""}`}

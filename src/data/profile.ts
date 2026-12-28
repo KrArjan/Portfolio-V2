@@ -12,6 +12,7 @@ export const profile = {
   role: "Student Developer",
   location: "India",
   timezone: "Asia/Kolkata",
+  clockLabel: "IST", // shown after the time in the nav
   available: true,
   email: "krarjanwork@gmail.com",
   resume: "#",

@@ -132,7 +132,14 @@ npm run dev            # → http://localhost:3000
 
 ## 🎨 Make it yours
 
-**All of the content lives in one file:** [`src/data/profile.ts`](src/data/profile.ts).
+**Every word lives in one file:** [`src/data/profile.ts`](src/data/profile.ts). It ships with a made-up person, Alex Doe, so you can see where everything goes.
+
+1. Fill in `profile.ts` from top to bottom.
+2. Swap the pictures, keeping the names and shapes: `public/avatar.jpg` (1000×1000), `src/assets/card.webp` (460×314), `src/assets/avatar.webp` (120×120), `src/app/icon.png` (96×96) and `src/app/apple-icon.png` (180×180).
+3. Put your name in `public/humans.txt`, then run `npm run check` and deploy.
+
+> [!NOTE]
+> `main` is this clean template. My own site runs from the [`krarjan.dev`](https://github.com/KrArjan/Portfolio-V2/tree/krarjan.dev) branch, which differs only in the content file and pictures. It's a good way to see a filled-in version.
 
 <details>
 <summary><b>✏️ Name, role, about, stats</b></summary>
@@ -141,10 +148,10 @@ npm run dev            # → http://localhost:3000
 
 ```ts
 export const profile = {
-  firstName: "ARJAN",
-  lastName: "KUMAR",
-  role: "Student Developer",
-  location: "India",
+  firstName: "ALEX",
+  lastName: "DOE",
+  role: "Web Developer",
+  location: "Earth",
   // tagline, about, stats, timezone for the live clock, footer status…
 };
 ```
@@ -183,9 +190,9 @@ The first five socials also form the icon row in the hero. The icons are inline 
 
 <br/>
 
-Search and sharing settings live in [`src/data/site.ts`](src/data/site.ts): the page title, description, keywords and the **Quick answers** FAQ (shown on the page and sent to search engines as structured data).
+Search and sharing settings are the `seo` and `faq` parts of `profile.ts`: the page title, description, keywords and the **Quick answers** (shown on the page and sent to search engines as structured data). What the "Ask me" terminal says is in `talk`.
 
-When you move to your own domain, set one environment variable in Vercel and every canonical URL, sitemap entry, social card and structured-data link follows:
+On Vercel your address is picked up by itself. For your own domain, set `seo.url` or this environment variable, and every canonical URL, sitemap entry, social card and structured-data link follows:
 
 ```bash
 NEXT_PUBLIC_SITE_URL=https://your-domain.dev
@@ -329,8 +336,8 @@ src/
 │  ├─ Faq.tsx           quick answers (mirrors the FAQ structured data)
 │  └─ …                 About, Stack, Timeline, Contact, Footer, Cursor, Marquee
 ├─ data/
-│  ├─ profile.ts        ← all content
-│  └─ site.ts           ← site URL, SEO text, FAQ, structured data, llms.txt
+│  ├─ profile.ts        ← every word about you
+│  └─ site.ts           turns it into SEO tags, structured data and llms.txt
 └─ lib/
    ├─ ask.ts            answers for the terminal, matched in the browser
    ├─ contact.ts · ratelimit.ts · turnstile.ts   contact form rules and protection
