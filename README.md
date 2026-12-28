@@ -406,7 +406,7 @@ The code is [MIT](LICENSE): use it, change it, learn from it. My name, photo, wr
 <a href="https://www.linkedin.com/in/krarjan/"><img src="https://img.shields.io/badge/LinkedIn-0a66c2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 <a href="https://x.com/KrArjan_"><img src="https://img.shields.io/badge/X-000?style=flat-square&logo=x&logoColor=white" alt="X" /></a>
 <a href="https://discord.com/users/606851356854321171"><img src="https://img.shields.io/badge/Discord-5865f2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
-<a href="mailto:krarjanwork@gmail.com"><img src="https://img.shields.io/badge/Email-9d8cff?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
+<a href="mailto:hello@krarjan.dev"><img src="https://img.shields.io/badge/Email-9d8cff?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
 </p>
 
 ---
