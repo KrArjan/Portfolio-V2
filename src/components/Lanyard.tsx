@@ -1,5 +1,6 @@
 "use client";
 
+import photo from "@/assets/arjan-card.webp";
 import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { sfx } from "@/lib/sfx";
@@ -359,7 +360,7 @@ export default function Lanyard({ start }: { start: boolean }) {
             <span className="accent">● LIVE</span>
           </div>
           <div className="idcard__photo">
-            <img src="/arjan-card.webp" alt="" width={660} height={440} draggable={false} />
+            <img src={photo.src} alt="" width={photo.width} height={photo.height} draggable={false} />
             <div className="idcard__scan" />
           </div>
           <div className="idcard__name display">

@@ -16,12 +16,12 @@ Next.js 16 · React 19 · GSAP · Lenis · Web Audio. No audio files, no 3D libr
 [![GSAP](https://img.shields.io/badge/GSAP-3.15-0ae448?logo=greensock&logoColor=black)](https://gsap.com)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 ![Sound](https://img.shields.io/badge/sound-100%25%20synthesised-9d8cff)<br/>
-![Lighthouse Performance](https://img.shields.io/badge/Performance-99-0cce6b?logo=lighthouse&logoColor=white)
+![Lighthouse Performance](https://img.shields.io/badge/Performance-100-0cce6b?logo=lighthouse&logoColor=white)
 ![Lighthouse Accessibility](https://img.shields.io/badge/Accessibility-100-0cce6b?logo=lighthouse&logoColor=white)
 ![Lighthouse Best Practices](https://img.shields.io/badge/Best%20Practices-100-0cce6b?logo=lighthouse&logoColor=white)
 ![Lighthouse SEO](https://img.shields.io/badge/SEO-100-0cce6b?logo=lighthouse&logoColor=white)
 
-[**Tour**](#-the-tour) · [**Quick start**](#-quick-start) · [**Make it yours**](#-make-it-yours) · [**SEO & AI-ready**](#-seo-aeo--geo) · [**Sound design**](#-sound-design) · [**Easter eggs**](#-easter-eggs) · [**Under the hood**](#-under-the-hood) · [**Author**](#-about-the-author)
+[**Tour**](#-the-tour) · [**Quick start**](#-quick-start) · [**Make it yours**](#-make-it-yours) · [**SEO & AI-ready**](#-seo-aeo--geo) · [**Sound design**](#-sound-design) · [**Easter eggs**](#-easter-eggs) · [**Under the hood**](#-under-the-hood) · [**Contributing**](CONTRIBUTING.md) · [**Author**](#-about-the-author)
 
 </div>
 
@@ -101,7 +101,7 @@ Section titles flip in **letter by letter**. Blocks swing in at an angle, and st
 ### A footer worth reaching
 <img src="docs/media/footer.webp" alt="Timeline, contact form and the giant footer wordmark" />
 
-A timeline that draws itself, a contact form that "transmits" your message, then a **giant name that rises letter by letter** and a spinning back-to-top badge.
+A timeline that draws itself, a contact form that really emails me, then a **giant name that rises letter by letter** and a spinning back-to-top badge.
 
 </td>
 </tr>
@@ -121,11 +121,12 @@ npm run dev            # → http://localhost:3000
 | Command | Does |
 |---|---|
 | `npm run dev` | Dev server with hot reload |
-| `npm run build` | Production build (fully static) |
+| `npm run build` | Production build |
 | `npm start` | Serve the production build |
+| `npm run check` | Types, tests and a production build (tests need Node 22.18+) |
 
 > [!NOTE]
-> Needs **Node 20+**. The site prerenders to static HTML, so it deploys anywhere: Vercel, Netlify, Cloudflare Pages or any static host.
+> Needs **Node 20+**. The page is prerendered to static HTML. The contact form is one small server route, so host it somewhere that runs Next.js, such as Vercel.
 
 ---
 
@@ -173,7 +174,7 @@ The first five socials also form the icon row in the hero. The icons are inline 
 <br/>
 
 - **Projects** become cards in the Work reel, each with generated cover art. Change its `hue` to recolour the cover.
-- **Stack** entries become the pads of a playable 6×6 pad machine, each with its logo and its own note. A new tool needs an entry in [`tech.ts`](src/data/tech.ts) and a symbol in `public/stack.svg`.
+- **Stack** entries become the pads of a playable pad machine (42 of them now), each with its logo and its own note. On phones it shows one group at a time. A new tool needs an entry in [`tech.ts`](src/data/tech.ts) and a symbol in `public/stack.svg`.
 - **Timeline** entries draw in along a glowing line as you scroll.
 </details>
 
@@ -247,10 +248,10 @@ Measured on the production build with Lighthouse 13:
 
 | | Performance | Accessibility | Best Practices | SEO |
 |---|---|---|---|---|
-| Desktop | 99–100 | 100 | 100 | 100 |
-| Mobile | 84–89 | 100 | 100 | 100 |
+| Desktop | 100 | 100 | 100 | 100 |
+| Mobile | 98–100 | 100 | 100 | 100 |
 
-Mobile performance is held back by the start-up cost of the animation system under Lighthouse's 4× CPU slowdown; everything else is maxed.
+Lighthouse slows the CPU 4× for the mobile test, so that score moves a point or two between runs and machines.
 </details>
 
 ---
@@ -312,6 +313,7 @@ src/
 │  ├─ page.tsx          section order (Suspense-chunked hydration)
 │  ├─ opengraph-image   generated social preview (also twitter-image, icon, apple-icon)
 │  ├─ robots.ts · sitemap.ts · manifest.ts
+│  ├─ api/contact/      contact form endpoint
 │  ├─ llms.txt/         plain-text profile for AI assistants
 │  └─ globals.css       all styles (one file, organised by section)
 ├─ components/
@@ -319,7 +321,7 @@ src/
 │  ├─ Boot.tsx          tile-grid loader that waits for real fonts + page load
 │  ├─ Nav.tsx           transforming navbar
 │  ├─ Hero.tsx          dot field + lanyard
-│  ├─ Lanyard.tsx       verlet rope, fixed 60 Hz physics
+│  ├─ Lanyard.tsx       verlet rope, fixed 120 Hz physics
 │  ├─ ZoomThrough.tsx   pinned "THE WORK" warp
 │  ├─ Work.tsx          pinned horizontal reel
 │  ├─ Reveals.tsx       data-reveal system
@@ -330,6 +332,8 @@ src/
 │  ├─ profile.ts        ← all content
 │  └─ site.ts           ← site URL, SEO text, FAQ, structured data, llms.txt
 └─ lib/
+   ├─ ask.ts            answers for the terminal, matched in the browser
+   ├─ contact.ts · ratelimit.ts · turnstile.ts   contact form rules and protection
    ├─ idle.ts           runs setup work one small task at a time after load
    ├─ sfx.ts            procedural audio engine
    ├─ scramble.ts       text-decode effect
@@ -354,13 +358,33 @@ src/
 
 <br/>
 
-- Fully static build, with no data fetching at runtime.
+- The page is static HTML. The only request it makes later is the contact form, and the captcha loads only when you get near it.
 - Heavy setup runs as a queue of small tasks after load, and hydration is split into chunks, so the page never blocks for long.
 - Phones and touch devices get a lighter rendering path: no grain or backdrop blurs, 1× canvases, one-shot reveals.
 - The dot grid, project covers, ID card physics and marquee stop when they're off-screen.
 - Only `transform`, `opacity` and `filter` are animated, so nothing triggers layout work.
 - Fonts load through `next/font`, so text doesn't flash or shift as they arrive.
 </details>
+
+---
+
+## ✉️ Contact form set-up
+
+The form works without any set-up by opening the visitor's email app. To receive messages directly, copy [`.env.example`](.env.example) to `.env.local` and fill it in (on Vercel: Settings → Environment Variables, then redeploy). All three services have a free plan.
+
+| Service | What it does | Variables |
+|---|---|---|
+| [Cloudflare Turnstile](https://dash.cloudflare.com/?to=/:account/turnstile) | Keeps bots out | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` |
+| [Resend](https://resend.com) | Sends the email | `RESEND_API_KEY`, `CONTACT_TO` |
+| [Upstash Redis](https://upstash.com) *(recommended)* | Shares rate limits between server instances | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` |
+
+How the endpoint is protected, and how to report a problem: [SECURITY.md](SECURITY.md).
+
+---
+
+## 📄 License
+
+The code is [MIT](LICENSE): use it, change it, learn from it. My name, photo, writing and project descriptions are not part of that, so please swap in your own. Product logos belong to their owners.
 
 ---
 

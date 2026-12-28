@@ -1,4 +1,4 @@
-import { profile, projects, stack, timeline, type Project } from "@/data/profile";
+import { profile, projects, stack, timeline, type Project } from "../data/profile.ts"; // relative, so the tests can run it directly in Node
 
 /**
  * Answers plain-language questions about the site's owner, in the browser.
@@ -85,8 +85,11 @@ function near(a: string, b: string) {
   return row[b.length] <= max;
 }
 
+// a tool's real name is never a typo: "react" must not count as "reach"
+const TOOLS = new Set(stack.flatMap((g) => g.items.flatMap((i) => [clean(i), ...(ALSO[i] ?? [])])));
+
 const has = (q: string, words: string[], list: string[]) =>
-  list.some((w) => (w.includes(" ") ? ` ${q} `.includes(` ${w} `) : words.some((x) => near(x, w))));
+  list.some((w) => (w.includes(" ") ? ` ${q} `.includes(` ${w} `) : words.some((x) => x === w || (!TOOLS.has(x) && near(x, w)))));
 
 const listed = (items: string[]) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`);
 

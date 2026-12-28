@@ -115,6 +115,10 @@ export const stack: { group: string; items: string[] }[] = [
     items: ["JS / TS", "Node.js", "Python", "HTML / CSS", "Discord.js", "Webhooks"],
   },
   {
+    group: "Frontend",
+    items: ["React", "Next.js", "Tailwind", "GSAP"],
+  },
+  {
     group: "Data",
     items: ["PostgreSQL", "MySQL", "MariaDB", "SQLite", "Redis"],
   },
@@ -124,11 +128,11 @@ export const stack: { group: string; items: string[] }[] = [
   },
   {
     group: "Infra",
-    items: ["Linux", "Docker", "Nginx", "Traefik", "Cloudflare", "Proxmox", "Pterodactyl", "Coolify"],
+    items: ["Linux", "Docker", "Nginx", "Traefik", "Cloudflare", "Proxmox", "Pterodactyl", "Coolify", "Dokploy"],
   },
   {
     group: "Cloud",
-    items: ["AWS", "Oracle Cloud", "GCP", "Hetzner", "Vercel", "Netlify"],
+    items: ["AWS", "Oracle Cloud", "GCP", "Hetzner", "DigitalOcean", "Vercel", "Netlify"],
   },
   {
     group: "Tools",

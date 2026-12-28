@@ -75,7 +75,10 @@ export default function Experience({ children }: { children: React.ReactNode }) 
       lenis.current?.scrollTo(0, { immediate: true, force: true });
       lenis.current?.start();
       document.documentElement.classList.add("is-booted");
-      ScrollTrigger.refresh();
+      // (Reveals measures the page once, after it has set itself up)
+      // building the audio graph is real work, so it waits until the loader is out of the way
+      const t = setTimeout(() => idle(() => sfx.unlock()), 900);
+      return () => clearTimeout(t);
     }
   }, [booted]);
 
@@ -89,10 +92,9 @@ export default function Experience({ children }: { children: React.ReactNode }) 
       last = el;
     };
     // sound is on by default (unless the visitor turned it off before).
-    // Browsers may block audio until a click / tap / key press: try now, then on every gesture.
+    // Browsers may block audio until a click / tap / key press: we try after the loader, then on every gesture.
     sfx.loadPref();
     const unlock = () => sfx.unlock();
-    const stopTry = idle(unlock);
     const wake = () => document.visibilityState === "visible" && unlock();
     // typing sounds for every text field on the site (contact form, terminal, …)
     const keys = (e: KeyboardEvent) => {
@@ -116,7 +118,6 @@ export default function Experience({ children }: { children: React.ReactNode }) 
     window.addEventListener("click", unlock, true);
     document.addEventListener("visibilitychange", wake);
     return () => {
-      stopTry();
       window.removeEventListener("pointerover", over);
       window.removeEventListener("pointerdown", down);
       window.removeEventListener("keydown", keys);

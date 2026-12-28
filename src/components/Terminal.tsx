@@ -1,5 +1,6 @@
 "use client";
 
+import avatar from "@/assets/arjan-sm.webp";
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { profile, timeline } from "@/data/profile";
@@ -126,9 +127,9 @@ export default function Terminal() {
       <div className="term" id="ask" ref={panel} role="dialog" aria-label={`Ask ${profile.firstName} anything`} style={{ display: "none" }}>
         <div className="term__bar mono small">
           <span className="term__id">
-            <img src="/arjan-sm.webp" alt="" width={26} height={26} loading="lazy" /> ask {profile.handle} <i />
+            <img src={avatar.src} alt="" width={26} height={26} loading="lazy" /> ask {profile.handle} <i />
           </span>
-          <button onClick={() => setOpen(false)} aria-label="Close">
+          <button onClick={() => setOpen(false)} aria-label="esc, close">
             esc ✕
           </button>
         </div>

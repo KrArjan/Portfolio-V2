@@ -113,7 +113,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="foot__mark display" aria-label={`${profile.firstName} ${profile.lastName}`}>
+      <div className="foot__mark display" role="img" aria-label={`${profile.firstName} ${profile.lastName}`}>
         {word.split("").map((c, i) => (
           <span className="foot__mask" key={i}>
             <span className="foot__char">{c}</span>

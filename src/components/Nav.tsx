@@ -1,5 +1,6 @@
 "use client";
 
+import avatar from "@/assets/arjan-sm.webp";
 import { idle } from "@/lib/idle";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { sfx, type SoundState } from "@/lib/sfx";
@@ -147,7 +148,7 @@ export default function Nav() {
       <header className={`nav ${compact ? "is-compact" : ""} ${hidden && !open ? "is-hidden" : ""}`}>
         <div className="nav__bar" ref={bar}>
           <button className="nav__logo" onClick={() => go("#top", "Home")} aria-label="Back to top">
-            <img className="nav__mark" src="/arjan-sm.webp" alt="" width={40} height={40} />
+            <img className="nav__mark" src={avatar.src} alt="" width={40} height={40} />
             <span className="nav__who">
               <span className="nav__name">
                 {profile.firstName} {profile.lastName}

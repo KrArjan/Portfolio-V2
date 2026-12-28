@@ -81,6 +81,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()).replace(/</g, "\\u003c") }}
         />
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        {/* without JavaScript there is nothing to lift the loader, so don't show it */}
+        <noscript>
+          <style>{`.loader{display:none!important}html body{overflow:auto!important}`}</style>
+        </noscript>
         {children}
       </body>
     </html>

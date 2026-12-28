@@ -23,7 +23,10 @@ export default function Reveals() {
 
   useEffect(() => {
     if (!booted) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      ScrollTrigger.refresh();
+      return;
+    }
     const splits: SplitText[] = [];
     const isLite = lite();
 

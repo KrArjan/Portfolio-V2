@@ -1609,12 +1609,12 @@ html.is-booted .nav.is-hidden {
 }
 .deck__groups {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 0.45rem;
 }
 .deck__groups button {
   min-height: 34px;
-  padding: 0.2rem 0.85rem;
+  padding: 0.2rem 0.3rem;
   border-radius: 9px;
   border: 1px solid var(--faint);
   font-size: 0.78rem;
@@ -1941,7 +1941,43 @@ html.is-booted .nav.is-hidden {
 }
 .transmit input::placeholder,
 .transmit textarea::placeholder {
-  color: rgba(236, 232, 225, 0.22);
+  color: rgba(236, 232, 225, 0.5);
+}
+.transmit [aria-invalid="true"] {
+  border-color: #ff8a97;
+}
+.transmit__err,
+.transmit__problem {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #ff9aa5;
+}
+.transmit__problem:empty,
+.transmit__check:empty {
+  display: none;
+}
+.transmit__trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.transmit__done {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 2rem 0;
+  animation: deck-in 0.45s var(--ease);
+}
+.transmit__done svg {
+  color: var(--accent);
+}
+.transmit__done .display {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
 }
 .transmit input:focus,
 .transmit textarea:focus {
@@ -2395,20 +2431,31 @@ button.term__proj:hover {
   }
   .work__pin {
     height: auto;
-    margin: 0;
+    gap: 1.1rem;
   }
-  .work__hud {
-    display: none;
-  }
+  /* projects: a native swipe row, one card at a time with the next peeking in */
   .work__track {
-    flex-direction: column;
     width: 100%;
-    padding: 0;
-    gap: 1.5rem;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pad);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    will-change: auto;
+  }
+  .work__track::-webkit-scrollbar {
+    display: none;
   }
   .pcard,
   .pcard--end {
-    width: 100%;
+    flex: none;
+    width: min(82vw, 420px);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .pcard--end {
+    width: min(60vw, 300px);
   }
   .tl__item {
     grid-template-columns: 1fr;
@@ -2991,4 +3038,262 @@ main {
   .faq__a p {
     padding-left: 2.8rem;
   }
+}
+
+.work__hint--touch {
+  display: none;
+}
+@media (max-width: 899px) {
+  .work__hint {
+    display: none;
+  }
+  .work__hint--touch {
+    display: inline;
+  }
+}
+
+/* ── phones ────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .section {
+    padding-block: 4.5rem;
+  }
+  .shead {
+    margin-bottom: 2.2rem;
+  }
+  /* nothing smaller than 12px */
+  .mono.small,
+  .nav__role {
+    font-size: 0.75rem;
+  }
+  .hero__lede,
+  .about__text,
+  .pcard__blurb,
+  .tl__text,
+  .faq__a p {
+    font-size: 0.84rem;
+    line-height: 1.7;
+    letter-spacing: 0.04em;
+  }
+  .pcard__foot .chips li {
+    font-size: 0.72rem;
+  }
+  .pad__name {
+    font-size: 0.75rem;
+  }
+
+  .hero__title {
+    font-size: 21vw;
+  }
+  .hero__content {
+    padding: 8.2rem var(--pad) 2rem;
+  }
+  .hero__rule {
+    margin: 1.6rem 0 1.4rem;
+  }
+  .lanyard {
+    height: 520px;
+  }
+
+  /* About: facts two by two */
+  .about__side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.2rem;
+  }
+  .about__side div {
+    padding: 0.85rem 0;
+  }
+  .about__stats {
+    margin-top: 2rem;
+  }
+  .stat {
+    padding: 1.1rem 0 !important;
+  }
+
+  /* Stack: only the chosen group, so the section fits one screen */
+  .deck__screen {
+    min-height: 190px;
+  }
+  .deck__groups button {
+    min-height: 44px;
+    font-size: 0.75rem;
+  }
+  .pads {
+    align-content: start;
+    min-height: 200px;
+  }
+  .pads.has-group .pad:not(.is-in) {
+    display: none;
+  }
+
+  /* Contact: links in two columns, form close behind */
+  .socials {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    border: 0;
+  }
+  .socials a {
+    min-height: 48px;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--faint);
+    border-radius: 12px;
+  }
+  .socials li {
+    border: 0;
+  }
+  .socials__name {
+    gap: 0.6rem;
+    font-size: 0.95rem;
+  }
+  .socials__arrow {
+    display: none;
+  }
+  .contact__mail {
+    min-height: 44px;
+  }
+  .transmit {
+    padding: 1.4rem 1.2rem;
+    gap: 1.3rem;
+  }
+  .transmit input,
+  .transmit textarea {
+    min-height: 44px;
+    /* 16px stops iOS zooming in when a field is focused */
+    font-size: 16px;
+  }
+
+  /* Footer: the links just above don't need repeating */
+  .foot__cta {
+    padding-bottom: 2rem;
+  }
+  .foot__top {
+    width: 96px;
+    height: 96px;
+  }
+  .foot__top::before {
+    inset: 21px;
+  }
+  .foot__cols {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+    padding: 1.8rem 0 2.4rem;
+  }
+  .foot__col:nth-child(2),
+  .foot__col:nth-child(3) {
+    display: none;
+  }
+  .foot__col:first-child {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .foot__col:first-child h3 {
+    grid-column: 1 / -1;
+    margin-bottom: 0.4rem;
+  }
+  .foot__col button {
+    min-height: 46px;
+    font-size: 0.82rem;
+  }
+  .foot__col h3,
+  .foot__col p,
+  .foot__badge,
+  .foot__base,
+  .foot__kicker {
+    font-size: 0.75rem;
+  }
+  .foot__base {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+}
+@media (pointer: coarse) {
+  /* thumbs: 44px targets, clear of the home indicator */
+  .nav__icon,
+  .nav__burger {
+    width: 44px;
+    height: 44px;
+  }
+  .term-chip {
+    min-height: 44px;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+  }
+  .term {
+    bottom: calc(4.4rem + env(safe-area-inset-bottom));
+  }
+  .term__quick button,
+  .term__next button,
+  .term__links a {
+    min-height: 40px;
+  }
+  .sound-hint {
+    bottom: calc(1.1rem + env(safe-area-inset-bottom));
+  }
+  /* it has said its piece after a few seconds; any tap still turns sound on */
+  .sound-hint.is-in {
+    animation: hint-out 0.4s 7s forwards;
+  }
+}
+@keyframes hint-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* what people type is shown as they typed it (addresses are hard to check in capitals) */
+.transmit input,
+.transmit textarea {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.transmit__done .btn {
+  padding: 0.8rem 1.3rem;
+  border: 1px solid var(--faint);
+  border-radius: 999px;
+}
+
+.skip {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 300;
+  padding: 0.8rem 1.2rem;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip:focus {
+  transform: none;
+}
+main:focus {
+  outline: none;
+}
+.lost {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.4rem;
+  padding: 4rem var(--pad);
+}
+.lost h1 {
+  font-size: clamp(3rem, 11vw, 9rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+.lost p {
+  max-width: 46ch;
+  color: rgba(236, 232, 225, 0.75);
+}
+.lost a {
+  padding: 0.95rem 1.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
 }

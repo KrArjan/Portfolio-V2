@@ -23,7 +23,7 @@ export default function Home() {
       <Cursor />
       <Nav />
       {/* each Suspense boundary hydrates as its own interruptible chunk instead of one long task */}
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero />
         <Suspense>
           <Marquee />

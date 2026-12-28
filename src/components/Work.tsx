@@ -3,10 +3,12 @@
 import { idle } from "@/lib/idle";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { projects } from "@/data/profile";
+import { profile, projects } from "@/data/profile";
 import { sfx } from "@/lib/sfx";
 import SectionHead, { Line } from "./SectionHead";
 import ProjectArt from "./ProjectArt";
+
+const GITHUB = profile.socials.find((x) => x.icon === "github")?.href ?? "https://github.com";
 
 export default function Work() {
   const root = useRef<HTMLElement>(null);
@@ -91,6 +93,7 @@ export default function Work() {
 
   // 3D tilt on hover
   const tilt = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== "mouse") return;
     const el = e.currentTarget;
     const r = el.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - 0.5;
@@ -121,13 +124,31 @@ export default function Work() {
           <span>
             CH <span className="accent" ref={counter}>01</span> / {String(projects.length).padStart(2, "0")}
           </span>
-          <span className="dim">scroll to switch channel →</span>
+          <span className="dim">
+            <span className="work__hint">scroll</span>
+            <span className="work__hint work__hint--touch">swipe</span> to switch channel →
+          </span>
         </div>
-        <div className="work__track" ref={track}>
+        <div
+          className="work__track"
+          ref={track}
+          onScroll={(e) => {
+            // phones: the row is swiped natively, so the counter follows it
+            const el = e.currentTarget;
+            const step = (el.firstElementChild as HTMLElement).offsetWidth + 14;
+            const n = String(Math.min(projects.length, Math.round(el.scrollLeft / step) + 1)).padStart(2, "0");
+            if (counter.current && counter.current.textContent !== n) {
+              counter.current.textContent = n;
+              sfx.tick();
+            }
+          }}
+        >
           {projects.map((p, i) => (
             <article className="pcard" key={p.title}>
               <div className="pcard__inner" onPointerMove={tilt} onPointerLeave={untilt}>
-                <a href={p.href} target="_blank" rel="noreferrer" className="pcard__link" aria-label={`Open ${p.title}`} />
+                {p.href.startsWith("http") && (
+                  <a href={p.href} target="_blank" rel="noreferrer" className="pcard__link" aria-label={`Open ${p.title}`} />
+                )}
                 <div className="pcard__art">
                   <ProjectArt hue={p.hue} seed={i + 1} />
                   <span className="pcard__ch mono small">CH-{String(i + 1).padStart(2, "0")}</span>
@@ -159,6 +180,7 @@ export default function Work() {
           ))}
           <article className="pcard pcard--end">
             <div className="pcard__inner pcard__inner--end">
+              <a href={GITHUB} target="_blank" rel="noreferrer" className="pcard__link" aria-label="More projects on GitHub" />
               <p className="mono small dim">END OF BROADCAST</p>
               <p className="display pcard__more">More on GitHub →</p>
             </div>

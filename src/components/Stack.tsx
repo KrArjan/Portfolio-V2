@@ -3,6 +3,7 @@
 import { idle } from "@/lib/idle";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { projects, stack } from "@/data/profile";
 import { tech } from "@/data/tech";
 import { sfx } from "@/lib/sfx";
@@ -11,6 +12,7 @@ import SectionHead, { Line } from "./SectionHead";
 
 const PADS = stack.flatMap((g) => g.items.map((name) => ({ name, group: g.group, ...tech[name] })));
 const COLS = 6;
+const PHONE = "(max-width: 600px)";
 
 // isomorphic layout: one step per column, two per row, so any neighbours sound good together
 const noteOf = (i: number) => (i % COLS) + (Math.ceil(PADS.length / COLS) - 1 - Math.floor(i / COLS)) * 2;
@@ -87,6 +89,14 @@ export default function Stack() {
   };
   useEffect(() => stop, []);
 
+  // phones show one group at a time: every tool at once is several screens tall
+  useEffect(() => {
+    if (window.matchMedia(PHONE).matches) setGroup(stack[0].group);
+  }, []);
+  useEffect(() => {
+    if (window.matchMedia(PHONE).matches) ScrollTrigger.refresh();
+  }, [group]);
+
   useEffect(() => {
     let ctx: gsap.Context | null = null;
     // queued: runs as its own small task after the page starts
@@ -119,7 +129,7 @@ export default function Stack() {
           duration: 1,
           ease: "expo.out",
           clearProps: "transform,opacity,visibility",
-          scrollTrigger: { trigger: grid.current, start: "top 82%", once: true },
+          scrollTrigger: { trigger: ".deck__side", start: "top 85%", once: true },
         });
       }, root);
     });
@@ -222,15 +232,18 @@ export default function Stack() {
                     <b className="deck__count display">{PADS.length}</b>
                     <strong className="display">tools I use</strong>
                   </div>
-                  <span className="mono">Hover or tap a pad to play it</span>
+                  <span className="mono">Tap or hover to play</span>
                 </>
               )}
             </div>
             <canvas className="deck__scope" ref={scope} aria-hidden />
           </div>
           <div className="deck__groups mono" role="group" aria-label="Play a group">
+            <button data-silent aria-pressed={group === null} onClick={() => strum(null)}>
+              All
+            </button>
             {stack.map((g) => (
-              <button key={g.group} data-silent aria-pressed={group === g.group} onClick={() => strum(group === g.group ? null : g.group)}>
+              <button key={g.group} data-silent aria-pressed={group === g.group} onClick={() => strum(g.group)}>
                 {g.group}
               </button>
             ))}

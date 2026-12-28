@@ -1,5 +1,6 @@
 "use client";
 
+import { lite } from "@/lib/theme";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { profile } from "@/data/profile";
@@ -86,17 +87,19 @@ export default function Boot() {
         .timeline()
         .fromTo(tiles, { opacity: 0 }, { opacity: 1, duration: 0.5, stagger: { amount: 0.4, grid: [grid.r, grid.c], from: "random" } })
         .fromTo(q(".loader__ui > *"), { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: "expo.out", stagger: 0.05 }, 0.05)
-        .add(() => name.current && scrambleTo(name.current, fullName, { duration: 1 }), 0.15)
+        .add(() => name.current && scrambleTo(name.current, fullName, { duration: lite() ? 0.55 : 0.9 }), 0.15)
     ) as gsap.core.Timeline;
 
+    // phones get a quicker version: people wait less there, and frames cost more
+    const quick = lite();
     // progress: crawl to 80, finish when the page is really ready
-    const crawl = gsap.to(state, { v: 80, duration: 1.2, ease: "power2.out", onUpdate: paint });
+    const crawl = gsap.to(state, { v: 80, duration: quick ? 0.6 : 1, ease: "power2.out", onUpdate: paint });
     const ready = Promise.all([
       document.fonts?.ready ?? Promise.resolve(),
       document.readyState === "complete"
         ? Promise.resolve()
         : new Promise((r) => window.addEventListener("load", r, { once: true })),
-      new Promise((r) => setTimeout(r, 1300)),
+      new Promise((r) => setTimeout(r, quick ? 600 : 1050)),
     ]);
 
     ready.then(() => {
@@ -104,7 +107,7 @@ export default function Boot() {
       crawl.kill();
       gsap.to(state, {
         v: 100,
-        duration: 0.6,
+        duration: quick ? 0.25 : 0.5,
         ease: "power2.inOut",
         onUpdate: paint,
         onComplete: exit,
@@ -126,9 +129,9 @@ export default function Boot() {
             scale: 0,
             rotate: 90,
             borderRadius: "50%",
-            duration: 0.7,
+            duration: quick ? 0.45 : 0.65,
             ease: "expo.in",
-            stagger: { amount: 0.6, grid: [grid!.r, grid!.c], from: "center" },
+            stagger: { amount: quick ? 0.25 : 0.5, grid: [grid!.r, grid!.c], from: "center" },
           },
           "<"
         );
