@@ -2871,6 +2871,16 @@ button.term__proj:hover {
   text-transform: uppercase;
   color: var(--dim);
 }
+.foot__source {
+  display: inline-block;
+  padding: 0.5em 0;
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.foot__source:hover {
+  color: var(--accent);
+}
 .contact {
   padding-bottom: 12vh;
 }

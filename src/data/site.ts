@@ -67,6 +67,16 @@ export function structuredData() {
         inLanguage: "en",
       },
       {
+        "@type": "SoftwareSourceCode",
+        "@id": `${SITE_URL}/#source`,
+        name: "Source code of this site",
+        description: "Animated developer portfolio template built with Next.js, React, TypeScript, GSAP and Lenis.",
+        codeRepository: seo.sourceCode,
+        url: seo.sourceCode,
+        programmingLanguage: "TypeScript",
+        license: "https://opensource.org/license/mit",
+      },
+      {
         "@type": "ItemList",
         "@id": `${SITE_URL}/#work`,
         name: "Selected work",
@@ -132,7 +142,7 @@ export function llmsText() {
     "## Links",
     "",
     ...profile.socials.map((s) => `- [${s.label}](${s.href})`),
-    `- [Source code of this site](${seo.sourceCode})`,
+    `- [Source code of this site](${seo.sourceCode}): an open-source animated portfolio template (Next.js, React, TypeScript, GSAP, Lenis; MIT license)`,
     "",
   ];
   return lines.join("\n");
