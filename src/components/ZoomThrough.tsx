@@ -15,6 +15,7 @@ gsap.registerPlugin(ScrollTrigger);
  * "O" until you pass through it, while hyperspace streaks rush past.
  */
 export default function ZoomThrough() {
+  const track = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLElement>(null);
   const text = useRef<HTMLDivElement>(null);
   const hole = useRef<HTMLSpanElement>(null);
@@ -72,10 +73,11 @@ export default function ZoomThrough() {
         };
         const tl = gsap.timeline({
           scrollTrigger: {
-            trigger: root.current,
+            // held in place by CSS (position: sticky in a taller track), not by a JS pin:
+            // swapping to position: fixed counted as a full-screen layout shift
+            trigger: track.current,
             start: "top top",
-            end: "+=100%",
-            pin: true,
+            end: () => `+=${track.current!.offsetHeight - root.current!.offsetHeight}`,
             scrub: 0.35,
             onRefresh: () => gsap.set(t, { transformOrigin: origin() }),
             onEnter: () => {
@@ -134,6 +136,7 @@ export default function ZoomThrough() {
   }, []);
 
   return (
+    <div className="zt-track" ref={track}>
     <section className="zt" ref={root} aria-label="Transition into selected work">
       <div className="zt__bg" aria-hidden />
       <div className="zt__streaks" aria-hidden>
@@ -156,5 +159,6 @@ export default function ZoomThrough() {
         </div>
       </div>
     </section>
+    </div>
   );
 }

@@ -342,7 +342,7 @@ export default function Lanyard({ start }: { start: boolean }) {
   }, [start]);
 
   return (
-    <div className="lanyard" ref={wrap}>
+    <div className={`lanyard ${start ? "is-on" : ""}`} ref={wrap}>
       <canvas ref={canvas} />
       <div
         className="idcard"

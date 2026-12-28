@@ -27,7 +27,7 @@ export default function Boot() {
   const root = useRef<HTMLDivElement>(null);
   const tilesRef = useRef<HTMLDivElement>(null);
   const num = useRef<HTMLSpanElement>(null);
-  const name = useRef<HTMLDivElement>(null);
+  const name = useRef<HTMLSpanElement>(null);
   const status = useRef<HTMLSpanElement>(null);
   const ring = useRef<SVGCircleElement>(null);
   const [grid, setGrid] = useState<{ c: number; r: number } | null>(null);
@@ -96,7 +96,8 @@ export default function Boot() {
     const crawl = gsap.to(state, { v: 80, duration: quick ? 0.6 : 1, ease: "power2.out", onUpdate: paint });
     const ready = Promise.all([
       document.fonts?.ready ?? Promise.resolve(),
-      document.readyState === "complete"
+      // phones only wait for the fonts: the rest keeps loading behind the page
+      quick || document.readyState === "complete"
         ? Promise.resolve()
         : new Promise((r) => window.addEventListener("load", r, { once: true })),
       new Promise((r) => setTimeout(r, quick ? 600 : 1050)),
@@ -118,9 +119,9 @@ export default function Boot() {
       clearInterval(flicker);
       sfx.whooshIn();
       const tl = gsap.timeline({ onComplete: () => setGone(true) });
-      tl.to(q(".loader__flash"), { scaleX: 1, duration: 0.35, ease: "expo.in" })
-        .to(q(".loader__ui"), { scale: 0.92, autoAlpha: 0, filter: "blur(10px)", duration: 0.45, ease: "power2.in" }, 0)
-        .to(q(".loader__flash"), { scaleY: 0, duration: 0.3, ease: "expo.in" })
+      tl.to(q(".loader__flash"), { scaleX: 1, duration: quick ? 0.25 : 0.35, ease: "expo.in" })
+        .to(q(".loader__ui"), { scale: 0.92, autoAlpha: 0, filter: "blur(10px)", duration: quick ? 0.3 : 0.45, ease: "power2.in" }, 0)
+        .to(q(".loader__flash"), { scaleY: 0, duration: quick ? 0.2 : 0.3, ease: "expo.in" })
         .add(() => setBooted(true))
         .set(root.current, { background: "transparent" })
         .to(
@@ -179,8 +180,8 @@ export default function Boot() {
               <small>%</small>
             </span>
           </div>
-          <div className="loader__name display" ref={name}>
-            {" "}
+          <div className="loader__name display">
+            <span ref={name}> </span>
           </div>
           <div className="loader__role">{profile.role}</div>
         </div>

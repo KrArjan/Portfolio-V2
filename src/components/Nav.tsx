@@ -147,7 +147,7 @@ export default function Nav() {
     <>
       <header className={`nav ${compact ? "is-compact" : ""} ${hidden && !open ? "is-hidden" : ""}`}>
         <div className="nav__bar" ref={bar}>
-          <button className="nav__logo" onClick={() => go("#top", "Home")} aria-label="Back to top">
+          <button className="nav__logo" onClick={() => go("#top", "Home")} aria-label={`${profile.firstName} ${profile.lastName} ${profile.role}, back to top`}>
             <img className="nav__mark" src={avatar.src} alt="" width={40} height={40} />
             <span className="nav__who">
               <span className="nav__name">

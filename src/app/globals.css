@@ -411,7 +411,16 @@ html.has-cursor .cursor {
   text-transform: uppercase;
   white-space: nowrap;
   line-height: 1;
-  min-height: 1em;
+  position: relative;
+  width: 100%;
+  height: 1em;
+}
+/* centred with a transform, so the changing letters never move anything */
+.loader__name span {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
 }
 .loader__role {
   color: var(--accent);
@@ -989,6 +998,13 @@ html.is-booted .nav.is-hidden {
   font-family: var(--font-mono), monospace;
   white-space: nowrap;
 }
+/* room for the longest word, so a changing word never re-wraps the text */
+.hero__rotator {
+  display: inline-block;
+  width: calc(var(--n) * (1ch + 0.07em));
+  height: 1lh;
+  vertical-align: bottom;
+}
 .hero__ctas {
   display: flex;
   gap: 0.8rem;
@@ -1040,6 +1056,10 @@ html.is-booted .nav.is-hidden {
   height: 100%;
   z-index: 3;
   pointer-events: none;
+}
+/* nothing to see until the card drops in */
+.lanyard:not(.is-on) {
+  visibility: hidden;
 }
 .lanyard canvas {
   position: absolute;
@@ -1367,7 +1387,8 @@ html.is-booted .nav.is-hidden {
   margin-bottom: 2rem;
 }
 .work__pin {
-  position: relative;
+  position: sticky;
+  top: 0;
   height: 100vh;
   display: flex;
   flex-direction: column;
@@ -2430,6 +2451,7 @@ button.term__proj:hover {
     padding: 1.5rem 0 !important;
   }
   .work__pin {
+    position: relative;
     height: auto;
     gap: 1.1rem;
   }
@@ -2528,8 +2550,14 @@ button.term__proj:hover {
 }
 
 /* ── zoom-through ────────────────────────────────────────── */
+/* the extra 100vh is how long the zoom stays on screen */
+.zt-track {
+  height: 200vh;
+  pointer-events: none;
+}
 .zt {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 6;
   height: 100vh;
   overflow: hidden;
@@ -2864,14 +2892,15 @@ button.term__proj:hover {
 .work {
   z-index: 1;
 }
-.zt + .work,
-.pin-spacer + .work {
+.zt-track + .work {
   margin-top: -100vh;
   padding-top: 12vh;
 }
 @media (prefers-reduced-motion: reduce) {
-  .zt + .work,
-  .pin-spacer + .work {
+  .zt-track {
+    height: auto;
+  }
+  .zt-track + .work {
     margin-top: 0;
   }
 }
