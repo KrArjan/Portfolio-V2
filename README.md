@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/media/loader.webp" alt="Arjan Kumar portfolio loader: a tile grid flickers, the name decodes, then the tiles flip away to reveal the hero" width="100%" />
+<a href="docs/media/144fps/loader.mp4"><img src="docs/media/loader.webp" alt="Arjan Kumar portfolio loader: a tile grid flickers, the name decodes, then the tiles flip away to reveal the hero" width="100%" /></a>
 
 # Arjan Kumar — Portfolio V2
 
@@ -26,7 +26,7 @@ Next.js 16 · React 19 · GSAP · Lenis · Web Audio. No audio files, no 3D libr
 </div>
 
 > [!TIP]
-> Every demo below is a real 60fps recording of the site, captured frame by frame.
+> Every demo is recorded from the real site at **144 fps**, frame by frame. The previews here play at 72 fps, because browsers slow down faster images. **Click any of them for the full 144 fps video.**
 >
 > Wear headphones. Sound is **on by default** and starts on your first click: the browser won't allow it before that. The speaker icon in the nav mutes it, and the site remembers your choice.
 
@@ -55,7 +55,7 @@ flowchart LR
 <td width="50%" valign="top">
 
 ### Hang your ID
-<img src="docs/media/lanyard.webp" alt="Dragging and throwing the lanyard ID card" />
+<a href="docs/media/144fps/lanyard.mp4"><img src="docs/media/lanyard.webp" alt="Dragging and throwing the lanyard ID card" /></a>
 
 A rope simulated with real physics holds a holographic ID card. **Drag it, throw it, double-click to flip it.** The strap clinks as it swings.
 
@@ -63,7 +63,7 @@ A rope simulated with real physics holds a holographic ID card. **Drag it, throw
 <td width="50%" valign="top">
 
 ### A navbar that changes shape
-<img src="docs/media/nav.webp" alt="Navbar morphing from a full-width bar into a floating capsule" />
+<a href="docs/media/144fps/nav.mp4"><img src="docs/media/nav.webp" alt="Navbar morphing from a full-width bar into a floating capsule" /></a>
 
 At the top it's a wide open bar. Scroll, and it **shrinks into a floating glass capsule** with a spinning glow border and a progress line. It hides when you scroll down fast and comes back when you scroll up. Each link icon draws itself in when you hover.
 
@@ -73,7 +73,7 @@ At the top it's a wide open bar. Scroll, and it **shrinks into a floating glass 
 <td width="50%" valign="top">
 
 ### Fly through the O
-<img src="docs/media/zoom.webp" alt="Zooming through the O in THE WORK into the projects section" />
+<a href="docs/media/144fps/zoom.mp4"><img src="docs/media/zoom.webp" alt="Zooming through the O in THE WORK into the projects section" /></a>
 
 "THE WORK" locks in place and one small scroll **dives straight through the hole in the O**: it plays through on its own in about a second, with light streaks over a low, building drone, which lets go into a soft breath of air as you land on the projects. Scroll back and it rewinds.
 
@@ -81,9 +81,9 @@ At the top it's a wide open bar. Scroll, and it **shrinks into a floating glass 
 <td width="50%" valign="top">
 
 ### Change the channel
-<img src="docs/media/work.webp" alt="Horizontal project reel with generative cover art" />
+<a href="docs/media/144fps/work.mp4"><img src="docs/media/work.webp" alt="Horizontal project reel with generative cover art" /></a>
 
-Projects (NullByte, DynoXium, SkyCastle, a UPI payment bot…) play as a **sideways reel of TV channels** that you move through by scrolling. Every cover is drawn live by code, and the cards tilt in 3D as they pass. On phones the reel becomes a vertical list.
+Projects (NullByte, DynoXium, SkyCastle, a UPI payment bot…) play as a **sideways reel of TV channels** that you move through by scrolling. Every cover is drawn live by code, and the cards tilt in 3D as they pass. On phones the reel is a row you swipe.
 
 </td>
 </tr>
@@ -91,7 +91,7 @@ Projects (NullByte, DynoXium, SkyCastle, a UPI payment bot…) play as a **sidew
 <td width="50%" valign="top">
 
 ### Everything arrives
-<img src="docs/media/reveals.webp" alt="Scroll-scrubbed 3D reveals in the About section" />
+<a href="docs/media/144fps/reveals.mp4"><img src="docs/media/reveals.webp" alt="Scroll-scrubbed 3D reveals in the About section" /></a>
 
 Section titles flip in **letter by letter**. Blocks swing in at an angle, and stats rise from deep in the screen. All of it is tied to the scrollbar, so it **plays in reverse when you scroll back up**.
 
@@ -99,9 +99,27 @@ Section titles flip in **letter by letter**. Blocks swing in at an angle, and st
 <td width="50%" valign="top">
 
 ### A footer worth reaching
-<img src="docs/media/footer.webp" alt="Timeline, contact form and the giant footer wordmark" />
+<a href="docs/media/144fps/footer.mp4"><img src="docs/media/footer.webp" alt="Timeline, contact form and the giant footer wordmark" /></a>
 
-A timeline that draws itself, a contact form that really emails me, then a **giant name that rises letter by letter** and a spinning back-to-top badge.
+A timeline that draws itself, a contact form that sends a real email, then a **giant name that rises letter by letter** and a spinning back-to-top badge.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Play the stack
+<a href="docs/media/144fps/stack.mp4"><img src="docs/media/stack.webp" alt="Playing the stack pads: each tool lights up with its logo and moves the sound wave" /></a>
+
+Every tool is a pad on a **playable pad machine**. Hover or tap to hear its note and see its logo on the screen, or press a group to strum it.
+
+</td>
+<td width="50%" valign="top">
+
+### Ask it anything
+<a href="docs/media/144fps/ask.mp4"><img src="docs/media/ask.webp" alt="The Ask me terminal answering what are you building with project cards" /></a>
+
+Press <kbd>/</kbd> or the **Ask me** button and type a normal question. It answers with cards, using only what's on the site. No AI service involved.
 
 </td>
 </tr>
@@ -136,7 +154,19 @@ npm run dev            # → http://localhost:3000
 
 1. Fill in `profile.ts` from top to bottom.
 2. Swap the pictures, keeping the names and shapes: `public/avatar.jpg` (1000×1000), `src/assets/card.webp` (460×314), `src/assets/avatar.webp` (120×120), `src/app/icon.png` (96×96) and `src/app/apple-icon.png` (180×180).
-3. Put your name in `public/humans.txt`, then run `npm run check` and deploy.
+3. Replace the details in the table below, then run `npm run check` and deploy.
+
+| Also replace | Where |
+|---|---|
+| Name and contact | `public/humans.txt` |
+| Where people report security problems | `SECURITY.md` and `.github/ISSUE_TEMPLATE/config.yml` (**these point to me until you change them**) |
+| Project description, author and repo link | `package.json` |
+| Source code link, if you publish your own copy | `sourceCode` in `src/data/profile.ts`, and the clone address in `CONTRIBUTING.md` |
+| Domain and contact form keys | environment variables, see [Contact form set-up](#%EF%B8%8F-contact-form-set-up) |
+| This README and its recordings | `README.md`, `docs/media/` |
+| Second live branch, if you don't use one | `krarjan.dev` in `.github/workflows/ci.yml` |
+
+Keep the copyright line in `LICENSE`: that's the one thing the MIT license asks for. You can add your own below it.
 
 > [!NOTE]
 > `main` is this clean template. My own site runs from the [`krarjan.dev`](https://github.com/KrArjan/Portfolio-V2/tree/krarjan.dev) branch, which differs only in the content file and pictures. It's a good way to see a filled-in version.
@@ -258,6 +288,8 @@ Measured on the production build with Lighthouse 13:
 | Desktop | 100 | 100 | 100 | 100 |
 | Mobile | 98–100 | 100 | 100 | 100 |
 
+That's the production build on a local machine. The live site at krarjan.dev scores 99 on desktop and 97–99 on mobile, because the loader covers the page for a moment. Lighthouse 13's *Agentic Browsing* score is 100 on both.
+
 Lighthouse slows the CPU 4× for the mobile test, so that score moves a point or two between runs and machines.
 </details>
 
@@ -325,7 +357,7 @@ src/
 │  └─ globals.css       all styles (one file, organised by section)
 ├─ components/
 │  ├─ Experience.tsx    Lenis smooth scroll, shutter transitions, global SFX
-│  ├─ Boot.tsx          tile-grid loader that waits for real fonts + page load
+│  ├─ Boot.tsx          tile-grid loader that waits for real fonts (and page load on desktop)
 │  ├─ Nav.tsx           transforming navbar
 │  ├─ Hero.tsx          dot field + lanyard
 │  ├─ Lanyard.tsx       verlet rope, fixed 120 Hz physics
@@ -353,7 +385,8 @@ src/
 
 <br/>
 
-- **Pinned sections must be created in page order.** ScrollTrigger works out each pin's spacing in the order the pins are created. That's why `ZoomThrough` builds its pin on mount rather than after the loader finishes.
+- **Pinned sections are held by CSS, not by ScrollTrigger.** `ZoomThrough` and `Work` use `position: sticky` inside a taller wrapper. A JavaScript pin switches to `position: fixed`, which browsers count as a full-screen layout shift.
+- **Scroll triggers must be created in page order.** `Work` sets its own height when it mounts, and everything below it is measured after that.
 - **The page always loads at the top.** It turns off the browser's scroll restoration and clears ScrollTrigger's scroll memory. Pinned sections and the loader break if a reload resumes mid-page.
 - **Physics uses a fixed timestep.** Throttled background tabs and 120 Hz screens get the same rope behaviour.
 - **Audio unlocks on the first gesture.** Browsers block sound until a click, tap or key press. The engine waits for one and then plays.
@@ -370,6 +403,7 @@ src/
 - Phones and touch devices get a lighter rendering path: no grain or backdrop blurs, 1× canvases, one-shot reveals.
 - The dot grid, project covers, ID card physics and marquee stop when they're off-screen.
 - Only `transform`, `opacity` and `filter` are animated, so nothing triggers layout work.
+- Layout shift stays close to zero, even while scrolling: changing words sit in fixed-width boxes and pinned sections use CSS.
 - Fonts load through `next/font`, so text doesn't flash or shift as they arrive.
 </details>
 
