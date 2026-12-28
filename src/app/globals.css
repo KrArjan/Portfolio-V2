@@ -2858,6 +2858,7 @@ button.term__proj:hover {
 }
 .foot__base {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
