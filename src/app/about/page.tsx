@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "profile",
     url: "/about",
-    siteName: `${FULL_NAME} — Portfolio`,
+    siteName: FULL_NAME,
     title: ABOUT_TITLE,
     description,
     locale: "en_US",

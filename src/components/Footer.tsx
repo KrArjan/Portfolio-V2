@@ -125,7 +125,7 @@ export default function Footer() {
       </div>
 
       <div className="foot__base">
-        <span>© {new Date().getFullYear()} {profile.firstName} {profile.lastName}. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} <a href="/about">{seo.fullName}</a>. All rights reserved.</span>
         <span>
           Built with Next.js · GSAP · Web Audio ·{" "}
           <a className="foot__source" href={seo.sourceCode} target="_blank" rel="noreferrer">
