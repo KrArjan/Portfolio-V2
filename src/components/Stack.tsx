@@ -23,7 +23,7 @@ const usedOn = (name: string) => projects.filter((p) => p.stack.some((s) => key(
 
 const Logo = ({ icon }: { icon: string }) => (
   <svg viewBox="0 0 24 24" aria-hidden>
-    <use href={`/stack.svg#${icon}`} />
+    <use href={`/stack.svg?v=${process.env.LOGOS}#${icon}`} />
   </svg>
 );
 

@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import type { NextConfig } from "next";
 
 const dev = process.env.NODE_ENV === "development";
@@ -24,6 +26,8 @@ const csp = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // changes with the logo file, so returning visitors get new logos straight away
+  env: { LOGOS: createHash("md5").update(readFileSync("public/stack.svg")).digest("hex").slice(0, 8) },
   // opt-in source maps for profiling builds: PROFILE_MAPS=1 npm run build
   productionBrowserSourceMaps: process.env.PROFILE_MAPS === "1",
   headers: async () => [
