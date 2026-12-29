@@ -163,6 +163,7 @@ export default function Nav() {
               <button
                 key={l.id}
                 data-id={l.id}
+                aria-label={l.label} // medium widths show only the icon
                 className={`nav__link ${active === l.id ? "is-active" : ""}`}
                 onPointerEnter={() => setHovered(l.id)}
                 onClick={() => nav(l.id, l.label)}
