@@ -138,7 +138,7 @@ export const stack: { group: string; items: string[] }[] = [
   },
   {
     group: "AI / Tools",
-    items: ["Claude", "ChatGPT", "Gemini", "Git", "GitHub", "VS Code"],
+    items: ["Claude", "ChatGPT", "Gemini", "Antigravity", "Git", "GitHub", "VS Code", "Resend"],
   },
 ];
 
@@ -233,7 +233,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "How do you say KrArjan?",
-    a: "Just say \u201cAr-jan\u201d. KrArjan is the handle he uses online; the Kr isn\u2019t spoken.",
+    a: "Just say \u201cAr-jan\u201d. KrArjan is the handle he uses online; the Kr is short for Kumar and isn\u2019t spoken.",
   },
   {
     q: "What does Arjan build?",
@@ -263,7 +263,7 @@ export const talk = {
   // other names people may use for you, in lower case
   alsoCalled: ["krarjan"],
   // answer to "how do you say your name?". "" if there is nothing to explain
-  pronounce: "Just say Ar-jan. KrArjan is my handle online; the Kr isn't spoken.",
+  pronounce: "Just say Ar-jan. KrArjan is my handle online; the Kr is short for Kumar and isn't spoken.",
   reach: "(I reply in about 24 hours) or DM me on Discord, which is faster at 1 to 2 hours.",
   openTo: "commissions through Marvique Studios, freelance work, jobs and internships",
   skills:
