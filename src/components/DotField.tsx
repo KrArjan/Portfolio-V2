@@ -57,7 +57,11 @@ export default function DotField() {
       const r = c.getBoundingClientRect();
       if (e.clientY - r.top < h) ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: 0 });
     };
-    window.addEventListener("pointermove", move);
+    // on touch the dots rest while the page scrolls, leaving the phone free to keep up
+    let scrolled = -999;
+    const onScroll = () => (scrolled = performance.now());
+    if (isLite) window.addEventListener("scroll", onScroll, { passive: true });
+    else window.addEventListener("pointermove", move);
     document.addEventListener("pointerleave", leave);
     window.addEventListener("pointerdown", click);
 
@@ -67,7 +71,7 @@ export default function DotField() {
       if (isLite && (frame++ & 1)) return; // 30fps on phones
       const dt = Math.min(now - last, 50);
       last = now;
-      if (!visible) return;
+      if (!visible || now - scrolled < 150) return;
       mouse.sx += (mouse.x - mouse.sx) * 0.15;
       mouse.sy += (mouse.y - mouse.sy) * 0.15;
       if (mouse.x < -999) mouse.sx = mouse.sy = -9999;
@@ -130,6 +134,7 @@ export default function DotField() {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", move);
       document.removeEventListener("pointerleave", leave);
       window.removeEventListener("pointerdown", click);

@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useExperience } from "./Experience";
-import { accentRGB, rgba } from "@/lib/theme";
+import { accentRGB, lite, rgba } from "@/lib/theme";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -51,6 +51,9 @@ export default function ZoomThrough() {
           return `${x}px ${y}px`;
         };
         gsap.set(t, { transformOrigin: origin() });
+        // touch: the zoom simply follows the finger. Taking over the scroll fights the phone's own momentum,
+        // and a smaller zoom on the GPU avoids redrawing giant type every frame
+        const touch = lite();
 
         const html = document.documentElement;
         let auto = false;
@@ -78,7 +81,7 @@ export default function ZoomThrough() {
             trigger: track.current,
             start: "top top",
             end: () => `+=${track.current!.offsetHeight - root.current!.offsetHeight}`,
-            scrub: 0.35,
+            scrub: touch ? 0.15 : 0.35,
             onRefresh: () => gsap.set(t, { transformOrigin: origin() }),
             onEnter: () => {
               sfx.warpStart();
@@ -88,7 +91,7 @@ export default function ZoomThrough() {
             // what stuttered, so keep it hidden while it shrinks and fade it in once it's ~normal size
             onEnterBack: () => {
               sfx.warpStart();
-              rewinding(true);
+              if (!touch) rewinding(true);
             },
             onUpdate: (self) => {
               sfx.warpSet(self.progress, Math.abs(self.getVelocity()));
@@ -96,7 +99,7 @@ export default function ZoomThrough() {
               // Work covers underneath can't be seen yet: let them idle
               // (also while rewinding upward: the covers are about to be hidden anyway)
               html.classList.toggle("zt-busy", self.isActive && (self.progress < 0.85 || self.direction < 0));
-              if (auto) return;
+              if (auto || touch) return;
               if (self.direction > 0 && self.progress > 0.02 && self.progress < 0.95) play(self.end + 2, 1.15);
               else if (self.direction < 0 && self.progress < 0.98 && self.progress > 0.05) play(self.start - 2, 0.8);
             },
@@ -113,11 +116,11 @@ export default function ZoomThrough() {
         });
         tl.fromTo(".zt__kicker", { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: 0.15 }, 0)
           // the deep dive: accelerate straight into the hole of the O
-          .fromTo(t, { scale: 1 }, { scale: 80, ease: "power3.in", duration: 1 }, 0)
+          .fromTo(t, { scale: 1 }, { scale: touch ? 16 : 80, force3D: touch || "auto", ease: "power3.in", duration: 1 }, 0)
           // the glow fades smoothly as it scales (a scaled blur is expensive and reads as mush)
-          .fromTo(".zt__text span", { textShadow: `0 0 40px ${rgba(accentRGB(), 0.45)}` }, { textShadow: `0 0 0px ${rgba(accentRGB(), 0)}`, duration: 0.2, ease: "none" }, 0)
+          .fromTo(touch ? [] : ".zt__text span", { textShadow: `0 0 40px ${rgba(accentRGB(), 0.45)}` }, { textShadow: `0 0 0px ${rgba(accentRGB(), 0)}`, duration: 0.2, ease: "none" }, 0)
           .fromTo(
-            ".zt__streak",
+            gsap.utils.toArray<HTMLElement>(".zt__streak").filter((_, i) => !touch || i % 3 === 0),
             { scaleX: 0, opacity: 0, x: 0 },
             { scaleX: 1, opacity: (i, el) => Number((el as HTMLElement).dataset.o), x: "60vmax", ease: "power2.in", duration: 0.8, stagger: { each: 0.003, from: "random" } },
             0.05

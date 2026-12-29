@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { profile } from "@/data/profile";
+import { lite } from "@/lib/theme";
 
 const MARKS = ["◐", "◑", "◒", "◓"];
 const ROW_A = profile.bands[0].flatMap((t) => [t, "✦"]);
@@ -22,6 +23,7 @@ export default function Marquee() {
       wa = 1,
       wb = 1,
       onScreen = true;
+    const flat = lite(); // no tilt on touch: it redraws both bands on every scrolled frame
     // measure once (and on resize), never inside the frame loop
     const measure = () => {
       wa = a.current!.scrollWidth / 2;
@@ -57,7 +59,7 @@ export default function Marquee() {
       const skew = Math.max(-10, Math.min(10, vel * 0.4));
       a.current!.style.transform = `translate3d(${xa}px,0,0)`;
       b.current!.style.transform = `translate3d(${xb}px,0,0)`;
-      wrap.current!.style.setProperty("--skew", `${skew}deg`);
+      if (!flat) wrap.current!.style.setProperty("--skew", `${skew}deg`);
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
