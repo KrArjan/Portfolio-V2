@@ -81,11 +81,14 @@ export default function Footer() {
               <Icon name={n.icon} size={15} /> {n.label}
             </button>
           ))}
+          <a href="/about">
+            <Icon name="arrow" size={15} /> Full profile
+          </a>
         </div>
         <div className="foot__col">
           <h3>Elsewhere</h3>
           {profile.socials.map((s) => (
-            <a key={s.label} href={s.href} target="_blank" rel="noreferrer">
+            <a key={s.label} href={s.href} target="_blank" rel="me noreferrer">
               <Icon name={s.icon} size={15} /> {s.label}
               <Icon name="arrow" size={12} className="foot__ext" />
             </a>

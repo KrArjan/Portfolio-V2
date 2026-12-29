@@ -184,13 +184,19 @@ export const seo = {
   url: "https://www.krarjan.dev",
   fullName: "Arjan Kumar",
   username: "KrArjan",
-  otherNames: ["Arjan Kr", "KrArjan"],
+  // other spellings and handles people may search for: shown on /about and tied to your name for search engines
+  otherNames: ["Kumar Arjan", "KrArjan", "Kr Arjan", "Arjan Kr"],
+  // one or two sentences explaining those names. "" hides it
+  nameNote:
+    "Arjan Kumar is the name he goes by. Kr is short for Kumar, so Kumar Arjan, Kr Arjan and Arjan Kr are all the same person, and KrArjan is the handle he uses online.",
   xHandle: "@KrArjan_",
-  title: "Arjan Kumar (KrArjan) — Developer & Founder · Websites, Discord Bots & Automation",
+  title: "Arjan Kumar (KrArjan) — Developer & Founder from India",
   description:
-    "Arjan Kumar (KrArjan) is a developer from India and the founder of Marvique Studios and DynoXium. He builds websites, Discord bots, automation and hosting, AI-first, since 2021.",
+    "Arjan Kumar (Kumar Arjan, Kr Arjan, KrArjan) is a developer from India and founder of Marvique Studios and DynoXium: websites, Discord bots, AI and hosting.",
   keywords: [
     "Arjan Kumar",
+    "Kumar Arjan",
+    "Kr Arjan",
     "Arjan Kr",
     "KrArjan",
     "developer and founder",
@@ -210,8 +216,13 @@ export const seo = {
     "India",
   ],
   country: { name: "India", code: "IN" },
-  // where you work or what you founded. null leaves it out
-  worksFor: { name: "Marvique Studios", description: projects[0].blurb, url: projects[0].href } as { name: string; description: string; url?: string } | null,
+  // where you work. null leaves it out
+  worksFor: null as { name: string; description: string; url?: string } | null,
+  // what you founded
+  founded: [
+    { name: "Marvique Studios", url: "https://marviquestudios.app", description: "A development agency for websites, full-stack web apps, Discord bots, automation, AI tools and server setup." },
+    { name: "DynoXium", url: "https://www.dynoxium.com/", description: "A cloud hosting platform for Minecraft servers, VPS, websites and Discord bots." },
+  ] as { name: string; description: string; url?: string }[],
   knowsAbout: ["Web development", "AI-assisted development", "Discord bot development", "Automation systems", "Backend development", "Cloud hosting", "Linux server administration"],
   // the picture people see when your link is shared
   card: {
@@ -226,30 +237,34 @@ export const seo = {
 export const faq: { q: string; a: string }[] = [
   {
     q: "Who is Arjan Kumar?",
-    a: "Arjan Kumar, also known as Arjan Kr or KrArjan, is a developer from India who has been building since 2021. He is the founder of Marvique Studios, a development agency, and DynoXium, a cloud hosting platform.",
+    a: "Arjan Kumar, also known as Kumar Arjan, Kr Arjan or KrArjan, is a developer from India who has been building since 2021. He is the founder of Marvique Studios, a development agency, and DynoXium, a cloud hosting platform.",
+  },
+  {
+    q: "Are Kumar Arjan, Kr Arjan and KrArjan the same person?",
+    a: "Yes, they are all Arjan Kumar. Kr is short for Kumar, some people write the name the other way round as Kumar Arjan, and KrArjan is his handle on GitHub and LinkedIn.",
   },
   {
     q: "How do you say KrArjan?",
     a: "Just say \u201cAr-jan\u201d. KrArjan is the handle he uses online; the Kr is short for Kumar and isn\u2019t spoken.",
   },
   {
-    q: "What does Arjan build?",
+    q: "What does Arjan Kumar build?",
     a: "Websites, full-stack web apps, Discord bots, automation, AI tools and hosting. Current projects are Marvique Studios, the DynoXium cloud hosting platform and SkyCastle free hosting.",
   },
   {
-    q: "Does Arjan use AI to code?",
+    q: "Does Arjan Kumar use AI to code?",
     a: "Yes, openly. He plans how the system should work, directs AI tools like Claude to write most of the code, then tests, fixes and ships it.",
   },
   {
-    q: "What is Arjan's tech stack?",
+    q: "What is Arjan Kumar's tech stack?",
     a: `JavaScript/TypeScript, Node.js, Python, React, Next.js and Discord.js, built with AI tools like Claude; PostgreSQL, MySQL, SQLite and Redis for data; Linux, Docker, Nginx, Traefik, Cloudflare and Pterodactyl for infrastructure, deployed on clouds like AWS, Oracle Cloud and Hetzner.`,
   },
   {
-    q: "Can I hire Arjan?",
+    q: "Can I hire Arjan Kumar?",
     a: "Yes. You can commission a project through Marvique Studios and he will work on it himself, or hire him directly for freelance work, a job or an internship. Email usually gets a reply within about 24 hours; Discord DMs within 1–2 hours.",
   },
   {
-    q: "How can I contact Arjan?",
+    q: "How can I contact Arjan Kumar?",
     a: `Email ${profile.email}, message him on Discord, or connect on LinkedIn or GitHub (KrArjan). All links are in the contact section of this site.`,
   },
 ];
@@ -258,7 +273,7 @@ export const faq: { q: string; a: string }[] = [
 export const talk = {
   name: "Arjan",
   // other names people may use for you, in lower case
-  alsoCalled: ["krarjan"],
+  alsoCalled: ["krarjan", "kumar", "arjan kumar", "kumar arjan", "kr arjan", "arjan kr"],
   // answer to "how do you say your name?". "" if there is nothing to explain
   pronounce: "Just say Ar-jan. KrArjan is my handle online; the Kr is short for Kumar and isn't spoken.",
   reach: "(I reply in about 24 hours) or DM me on Discord, which is faster at 1 to 2 hours.",
@@ -271,6 +286,10 @@ export const talk = {
     "I built it AI-first, with Claude, using Next.js, React, GSAP and Lenis. Every sound is generated live in your browser, so there isn't a single audio file. The code is public on my GitHub, in the Portfolio-V2 repo.",
   // your own questions: when someone uses one of the words, the terminal says the text
   answers: [
+    {
+      words: ["full name", "real name", "other names", "other name", "same person", "nickname", "also known as", "aka", "are you arjan", "are you kumar", "are you kr arjan", "are you krarjan"],
+      text: "I'm Arjan Kumar. Kr is short for Kumar, so Kumar Arjan, Kr Arjan and KrArjan are all me.",
+    },
     {
       words: ["school", "college", "university", "polytechnic", "degree", "diploma", "education", "educated", "qualification", "qualifications", "study", "studying", "studied", "student"],
       text: "I'm a first-year student, doing a Diploma in Computer Science and Engineering, and I build real projects alongside it.",

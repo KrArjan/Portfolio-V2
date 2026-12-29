@@ -274,8 +274,9 @@ Built to be found by search engines, quoted by answer engines and understood by 
 | | What ships |
 |---|---|
 | **Search (SEO)** | Title and description, canonical URL, Open Graph and Twitter cards with a generated 1200×630 preview image, icons, web manifest, `robots.txt`, `sitemap.xml` |
-| **Structured data** | One JSON-LD graph: `Person` (with every profile in `sameAs`), `WebSite`, `ProfilePage`, the projects as an `ItemList`, and `FAQPage` |
+| **Structured data** | One JSON-LD graph: `Person` (with every profile in `sameAs` and other names in `alternateName`), `Organization` for what you founded, `WebSite`, `ProfilePage`, the projects as an `ItemList`, and `FAQPage` |
 | **Answer engines (AEO)** | A visible *Quick answers* section: short, answer-first replies to "who is…", "what does he build…", "how to contact…" |
+| **Profile page** | [`/about`](https://www.krarjan.dev/about): a plain, script-free page saying who you are, the other names you go by and your official links |
 | **AI assistants (GEO)** | [`/llms.txt`](https://www.krarjan.dev/llms.txt): a plain-text profile for language models; AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended…) explicitly allowed |
 | **Crawlable by default** | Every section, including collapsed FAQ answers, is in the server-rendered HTML, with one `h1` and an ordered heading outline |
 
@@ -464,7 +465,7 @@ The code is [MIT](LICENSE): use it, change it, learn from it. My name, photo, wr
 
 <img src="docs/media/hero-2027.jpg" alt="Hero of Arjan Kumar's portfolio: name, role and the hanging ID card" width="100%" />
 
-**Arjan Kumar** ([@KrArjan](https://github.com/KrArjan)) is a developer from India, building since 2021: websites, Discord bots, automation and hosting. Founder of **Marvique Studios**, a development agency, and [**DynoXium**](https://www.dynoxium.com/), a cloud hosting platform.
+[**Arjan Kumar**](https://www.krarjan.dev/about), also known as Kumar Arjan, Kr Arjan or [KrArjan](https://github.com/KrArjan), is a developer from India, building since 2021: websites, Discord bots, automation and hosting. Founder of **Marvique Studios**, a development agency, and [**DynoXium**](https://www.dynoxium.com/), a cloud hosting platform.
 
 <p>
 <a href="https://www.krarjan.dev"><img src="https://img.shields.io/badge/Website-07070a?style=flat-square&logo=vercel&logoColor=white" alt="Website" /></a>

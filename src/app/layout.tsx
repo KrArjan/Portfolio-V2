@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, JetBrains_Mono, Instrument_Serif, Geist_Mono } from "next/font/google";
 import { profile, seo } from "@/data/profile";
-import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION, KEYWORDS, FULL_NAME, structuredData } from "@/data/site";
+import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION, KEYWORDS, FULL_NAME } from "@/data/site";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
@@ -76,11 +76,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        {/* structured data: who this is, the site, the work and the FAQ (search + AI answer engines) */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()).replace(/</g, "\\u003c") }}
-        />
         <a className="skip" href="#main">
           Skip to content
         </a>

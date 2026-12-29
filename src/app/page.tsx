@@ -15,10 +15,13 @@ import ZoomThrough from "@/components/ZoomThrough";
 import Footer from "@/components/Footer";
 import Reveals from "@/components/Reveals";
 import Faq from "@/components/Faq";
+import { jsonLd, structuredData } from "@/data/site";
 
 export default function Home() {
   return (
     <Experience>
+      {/* structured data: who this is, the site, the work and the FAQ (search + AI answer engines) */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData()) }} />
       <Boot />
       <Cursor />
       <Nav />

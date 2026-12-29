@@ -1,5 +1,6 @@
 /* TEAM */
-Developer: Arjan Kumar (KrArjan)
+Developer: Arjan Kumar
+Also known as: Kumar Arjan, Kr Arjan, KrArjan
 Contact: hello [at] krarjan.dev
 GitHub: https://github.com/KrArjan
 From: India

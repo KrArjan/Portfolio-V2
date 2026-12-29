@@ -13,11 +13,25 @@ export const SITE_TITLE = seo.title;
 export const SITE_DESCRIPTION = seo.description;
 export const KEYWORDS = seo.keywords;
 export const FAQ = faq;
+/** "About X, also known as Y and Z" */
+export const ABOUT_TITLE = `About ${FULL_NAME}${ALT_NAMES.length ? `, also known as ${ALT_NAMES.slice(0, 2).join(" and ")}` : ""}`;
+
+/** JSON that is safe inside a <script> tag */
+export const jsonLd = (data: object) => JSON.stringify(data).replace(/</g, "\\u003c");
 
 const sameAs = profile.socials.map((s) => s.href).filter((h) => h.startsWith("http"));
 
-/** One @graph describing the person, the site, the page, the work and the FAQ. */
-export function structuredData() {
+const orgId = (name: string) => `${SITE_URL}/#org-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
+/** The person, what they founded and the site: the same on every page, so it always reads as one identity */
+function identity() {
+  const founded = seo.founded.map((o) => ({
+    "@type": "Organization",
+    "@id": orgId(o.name),
+    ...o,
+    founder: { "@id": `${SITE_URL}/#person` },
+  }));
+  const jobs = [...(seo.worksFor ? [{ "@type": "Organization", ...seo.worksFor }] : []), ...founded.map((o) => ({ "@id": o["@id"] }))];
   const person = {
     "@type": "Person",
     "@id": `${SITE_URL}/#person`,
@@ -27,8 +41,10 @@ export function structuredData() {
     familyName: FULL_NAME.split(" ").slice(1).join(" "),
     jobTitle: profile.role,
     description: SITE_DESCRIPTION,
+    ...(seo.nameNote ? { disambiguatingDescription: seo.nameNote } : {}),
     url: SITE_URL,
-    image: `${SITE_URL}/avatar.jpg`,
+    mainEntityOfPage: { "@id": `${SITE_URL}/#profile` },
+    image: { "@type": "ImageObject", url: `${SITE_URL}/avatar.jpg`, caption: FULL_NAME },
     email: `mailto:${profile.email}`,
     ...(seo.country
       ? {
@@ -38,23 +54,56 @@ export function structuredData() {
       : {}),
     sameAs,
     knowsAbout: [...new Set(stack.flatMap((g) => g.items))].concat(seo.knowsAbout),
-    ...(seo.worksFor ? { worksFor: { "@type": "Organization", ...seo.worksFor } } : {}),
+    ...(jobs.length ? { worksFor: jobs } : {}),
   };
+  const website = {
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    url: SITE_URL,
+    name: FULL_NAME,
+    alternateName: ALT_NAMES,
+    description: SITE_DESCRIPTION,
+    inLanguage: "en",
+    publisher: { "@id": `${SITE_URL}/#person` },
+  };
+  return [person, ...founded, website];
+}
 
+/** The /about page: the same person, plus where the page sits */
+export function aboutData(description: string) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      person,
+      ...identity(),
       {
-        "@type": "WebSite",
-        "@id": `${SITE_URL}/#website`,
-        url: SITE_URL,
-        name: `${FULL_NAME} — Portfolio`,
-        alternateName: ALT_NAMES,
-        description: SITE_DESCRIPTION,
+        "@type": "AboutPage",
+        "@id": `${SITE_URL}/about#page`,
+        url: `${SITE_URL}/about`,
+        name: ABOUT_TITLE,
+        description,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#person` },
+        breadcrumb: { "@id": `${SITE_URL}/about#breadcrumb` },
         inLanguage: "en",
-        publisher: { "@id": `${SITE_URL}/#person` },
       },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${SITE_URL}/about#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "About", item: `${SITE_URL}/about` },
+        ],
+      },
+    ],
+  };
+}
+
+/** The portfolio page: the person, the site, the page, the work and the FAQ */
+export function structuredData() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      ...identity(),
       {
         "@type": "ProfilePage",
         "@id": `${SITE_URL}/#profile`,
@@ -114,9 +163,14 @@ export function llmsText() {
     "",
     `> ${SITE_DESCRIPTION}`,
     "",
+    ...(seo.nameNote ? [seo.nameNote, ""] : []),
+    `- Name: ${FULL_NAME}`,
+    ...(ALT_NAMES.length ? [`- Also known as: ${ALT_NAMES.join(", ")}`] : []),
     `- Role: ${profile.role}`,
+    ...(seo.founded.length ? [`- Founder of: ${seo.founded.map((o) => o.name).join(", ")}`] : []),
     `- Location: ${profile.location} (${profile.timezone})`,
     `- Website: ${SITE_URL}`,
+    `- Full profile: ${SITE_URL}/about`,
     `- Email: ${profile.email}`,
     `- Status: ${profile.available ? "available for projects" : "not taking projects"}`,
     "",

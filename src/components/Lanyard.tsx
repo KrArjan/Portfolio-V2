@@ -4,7 +4,7 @@ import photo from "@/assets/card.webp";
 import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { sfx } from "@/lib/sfx";
-import { profile } from "@/data/profile";
+import { profile, seo } from "@/data/profile";
 import { lite, accentRGB, rgba } from "@/lib/theme";
 
 type P = { x: number; y: number; px: number; py: number };
@@ -386,7 +386,7 @@ export default function Lanyard({ start }: { start: boolean }) {
             <span className="accent">● LIVE</span>
           </div>
           <div className="idcard__photo">
-            <img src={photo.src} alt="" width={photo.width} height={photo.height} draggable={false} />
+            <img src={photo.src} alt={`${seo.fullName}, ${profile.role}`} width={photo.width} height={photo.height} draggable={false} />
             <div className="idcard__scan" />
           </div>
           <div className="idcard__name display">
