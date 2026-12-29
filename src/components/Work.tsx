@@ -90,7 +90,7 @@ export default function Work() {
         gsap.utils.toArray<HTMLElement>(".pcard").forEach((card) => {
           gsap.from(card, {
             y: 80,
-            autoAlpha: 0,
+            opacity: 0, // not hidden: the links must stay reachable by keyboard
             duration: 1,
             ease: "expo.out",
             scrollTrigger: { trigger: card, start: "top 90%" },
