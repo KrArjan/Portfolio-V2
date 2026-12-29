@@ -1,5 +1,5 @@
 /** Logo (a symbol in /public/stack.svg) and brand colour for each tool in the stack.
- *  Dark brand colours are lightened so they read on the dark page. Logos: Simple Icons (CC0). */
+ *  Dark brand colours are lightened so they read on the dark page. Logos: Simple Icons (CC0); Antigravity from Lobe Icons (MIT). */
 export const tech: Record<string, { icon: string; color: string }> = {
   "JS / TS": { icon: "typescript", color: "#4a88cd" },
   "Node.js": { icon: "nodedotjs", color: "#5FA04E" },
@@ -34,6 +34,8 @@ export const tech: Record<string, { icon: string; color: string }> = {
   "Claude": { icon: "claude", color: "#D97757" },
   "ChatGPT": { icon: "openai", color: "#74c7b0" },
   "Gemini": { icon: "googlegemini", color: "#8E9BFF" },
+  "Antigravity": { icon: "antigravity", color: "#7aa7ff" },
+  "Resend": { icon: "resend", color: "#ece8e1" },
   "React": { icon: "react", color: "#61DAFB" },
   "Next.js": { icon: "nextdotjs", color: "#ece8e1" },
   "Tailwind": { icon: "tailwindcss", color: "#06B6D4" },
