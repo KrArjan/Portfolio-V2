@@ -84,7 +84,7 @@ At the top it's a wide open bar. Scroll, and it **shrinks into a floating glass 
 ### Change the channel
 <a href="https://cdn.jsdelivr.net/gh/KrArjan/Portfolio-V2@main/docs/media/144fps/work.mp4"><img src="docs/media/72fps/work.webp" alt="Horizontal project reel with generative cover art" /></a>
 
-Projects (NullByte, DynoXium, SkyCastle, a UPI payment bot…) play as a **sideways reel of TV channels** that you move through by scrolling. Every cover is drawn live by code, and the cards tilt in 3D as they pass. On phones the reel is a row you swipe.
+Projects play as a **sideways reel of TV channels** that you move through by scrolling. Every cover is drawn live by code, and the cards tilt in 3D as they pass. On phones the reel is a row you swipe.
 
 </td>
 </tr>
@@ -464,7 +464,7 @@ The code is [MIT](LICENSE): use it, change it, learn from it. My name, photo, wr
 
 <img src="docs/media/hero-2027.jpg" alt="Hero of Arjan Kumar's portfolio: name, role and the hanging ID card" width="100%" />
 
-**Arjan Kumar** ([@KrArjan](https://github.com/KrArjan)) is a student developer from India, building since 2021: Discord bots and community systems, automation, web tools and backend infrastructure. Founder of **NullByte**, currently building the **DynoXium** cloud hosting platform.
+**Arjan Kumar** ([@KrArjan](https://github.com/KrArjan)) is a developer from India, building since 2021: websites, Discord bots, automation and hosting. Founder of **Marvique Studios**, a development agency, and [**DynoXium**](https://www.dynoxium.com/), a cloud hosting platform.
 
 <p>
 <a href="https://www.krarjan.dev"><img src="https://img.shields.io/badge/Website-07070a?style=flat-square&logo=vercel&logoColor=white" alt="Website" /></a>
