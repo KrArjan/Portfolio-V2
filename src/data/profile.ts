@@ -72,8 +72,8 @@ export const projects: Project[] = [
     year: "Active",
     kind: "Founder & Developer",
     blurb:
-      "A development agency for websites, web apps, Discord bots, automation, AI tools and server setup. Bring a project, and I'll be the one working on it.",
-    stack: ["Web apps", "Discord bots", "Automation", "AI", "Hosting"],
+      "A development agency for websites, full-stack web apps, Discord bots, automation, AI tools and server setup. Bring a project, and I'll be the one working on it.",
+    stack: ["Full-stack apps", "Discord bots", "Automation", "AI", "Hosting"],
     href: "https://marviquestudios.app",
     hue: 265,
   },
@@ -237,7 +237,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "What does Arjan build?",
-    a: "Websites, web apps, Discord bots, automation, AI tools and hosting. Current projects are Marvique Studios, the DynoXium cloud hosting platform and SkyCastle free hosting.",
+    a: "Websites, full-stack web apps, Discord bots, automation, AI tools and hosting. Current projects are Marvique Studios, the DynoXium cloud hosting platform and SkyCastle free hosting.",
   },
   {
     q: "Does Arjan use AI to code?",
