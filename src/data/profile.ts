@@ -162,7 +162,7 @@ export const timeline = [
     text: "Hands-on deployment, hosting tools, Linux-based systems, reverse proxy setups and service management.",
   },
   {
-    when: "Earlier",
+    when: "2021 — 2024",
     title: "Community Manager",
     org: "GamerzYash",
     text: "Looked after moderation, events and servers for the community of the GamerzYash YouTube channel.",
