@@ -137,7 +137,10 @@ export const seo = {
   url: "",
   fullName: "Alex Doe",
   username: "yourhandle",
+  // other spellings and handles people may search for: shown on /about and tied to your name for search engines
   otherNames: [] as string[],
+  // one or two sentences explaining those names. "" hides it
+  nameNote: "",
   xHandle: "",
   title: "Alex Doe — Web Developer",
   // about 150 characters: this is the text under your name in search results
@@ -145,8 +148,10 @@ export const seo = {
   keywords: ["Alex Doe", "web developer", "developer portfolio"],
   // e.g. { name: "India", code: "IN" }. null leaves it out
   country: null as { name: string; code: string } | null,
-  // where you work or what you founded. null leaves it out
-  worksFor: null as { name: string; description: string } | null,
+  // where you work. null leaves it out
+  worksFor: null as { name: string; description: string; url?: string } | null,
+  // what you founded, e.g. { name: "Northwind", url: "https://…", description: "…" }
+  founded: [] as { name: string; description: string; url?: string }[],
   knowsAbout: ["Web development"],
   // the picture people see when your link is shared
   card: {
