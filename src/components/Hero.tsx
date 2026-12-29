@@ -7,6 +7,7 @@ import { scrambleTo } from "@/lib/scramble";
 import { useExperience } from "./Experience";
 import DotField from "./DotField";
 import Icon from "./Icons";
+import { lite } from "@/lib/theme";
 import Lanyard from "./Lanyard";
 
 const WORDS = profile.builds;
@@ -47,8 +48,9 @@ export default function Hero() {
     };
   }, [booted]);
 
-  // variable-weight letters that react to the cursor
+  // variable-weight letters that react to the cursor (a finger is scrolling, not pointing)
   useEffect(() => {
+    if (lite()) return;
     const chars = Array.from(root.current!.querySelectorAll<HTMLElement>(".hero__char"));
     // letter centres in PAGE coordinates: measured once (and on resize), never on scroll —
     // measuring every letter on every scroll event forced a layout per frame
@@ -98,8 +100,9 @@ export default function Hero() {
     return () => clearInterval(id);
   }, [booted]);
 
-  // parallax out on scroll
+  // parallax out on scroll. Not on touch: phones scroll ahead of scripts, so moving the text here made it shake
   useEffect(() => {
+    if (lite()) return;
     const ctx = gsap.context(() => {
       gsap.to(".hero__content", {
         yPercent: -18,

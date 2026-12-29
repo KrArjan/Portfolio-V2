@@ -36,6 +36,7 @@ export default function Lanyard({ start }: { start: boolean }) {
 
   useEffect(() => {
     if (!start) return;
+    const phone = lite();
     const el = wrap.current!;
     const cv = canvas.current!;
     const cd = card.current!;
@@ -67,12 +68,16 @@ export default function Lanyard({ start }: { start: boolean }) {
       seg = Math.max(10, len / SEGMENTS);
     };
     layout();
+    const fade = ctx.createLinearGradient(0, 0, 0, 90);
+    fade.addColorStop(0, "#000");
+    fade.addColorStop(1, "transparent");
 
     // drop the card in from above, with a sideways swing
     for (let i = 0; i <= SEGMENTS; i++) {
-      const x = anchor.x + i * 9;
-      const y = anchor.y - (SEGMENTS - i) * 4 - 260;
-      pts.push({ x, y, px: x - 6, py: y });
+      // phones: the card sits under the text, so it starts already hanging and just sways into place
+      const x = anchor.x + i * (phone ? seg * 0.2 : 9);
+      const y = phone ? anchor.y + i * seg * 0.98 : anchor.y - (SEGMENTS - i) * 4 - 260;
+      pts.push({ x, y, px: phone ? x : x - 6, py: y });
     }
 
     const ro = new ResizeObserver(layout);
@@ -99,8 +104,17 @@ export default function Lanyard({ start }: { start: boolean }) {
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     const local = (e: PointerEvent) => ({ x: e.clientX - box.left, y: e.clientY - box.top });
+    // touch: swiping up or down over the card scrolls the page; only a sideways pull grabs it
+    let touchAt: { x: number; y: number } | null = null;
     const down = (e: PointerEvent) => {
+      if (e.pointerType === "touch") {
+        touchAt = { x: e.clientX, y: e.clientY };
+        return;
+      }
       e.preventDefault();
+      grab(e);
+    };
+    const grab = (e: PointerEvent) => {
       measureBox();
       const p = local(e);
       const end = pts[SEGMENTS];
@@ -114,12 +128,17 @@ export default function Lanyard({ start }: { start: boolean }) {
       sfx.grab();
     };
     const move = (e: PointerEvent) => {
+      if (touchAt && Math.abs(e.clientX - touchAt.x) > 6 && Math.abs(e.clientX - touchAt.x) > Math.abs(e.clientY - touchAt.y)) {
+        touchAt = null;
+        grab(e);
+      }
       if (!drag.on) return;
       const p = local(e);
       drag.x = p.x;
       drag.y = p.y;
     };
     const up = () => {
+      touchAt = null;
       if (!drag.on) return;
       drag.on = false;
       // throw with the smoothed speed: the last single step can read 0 or double
@@ -308,6 +327,13 @@ export default function Lanyard({ start }: { start: boolean }) {
       ctx.lineWidth = 10;
       ctx.stroke();
       ctx.setLineDash([]);
+      if (phone) {
+        // the strap fades in from nothing instead of starting at a hard edge
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.fillStyle = fade;
+        ctx.fillRect(0, 0, w, 90);
+        ctx.globalCompositeOperation = "source-over";
+      }
 
       // ── card follows last point ────────────────
       const rend = rp[SEGMENTS];

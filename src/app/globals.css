@@ -2961,6 +2961,29 @@ main {
   .nav__bar::before {
     animation: none;
   }
+  /* swipes over the ID card still scroll the page */
+  .idcard {
+    touch-action: pan-y;
+  }
+  /* it waits for the loader to clear, then fades in already hanging */
+  .lanyard {
+    opacity: 0;
+  }
+  .lanyard.is-on {
+    opacity: 1;
+    transition: opacity 0.7s ease 0.75s;
+  }
+  /* one GPU layer per letter of every title adds up on a phone */
+  .shead__title .char,
+  .shead__title div {
+    will-change: auto;
+  }
+  .zt__streak-arm:not(:nth-child(3n + 1)) {
+    display: none;
+  }
+  .zt__text span {
+    text-shadow: none;
+  }
 }
 
 /* About: words light up via their fill colour (see About.tsx) */
