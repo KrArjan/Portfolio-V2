@@ -157,7 +157,7 @@ export default function Nav() {
             </span>
           </button>
 
-          <nav className="nav__links" ref={linksRef} onPointerLeave={() => setHovered(null)}>
+          <nav className="nav__links" aria-label="Sections" ref={linksRef} onPointerLeave={() => setHovered(null)}>
             <span className="nav__pill" ref={pill} aria-hidden />
             {LINKS.map((l) => (
               <button
@@ -191,7 +191,7 @@ export default function Nav() {
               <span>Let&apos;s talk</span>
               <Icon name="arrow" size={14} />
             </button>
-            <button className={`nav__burger ${open ? "is-open" : ""}`} onClick={() => setOpen((o) => !o)} aria-label="Menu">
+            <button className={`nav__burger ${open ? "is-open" : ""}`} onClick={() => setOpen((o) => !o)} aria-label="Menu" aria-expanded={open}>
               <span />
               <span />
             </button>
@@ -206,7 +206,7 @@ export default function Nav() {
         <span className="sound-hint__touch">Tap</span> anywhere for sound
       </p>
 
-      <div className={`menu ${open ? "is-open" : ""}`}>
+      <nav className={`menu ${open ? "is-open" : ""}`} aria-label="Menu">
         {LINKS.map((l, i) => (
           <button
             className="menu__item"
@@ -226,7 +226,7 @@ export default function Nav() {
             </a>
           ))}
         </div>
-      </div>
+      </nav>
     </>
   );
 }
