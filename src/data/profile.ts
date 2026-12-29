@@ -262,6 +262,9 @@ export const talk = {
     "I started in 2021 with Minecraft servers and Discord communities, and that's what got me interested in how systems work. From there I moved into bots, automation and backend work. Right now I'm on full-stack & AI systems.",
   siteBuilt:
     "I built it with Next.js, React, GSAP and Lenis. Every sound is generated live in your browser, so there isn't a single audio file. The code is public on my GitHub, in the Portfolio-V2 repo.",
+  // your own questions: when someone uses one of the words, the terminal says the text
+  answers: [
+  ] as { words: string[]; text: string }[],
   // extra words that mean one of your projects
   projectWords: { "UPI Payment Bot": ["upi", "payment", "payments"] } as Record<string, string[]>,
 };

@@ -106,9 +106,24 @@ const findProject = (words: string[]) =>
     return words.some((w, i) => near(w, name) || near(w + (words[i + 1] ?? ""), name)) || (talk.projectWords[p.title] ?? []).some((w) => words.includes(w));
   });
 
-const statusLine = (p: Project) =>
-  ({ Active: "It's live and running.", Building: "I'm still building it.", Resigned: "I've since moved on from this one." })[p.year] ?? "";
+const STATUS: Record<string, string> = {
+  Active: "It's active right now.",
+  Building: "I'm still building it.",
+  Scaling: "The main part is built, and now I'm scaling it.",
+  Resigned: "I've since moved on from this one.",
+};
+const statusLine = (p: Project) => STATUS[p.year] ?? "";
 
+/** "Right now I'm building X, and Y and Z are active", leaving out whichever half is empty */
+function nowLine() {
+  const named = (...years: string[]) => projects.filter((p) => years.includes(p.year)).map((p) => p.title);
+  const building = named("Building", "Scaling");
+  const active = named("Active");
+  const parts = [building.length ? `I'm building ${listed(building)}` : "", active.length ? `${listed(active)} ${active.length > 1 ? "are" : "is"} active` : ""].filter(Boolean);
+  return parts.length ? `Right now ${parts.join(", and ")}.` : "Right now I'm between projects, but here's what I've made.";
+}
+
+const JOBS = ["intern", "internship", "internships", "a job", "full time", "part time", "commission", "commissions"];
 const NAMES = [talk.name.toLowerCase(), ...talk.alsoCalled];
 
 export function ask(raw: string): Reply {
@@ -134,6 +149,10 @@ export function ask(raw: string): Reply {
   if (talk.pronounce && is("pronounce", "pronunciation", "how do you say", "how to say"))
     return { text: talk.pronounce, next: ["Who are you?", "What are you working on?"] };
 
+  // your own questions and answers, from talk.answers
+  const own = talk.answers.find((a) => is(...a.words));
+  if (own) return { text: own.text, next: ["Who are you?", "What are you working on?"] };
+
   if (is("resume", "cv"))
     return {
       text: "I don't have a resume file on here yet. LinkedIn is the closest thing, or email me and I'll tell you what you need to know.",
@@ -151,10 +170,10 @@ export function ask(raw: string): Reply {
   // "where's your github" is about the link; "do you know github" is about the skill
   const wantsLink = is("link", "links", "profile", "account", "where", "social", "socials", "handle", "username", "id") || (words.length <= 2 && is("github", "discord", "linkedin", "twitter", "reddit", "spotify", "steam"));
   if (
-    is("contact", "email", "mail", "reach", "message", "dm", "talk", "hire", "hiring", "available", "availability", "freelance", "collab", "collaborate", "collaboration", "socials", "linkedin", "twitter", "reddit", "spotify", "steam", "work with you", "work together", "get in touch") ||
+    is("contact", "email", "mail", "reach", "message", "dm", "talk", "hire", "hiring", "available", "availability", "freelance", "collab", "collaborate", "collaboration", ...JOBS, "socials", "linkedin", "twitter", "reddit", "spotify", "steam", "work with you", "work together", "get in touch") ||
     (wantsLink && is("github", "discord"))
   ) {
-    const hire = is("hire", "hiring", "available", "availability", "freelance", "collab", "collaborate", "collaboration", "work with you", "work together");
+    const hire = is("hire", "hiring", "available", "availability", "freelance", "collab", "collaborate", "collaboration", ...JOBS, "work with you", "work together");
     return {
       text: `${hire && profile.available ? `Yes, I'm open to work: ${talk.openTo}. ` : ""}Email me at ${profile.email} ${talk.reach}`,
       view: { kind: "contact" },
@@ -209,7 +228,7 @@ export function ask(raw: string): Reply {
 
   if (is("project", "projects", "portfolio", "bot", "bots", "kaam") || (mine && is("work", "working", "build", "building", "built", "made", "make", "what do you do")))
     return {
-      text: `Right now I'm building ${listed(projects.filter((p) => p.year === "Building").map((p) => p.title))}, and ${listed(projects.filter((p) => p.year === "Active").map((p) => p.title))} are live. Pick one to hear more.`,
+      text: `${nowLine()} Pick one to hear more.`,
       view: { kind: "projects", items: projects },
       next: ["What are your skills?", "How can I contact you?"],
     };
