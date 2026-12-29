@@ -9,7 +9,7 @@ export const profile = {
   firstName: "ARJAN",
   lastName: "KUMAR",
   handle: "@KrArjan",
-  role: "Student Developer",
+  role: "Developer & Founder",
   location: "India",
   timezone: "Asia/Kolkata",
   clockLabel: "IST", // shown after the time in the nav
@@ -19,27 +19,27 @@ export const profile = {
   // how to say the handle, shown on the ID card. "" hides it
   say: "Ar-jan",
   // the word that keeps changing in "{role} who builds …"
-  builds: ["bots", "web tools", "automation", "systems", "backends"],
+  builds: ["websites", "bots", "automation", "web apps", "hosting"],
   // the two scrolling bands under the hero
   bands: [
-    ["Discord bots", "Automation", "Web tools", "Backend systems", "Cloud infra"],
-    ["Build it", "Deploy it", "Automate it", "Make it useful"],
+    ["Websites", "Discord bots", "Automation", "AI tools", "Cloud hosting"],
+    ["Plan it", "Build it", "Ship it", "Scale it"],
   ],
   idNumber: "DEV-2021-0001",
   clearance: "LEVEL 04 // BUILDER",
   tagline:
-    "I'm a student developer working on bots, web tools, automation systems, and technical projects. I enjoy building things that are useful, organized, and actually solve problems.",
+    "I'm the founder of Marvique Studios and DynoXium. I build AI-first: I plan it, direct the AI, then test and ship it. Got a project? Let's make it.",
   about:
-    "I've been building since 2021. I started with Minecraft servers, Discord communities and bots, which taught me how real digital systems work from the ground up. Over time I moved into code: bots, automation, technical tools and backend-focused systems. Now I'm focused on growing as a developer by building practical projects, learning through real work, and making things that are actually useful.",
+    "I've been building since 2021. It started with Minecraft servers and Discord communities, then moved into bots, websites, automation and the servers they run on. I build AI-first: I plan how a system should work, direct the AI that writes most of the code, then test it, fix it and ship it. Today I run Marvique Studios, where I take on projects for other people, and DynoXium, my cloud hosting platform. I'm also getting into LLMs and machine learning.",
   // shown in the About sidebar
-  mode: "Build → Deploy → Automate",
+  mode: "Plan → Build → Ship",
   // footer "Status" column
-  statusNote: "Open to coding projects, technical builds and creative ideas. Email ~24h · Discord DM ~1–2h.",
+  statusNote: "Open to commissions through Marvique Studios, freelance work, jobs and internships. Email ~24h · Discord DM ~1–2h.",
   stats: [
     { value: 2021, suffix: "", label: "started building" },
     { value: 10, suffix: "+", label: "projects worked on" },
-    { value: 4, suffix: "+", label: "years of experience" },
-    { value: 5, suffix: "", label: "focus areas" },
+    { value: 5, suffix: "+", label: "years of experience" },
+    { value: 2, suffix: "", label: "ventures founded" },
   ],
   // icon: github | linkedin | instagram | x | mail | discord | reddit | steam | spotify | resume
   // the first five also appear as the icon row in the hero
@@ -68,21 +68,21 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "NullByte",
+    title: "Marvique Studios",
     year: "Active",
     kind: "Founder & Developer",
     blurb:
-      "A software studio developing custom Discord bots, automated server architectures, web platforms, and client-tailored technical systems.",
-    stack: ["Node.js", "Discord API", "Automation", "Systems"],
-    href: "#",
+      "A development agency for websites, web apps, Discord bots, automation, AI tools and server setup. Bring a project, and I'll be the one working on it.",
+    stack: ["Web apps", "Discord bots", "Automation", "AI", "Hosting"],
+    href: "https://marviquestudios.app",
     hue: 265,
   },
   {
     title: "DynoXium",
-    year: "Building",
-    kind: "Infrastructure & Ops",
+    year: "Scaling",
+    kind: "Founder",
     blurb:
-      "A cloud hosting provider for Minecraft servers, VPS, application and bot hosting (Discord, Telegram, WhatsApp) through one integrated management panel.",
+      "An all-in-one cloud hosting platform for Minecraft servers, VPS, websites and Discord bots, with free plans to start on.",
     stack: ["Cloud hosting", "Minecraft", "VPS", "Docker", "Linux"],
     href: "https://www.dynoxium.com/",
     hue: 200,
@@ -90,32 +90,24 @@ export const projects: Project[] = [
   {
     title: "SkyCastle",
     year: "Active",
-    kind: "Manager",
+    kind: "Manager & Developer",
     blurb:
-      "A free Discord bot and application hosting platform. I oversee server nodes, uptime and system operations so developers can keep their bots online.",
-    stack: ["Hosting", "Discord bots", "Apps", "Infra", "Sysadmin"],
+      "Free hosting for Minecraft servers, Node.js and Python apps. I help manage the platform and build for it, including its open-source Docker images.",
+    stack: ["Hosting", "Minecraft", "Node.js", "Python", "Docker"],
     href: "https://skycastle.us",
+    repo: "https://github.com/KrArjan/SkyCastle-DockerImages",
     hue: 160,
   },
   {
-    title: "UPI Payment Bot",
-    year: "Building",
-    kind: "Lead Developer",
+    title: "Portfolio V2",
+    year: "Active",
+    kind: "Creator",
     blurb:
-      "An automated Discord payment workflow: instant UPI QR-code transactions, real-time receipt verification, dynamic role granting and billing audits.",
-    stack: ["Node.js", "UPI gateway", "REST API", "Automation"],
-    href: "#",
+      "The site you're looking at, free and open source. An animated portfolio template where every sound is generated live and one file holds all your details.",
+    stack: ["Next.js", "React", "TypeScript", "GSAP"],
+    href: "https://github.com/KrArjan/Portfolio-V2",
+    repo: "https://github.com/KrArjan/Portfolio-V2",
     hue: 45,
-  },
-  {
-    title: "GamerzYash",
-    year: "Resigned",
-    kind: "Community Manager",
-    blurb:
-      "Community server for the GamerzYash YouTube channel. Managed moderation, events, server infrastructure and platform operations.",
-    stack: ["Community", "Minecraft", "Social media"],
-    href: "#",
-    hue: 18,
   },
 ];
 
@@ -134,7 +126,7 @@ export const stack: { group: string; items: string[] }[] = [
   },
   {
     group: "Bots",
-    items: ["Discord API", "Slash commands", "Verification", "UPI / Stripe", "n8n"],
+    items: ["Discord API", "Slash commands", "Verification", "UPI / Stripe"],
   },
   {
     group: "Infra",
@@ -142,26 +134,38 @@ export const stack: { group: string; items: string[] }[] = [
   },
   {
     group: "Cloud",
-    items: ["AWS", "Oracle Cloud", "GCP", "Hetzner", "DigitalOcean", "Vercel", "Netlify"],
+    items: ["AWS", "Oracle Cloud", "GCP", "Hetzner", "DigitalOcean", "Vercel"],
   },
   {
-    group: "Tools",
-    items: ["Git", "GitHub", "VS Code", "Claude", "Figma", "Notion"],
+    group: "AI / Tools",
+    items: ["Claude", "ChatGPT", "Gemini", "Git", "GitHub", "VS Code"],
   },
 ];
 
 export const timeline = [
   {
+    when: "Now",
+    title: "Founder",
+    org: "Marvique Studios & DynoXium",
+    text: "NullByte, where I learned to build apps and bots and did my first small paid jobs, has become Marvique Studios. Alongside it I'm scaling DynoXium, my cloud hosting platform.",
+  },
+  {
     when: "2024 — Now",
     title: "Full-Stack & AI Systems",
     org: "Current focus",
-    text: "Exploring full-stack development, automation systems, APIs, AI-assisted tools and more practical, software-focused building.",
+    text: "Building full-stack apps, automation and APIs the AI-first way, and getting into LLMs and machine learning.",
   },
   {
     when: "2023 — Now",
     title: "VPS & Cloud Engineering",
     org: "Infrastructure",
     text: "Hands-on deployment, hosting tools, Linux-based systems, reverse proxy setups and service management.",
+  },
+  {
+    when: "Earlier",
+    title: "Community Manager",
+    org: "GamerzYash",
+    text: "Looked after moderation, events and servers for the community of the GamerzYash YouTube channel.",
   },
   {
     when: "2021 — 2023",
@@ -185,14 +189,15 @@ export const seo = {
   username: "KrArjan",
   otherNames: ["Arjan Kr", "KrArjan"],
   xHandle: "@KrArjan_",
-  title: "Arjan Kumar (KrArjan) — Student Developer · Discord Bots, Automation & Backend",
+  title: "Arjan Kumar (KrArjan) — Developer & Founder · Websites, Discord Bots & Automation",
   description:
-    "Arjan Kumar (KrArjan) is a student developer from India building Discord bots, automation systems, web tools and backend infrastructure since 2021 — founder of NullByte, building DynoXium cloud hosting.",
+    "Arjan Kumar (KrArjan) is a developer from India and the founder of Marvique Studios and DynoXium. He builds websites, Discord bots, automation and hosting, AI-first, since 2021.",
   keywords: [
     "Arjan Kumar",
     "Arjan Kr",
     "KrArjan",
-    "student developer",
+    "developer and founder",
+    "AI-first developer",
     "developer portfolio",
     "Discord bot developer",
     "Discord.js",
@@ -202,20 +207,20 @@ export const seo = {
     "web tools",
     "cloud hosting",
     "Minecraft server hosting",
-    "NullByte",
+    "Marvique Studios",
     "DynoXium",
     "SkyCastle",
     "India",
   ],
   country: { name: "India", code: "IN" },
   // where you work or what you founded. null leaves it out
-  worksFor: { name: "NullByte", description: projects[0].blurb } as { name: string; description: string } | null,
-  knowsAbout: ["Discord bot development", "Automation systems", "Backend development", "Cloud hosting", "Linux server administration"],
+  worksFor: { name: "Marvique Studios", description: projects[0].blurb, url: projects[0].href } as { name: string; description: string; url?: string } | null,
+  knowsAbout: ["Web development", "AI-assisted development", "Discord bot development", "Automation systems", "Backend development", "Cloud hosting", "Linux server administration"],
   // the picture people see when your link is shared
   card: {
-    alt: "Arjan Kumar (KrArjan) — Student Developer building Discord bots, automation and backend systems",
-    line: "bots, tools & systems",
-    tags: ["Discord bots", "Automation", "Web tools", "Backend", "Cloud infra"],
+    alt: "Arjan Kumar (KrArjan) — Developer & Founder building websites, Discord bots and automation",
+    line: "sites & bots",
+    tags: ["Websites", "Discord bots", "Automation", "AI tools", "Hosting"],
   },
   sourceCode: "https://github.com/KrArjan/Portfolio-V2",
 };
@@ -224,7 +229,7 @@ export const seo = {
 export const faq: { q: string; a: string }[] = [
   {
     q: "Who is Arjan Kumar?",
-    a: "Arjan Kumar, also known as Arjan Kr or KrArjan, is a student developer from India. He has been building since 2021 — Discord bots, automation systems, web tools and backend-focused projects — and is the founder of the NullByte software studio.",
+    a: "Arjan Kumar, also known as Arjan Kr or KrArjan, is a developer from India who has been building since 2021. He is the founder of Marvique Studios, a development agency, and DynoXium, a cloud hosting platform.",
   },
   {
     q: "How do you say KrArjan?",
@@ -232,15 +237,19 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "What does Arjan build?",
-    a: "Custom Discord bots and community systems, automation workflows, web tools and dashboards, payment automation (UPI) and hosting infrastructure. Current projects include NullByte, the DynoXium cloud hosting platform and SkyCastle bot hosting.",
+    a: "Websites, web apps, Discord bots, automation, AI tools and hosting. Current projects are Marvique Studios, the DynoXium cloud hosting platform and SkyCastle free hosting.",
+  },
+  {
+    q: "Does Arjan use AI to code?",
+    a: "Yes, openly. He plans how the system should work, directs AI tools like Claude to write most of the code, then tests, fixes and ships it.",
   },
   {
     q: "What is Arjan's tech stack?",
-    a: `JavaScript/TypeScript, Node.js, Python and Discord.js; PostgreSQL, MySQL, MariaDB, SQLite and Redis for data; Linux, Docker, Nginx, Traefik, Cloudflare and Pterodactyl for infrastructure, deployed on clouds like AWS, Oracle Cloud and Hetzner.`,
+    a: `JavaScript/TypeScript, Node.js, Python, React, Next.js and Discord.js, built with AI tools like Claude; PostgreSQL, MySQL, MariaDB, SQLite and Redis for data; Linux, Docker, Nginx, Traefik, Cloudflare and Pterodactyl for infrastructure, deployed on clouds like AWS, Oracle Cloud and Hetzner.`,
   },
   {
-    q: "Is Arjan available for projects?",
-    a: "Yes. He is open to coding projects, technical builds, bots and automation work, and collaborations. Email usually gets a reply within about 24 hours; Discord DMs within 1–2 hours.",
+    q: "Can I hire Arjan?",
+    a: "Yes. You can commission a project through Marvique Studios and he will work on it himself, or hire him directly for freelance work, a job or an internship. Email usually gets a reply within about 24 hours; Discord DMs within 1–2 hours.",
   },
   {
     q: "How can I contact Arjan?",
@@ -256,15 +265,26 @@ export const talk = {
   // answer to "how do you say your name?". "" if there is nothing to explain
   pronounce: "Just say Ar-jan. KrArjan is my handle online; the Kr isn't spoken.",
   reach: "(I reply in about 24 hours) or DM me on Discord, which is faster at 1 to 2 hours.",
-  openTo: "coding projects, technical builds and creative ideas",
-  skills: "I mostly write JavaScript, TypeScript and Python, and I'm at home on Linux servers: bots, backends and the infrastructure under them.",
+  openTo: "commissions through Marvique Studios, freelance work, jobs and internships",
+  skills:
+    "I build AI-first with JavaScript, TypeScript and Python, and I run my own Linux servers. I understand how the pieces fit, and AI writes most of the code.",
   journey:
-    "I started in 2021 with Minecraft servers and Discord communities, and that's what got me interested in how systems work. From there I moved into bots, automation and backend work. Right now I'm on full-stack & AI systems.",
+    "I started in 2021 with Minecraft servers and Discord communities, and that's what got me interested in how systems work. Then came bots, websites and automation under the name NullByte, which is now Marvique Studios. I also founded DynoXium, and I'm getting into LLMs and machine learning.",
   siteBuilt:
-    "I built it with Next.js, React, GSAP and Lenis. Every sound is generated live in your browser, so there isn't a single audio file. The code is public on my GitHub, in the Portfolio-V2 repo.",
+    "I built it AI-first, with Claude, using Next.js, React, GSAP and Lenis. Every sound is generated live in your browser, so there isn't a single audio file. The code is public on my GitHub, in the Portfolio-V2 repo.",
   // your own questions: when someone uses one of the words, the terminal says the text
   answers: [
+    {
+      words: ["school", "college", "university", "polytechnic", "degree", "diploma", "education", "educated", "qualification", "qualifications", "study", "studying", "studied", "student"],
+      text: "I'm a first-year student, doing a Diploma in Computer Science and Engineering, and I build real projects alongside it.",
+    },
+    { words: ["hometown", "home town", "native place"], text: "I'm from India, and I work online with people anywhere." },
+    {
+      words: ["ai", "llm", "llms", "machine learning", "artificial intelligence", "vibe code", "vibe coding", "vibe coder"],
+      text: "Yes, I build AI-first. I plan how the system should work, direct the AI that writes most of the code, then test it, fix it and ship it. I'm also getting into LLMs and machine learning.",
+    },
+    { words: ["nullbyte", "null byte"], text: "NullByte was my own project, where I learned to build apps and bots and did some small paid jobs. It's now Marvique Studios." },
   ] as { words: string[]; text: string }[],
   // extra words that mean one of your projects
-  projectWords: { "UPI Payment Bot": ["upi", "payment", "payments"] } as Record<string, string[]>,
+  projectWords: { "Marvique Studios": ["marvique", "agency"] } as Record<string, string[]>,
 };
