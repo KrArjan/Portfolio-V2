@@ -214,7 +214,7 @@ The first five socials also form the icon row in the hero. The icons are inline 
 <br/>
 
 - **Projects** become cards in the Work reel, each with generated cover art. Change its `hue` to recolour the cover.
-- **Stack** entries become the pads of a playable pad machine (42 of them now), each with its logo and its own note. On phones it shows one group at a time. A new tool needs an entry in [`tech.ts`](src/data/tech.ts) and a symbol in `public/stack.svg`.
+- **Stack** entries become the pads of a playable pad machine, each with its logo and its own note. On phones it shows one group at a time. A new tool needs an entry in [`tech.ts`](src/data/tech.ts) and a symbol in `public/stack.svg`.
 - **Timeline** entries draw in along a glowing line as you scroll.
 </details>
 
