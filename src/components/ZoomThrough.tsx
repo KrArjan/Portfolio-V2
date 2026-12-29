@@ -117,8 +117,6 @@ export default function ZoomThrough() {
         tl.fromTo(".zt__kicker", { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: 0.15 }, 0)
           // the deep dive: accelerate straight into the hole of the O
           .fromTo(t, { scale: 1 }, { scale: touch ? 16 : 80, force3D: touch || "auto", ease: "power3.in", duration: 1 }, 0)
-          // the glow fades smoothly as it scales (a scaled blur is expensive and reads as mush)
-          .fromTo(touch ? [] : ".zt__text span", { textShadow: `0 0 40px ${rgba(accentRGB(), 0.45)}` }, { textShadow: `0 0 0px ${rgba(accentRGB(), 0)}`, duration: 0.2, ease: "none" }, 0)
           .fromTo(
             gsap.utils.toArray<HTMLElement>(".zt__streak").filter((_, i) => !touch || i % 3 === 0),
             { scaleX: 0, opacity: 0, x: 0 },
@@ -130,6 +128,9 @@ export default function ZoomThrough() {
           .fromTo(".zt__bg", { opacity: 1 }, { opacity: 0, duration: 0.14, ease: "none" }, 0.84)
           .to([t, ".zt__streaks"], { opacity: 0, duration: 0.1, ease: "none" }, 0.88)
           .set(root.current, { visibility: "hidden" }, 0.999);
+        // the glow fades smoothly as it scales (a scaled blur is expensive and reads as mush); phones have no glow
+        if (!touch)
+          tl.fromTo(".zt__text span", { textShadow: `0 0 40px ${rgba(accentRGB(), 0.45)}` }, { textShadow: `0 0 0px ${rgba(accentRGB(), 0)}`, duration: 0.2, ease: "none" }, 0);
       });
     });
     return () => {
