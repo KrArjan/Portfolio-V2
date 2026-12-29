@@ -60,6 +60,9 @@ const CASES: [string, string][] = [
   ...projects.map((p): [string, string] => [`tell me about ${p.title}`, `${p.title}:`]),
   ...Object.entries(talk.projectWords).map(([title, [word]]): [string, string] => [`what is ${word}`, `${title}:`]),
   ...tools.map((t): [string, string] => [`do you know ${t}?`, "Yes, "]),
+  ["are you open to internships?", HIRE],
+  ["do you take commissions", HIRE],
+  ...talk.answers.flatMap((a) => a.words.map((w): [string, string] => [`tell me about your ${w}`, a.text])),
   ["do you know cobol?", "I don't list cobol"],
 ];
 // "react" is one letter away from "reach", which asks for contact details

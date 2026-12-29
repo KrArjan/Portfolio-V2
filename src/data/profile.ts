@@ -179,6 +179,10 @@ export const talk = {
   journey: "I started building in 2020 and never really stopped. Replace this with your own story.",
   siteBuilt:
     "It runs on Next.js, React, GSAP and Lenis, and every sound is generated live in the browser. It's based on the open-source Portfolio-V2 template by Arjan Kumar (github.com/KrArjan/Portfolio-V2).",
+  // your own questions: when someone uses one of the words, the terminal says the text
+  answers: [
+    { words: ["school", "college", "university", "degree", "education", "study", "studied"], text: "Replace this with where you studied, or delete it." },
+  ] as { words: string[]; text: string }[],
   // extra words that mean one of your projects, e.g. { "Northwind": ["shop"] }
   projectWords: {} as Record<string, string[]>,
 };
