@@ -49,7 +49,6 @@ export const profile = {
     { label: "Discord", href: "https://discord.com/users/606851356854321171", icon: "discord" },
     { label: "X / Twitter", href: "https://x.com/KrArjan_", icon: "x" },
     { label: "Email", href: "mailto:hello@krarjan.dev", icon: "mail" },
-    { label: "Spotify", href: "https://open.spotify.com/user/31vuk6tjaeinwviunn4idpr74pza", icon: "spotify" },
   ] as { label: string; href: string; icon: IconName }[],
 };
 
@@ -78,9 +77,9 @@ export const projects: Project[] = [
   {
     title: "DynoXium",
     year: "Scaling",
-    kind: "Founder",
+    kind: "Founder & CTO",
     blurb:
-      "An all-in-one cloud hosting platform for Minecraft servers, VPS, websites and Discord bots, with free plans to start on.",
+      "Every kind of hosting in one place: Minecraft servers, VPS, websites and Discord bots, all from one easy dashboard. I'm gradually turning it into free, reliable hosting for everyone.",
     stack: ["Cloud hosting", "Minecraft", "VPS", "Docker", "Linux"],
     href: "https://www.dynoxium.com/",
     hue: 200,
@@ -112,7 +111,7 @@ export const projects: Project[] = [
 export const stack: { group: string; items: string[] }[] = [
   {
     group: "Languages",
-    items: ["JS / TS", "Node.js", "Python", "HTML / CSS", "Discord.js", "Webhooks"],
+    items: ["JS / TS", "Node.js", "Python", "HTML / CSS"],
   },
   {
     group: "Frontend",
@@ -120,15 +119,15 @@ export const stack: { group: string; items: string[] }[] = [
   },
   {
     group: "Data",
-    items: ["PostgreSQL", "MySQL", "MariaDB", "SQLite", "Redis"],
+    items: ["PostgreSQL", "MySQL", "SQLite", "Redis"],
   },
   {
     group: "Bots",
-    items: ["Discord API", "Slash commands", "Verification", "UPI / Stripe"],
+    items: ["Discord.js", "Discord API", "UPI / Stripe"],
   },
   {
     group: "Infra",
-    items: ["Linux", "Docker", "Nginx", "Traefik", "Cloudflare", "Proxmox", "Pterodactyl", "Coolify", "Dokploy"],
+    items: ["Linux", "Docker", "Nginx", "Traefik", "Cloudflare", "Proxmox", "Pterodactyl", "Coolify"],
   },
   {
     group: "Cloud",
@@ -136,7 +135,7 @@ export const stack: { group: string; items: string[] }[] = [
   },
   {
     group: "AI / Tools",
-    items: ["Claude", "ChatGPT", "Gemini", "Antigravity", "Git", "GitHub", "VS Code", "Resend"],
+    items: ["Claude", "ChatGPT", "Gemini", "Antigravity", "Git", "GitHub", "VS Code"],
   },
 ];
 
@@ -145,7 +144,7 @@ export const timeline = [
     when: "Now",
     title: "Founder",
     org: "Marvique Studios & DynoXium",
-    text: "NullByte, where I learned to build apps and bots and did my first small paid jobs, has become Marvique Studios. Alongside it I'm scaling DynoXium, my cloud hosting platform.",
+    text: "NullByte, where I learned to build apps and bots and did my first small paid jobs, has become Marvique Studios. Alongside it I run DynoXium, which I started to make hosting affordable, reliable and easy to use, and I'm now moving it towards being free for everyone.",
   },
   {
     when: "2024 — Now",
@@ -243,7 +242,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "What is Arjan's tech stack?",
-    a: `JavaScript/TypeScript, Node.js, Python, React, Next.js and Discord.js, built with AI tools like Claude; PostgreSQL, MySQL, MariaDB, SQLite and Redis for data; Linux, Docker, Nginx, Traefik, Cloudflare and Pterodactyl for infrastructure, deployed on clouds like AWS, Oracle Cloud and Hetzner.`,
+    a: `JavaScript/TypeScript, Node.js, Python, React, Next.js and Discord.js, built with AI tools like Claude; PostgreSQL, MySQL, SQLite and Redis for data; Linux, Docker, Nginx, Traefik, Cloudflare and Pterodactyl for infrastructure, deployed on clouds like AWS, Oracle Cloud and Hetzner.`,
   },
   {
     q: "Can I hire Arjan?",
